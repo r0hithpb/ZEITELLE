@@ -1,0 +1,975 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #faf8f6;
+    color: #282522;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+    height: 80px;
+    background: #ffffff;
+    border-bottom: 1px solid #ded8d1;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 5%;
+
+    gap: 60px;
+}
+
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 29px;
+    text-decoration: none;
+    letter-spacing: 5px;
+    color: #8b6d16;
+}
+
+
+.nav {
+    display: flex;
+    gap: 40px;
+    height: 100%;
+    align-items: center;
+}
+
+
+.nav a {
+    text-decoration: none;
+    color: #5c5752;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
+
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+}
+
+
+.nav a:first-child {
+    color: #8b6d16;
+    border-bottom: 2px solid #8b6d16;
+}
+
+
+.header-actions {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+.header-actions button {
+    background: none;
+    border: none;
+
+    font-size: 22px;
+
+    color: #55504c;
+
+    cursor: pointer;
+}
+
+
+.search-box {
+    height: 44px;
+    width: 220px;
+
+    border-radius: 25px;
+
+    background: #f6f4f2;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 17px;
+
+    gap: 10px;
+}
+
+
+.search-box span {
+    font-size: 20px;
+    color: #888;
+}
+
+
+.search-box input {
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    width: 100%;
+
+    font-size: 12px;
+}
+
+
+/* ================= MAIN ================= */
+
+.profile-container {
+    display: flex;
+
+    min-height: 800px;
+}
+
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+    width: 280px;
+
+    background: #f7f5f3;
+
+    border-right: 1px solid #ded8d1;
+
+    padding: 45px 30px;
+
+    flex-shrink: 0;
+}
+
+.sidebar-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    height: 55px;
+
+    padding: 0 5px;
+
+    margin-bottom: 7px;
+
+    text-decoration: none;
+
+    color: #68635f;
+
+    font-size: 15px;
+
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    color: #8b6d16;
+}
+
+.sidebar-item.active {
+    color: #292522;
+
+    font-weight: 600;
+}
+
+.icon {
+    width: 25px;
+
+    font-size: 21px;
+
+    text-align: center;
+}
+
+.logout-form {
+    margin-top: 50px;
+}
+
+.logout {
+    border: none;
+
+    background: transparent;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    color: #c74444;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    padding: 5px;
+}
+
+.logout-icon {
+    font-size: 21px;
+}
+
+
+
+
+/* ================= PROFILE CONTENT ================= */
+
+.profile-content {
+    flex: 1;
+
+    padding: 65px 70px 100px;
+
+    max-width: 1100px;
+}
+
+
+.page-heading {
+    margin-bottom: 40px;
+}
+
+
+.small-title {
+    color: #92751d;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+
+.page-heading h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 48px;
+
+    font-weight: 500;
+
+    margin-bottom: 12px;
+}
+
+
+.description {
+    color: #77716b;
+
+    font-size: 14px;
+}
+
+
+/* ================= PROFILE CARD ================= */
+
+.profile-card {
+    background: #ffffff;
+
+    border: 1px solid #ddd5cc;
+
+    padding: 40px;
+}
+
+
+/* ================= PROFILE HEADER ================= */
+
+.profile-header {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.profile-image-container {
+    width: 100px;
+    height: 100px;
+
+    flex-shrink: 0;
+}
+
+
+.profile-image,
+.profile-placeholder {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 1px solid #d6c7a7;
+}
+
+
+.profile-placeholder {
+    background: #f5f1ec;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+
+    color: #9b7d20;
+}
+
+
+.profile-title {
+    flex: 1;
+}
+
+
+.profile-title h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 28px;
+
+    font-weight: 500;
+
+    margin-bottom: 7px;
+}
+
+
+.profile-title p {
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    color: #92751d;
+}
+
+
+.edit-profile-btn {
+    text-decoration: none;
+
+    border: 1px solid #8b6d16;
+
+    color: #8b6d16;
+
+    padding: 14px 25px;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    transition: 0.3s;
+}
+
+
+.edit-profile-btn:hover {
+    background: #8b6d16;
+
+    color: white;
+}
+
+
+/* ================= DIVIDER ================= */
+
+.divider {
+    height: 1px;
+
+    background: #e4dfda;
+
+    margin: 38px 0;
+}
+
+
+/* ================= SECTIONS ================= */
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+
+.section-heading h3 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 25px;
+
+    font-weight: 500;
+
+    margin-bottom: 6px;
+}
+
+
+.section-heading p {
+    font-size: 13px;
+
+    color: #89827b;
+}
+
+
+/* ================= DETAILS ================= */
+
+.details-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 30px 50px;
+}
+
+
+.detail {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid #eee9e5;
+}
+
+
+.detail-label {
+    font-size: 10px;
+
+    letter-spacing: 1.7px;
+
+    color: #918b84;
+}
+
+
+.detail-value {
+    font-size: 15px;
+
+    color: #38332f;
+}
+
+
+.detail-value.gold {
+    color: #92751d;
+}
+
+
+/* ================= ADDRESS ================= */
+
+.address-card {
+    background: #faf8f6;
+    border: 1px solid #e5ded6;
+    padding: 25px;
+}
+
+
+/* ================= ADDRESS MANAGEMENT ================= */
+
+.address-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.add-address-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    background: #806500;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1.3px;
+
+    transition: background 0.25s ease;
+}
+
+.add-address-btn:hover {
+    background: #5f4b00;
+}
+
+
+/* ADDRESS GRID */
+
+.address-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+/* ADDRESS CARD */
+
+.address-card {
+    position: relative;
+
+    background: #faf8f6;
+
+    border: 1px solid #e5ded6;
+
+    padding: 25px;
+}
+
+.address-card.default {
+    border-color: #a88b45;
+}
+
+
+/* ADDRESS NAME */
+
+.address-card h4 {
+    font-size: 15px;
+
+    font-weight: 600;
+
+    margin-bottom: 12px;
+}
+
+
+/* ADDRESS DETAILS */
+
+.address-card p {
+    font-size: 14px;
+
+    color: #68625d;
+
+    line-height: 1.7;
+}
+
+
+/* DEFAULT BADGE */
+
+.default-badge {
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    padding: 5px 9px;
+
+    background: #f3eee2;
+
+    color: #806500;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* ADDRESS ACTIONS */
+
+.address-actions {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 20px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #e5ded6;
+}
+
+.address-actions a,
+.address-actions button {
+    padding: 9px 14px;
+
+    background: transparent;
+
+    border: 1px solid #d5cec4;
+
+    color: #625c55;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.address-actions a:hover,
+.address-actions button:hover {
+    border-color: #806500;
+
+    color: #806500;
+}
+
+.address-actions .delete-btn:hover {
+    border-color: #c32323;
+
+    color: #c32323;
+}
+
+
+/* EMPTY ADDRESS */
+
+.no-address {
+    background: #faf8f6;
+
+    border: 1px solid #e5ded6;
+
+    padding: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .address-section-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .address-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .no-address {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+/* ================= SECURITY ================= */
+
+.security-row {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: #faf8f6;
+
+    border: 1px solid #e5ded6;
+
+    padding: 25px;
+}
+
+
+.security-row h4 {
+    font-size: 15px;
+
+    margin-bottom: 7px;
+}
+
+
+.security-row p {
+    font-size: 13px;
+
+    color: #77716b;
+}
+
+
+.change-password-btn {
+    text-decoration: none;
+
+    border: 1px solid #8b6d16;
+
+    color: #8b6d16;
+
+    padding: 13px 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.4px;
+
+    white-space: nowrap;
+}
+
+
+.change-password-btn:hover {
+    background: #8b6d16;
+
+    color: #ffffff;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: #f7f4f1;
+
+    border-top: 1px solid #ddd5cc;
+
+    padding: 70px 5% 30px;
+}
+
+
+.footer-main {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    gap: 60px;
+
+    padding-bottom: 60px;
+}
+
+
+.footer-brand h2 {
+    font-family: "Playfair Display", serif;
+
+    color: #8b6d16;
+
+    letter-spacing: 4px;
+
+    font-size: 25px;
+
+    margin-bottom: 25px;
+}
+
+
+.footer-brand p {
+    max-width: 300px;
+
+    color: #716b65;
+
+    line-height: 1.7;
+
+    font-size: 13px;
+}
+
+
+.social-icons {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+
+.social-icons span {
+    width: 27px;
+    height: 27px;
+
+    border: 1px solid #bbb4ad;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+}
+
+
+.footer-column {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 17px;
+}
+
+
+.footer-column h4 {
+    color: #8b6d16;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 5px;
+}
+
+
+.footer-column a {
+    text-decoration: none;
+
+    color: #6d6761;
+
+    font-size: 13px;
+}
+
+
+.footer-bottom {
+    border-top: 1px solid #ddd5cc;
+
+    padding-top: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    color: #77716b;
+
+    font-size: 11px;
+}
+
+
+.footer-bottom div {
+    display: flex;
+
+    gap: 30px;
+}
+
+
+.footer-bottom a {
+    color: #68625d;
+
+    text-decoration: none;
+
+    letter-spacing: 1px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        gap: 20px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .search-box {
+        width: 150px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .profile-content {
+        padding: 45px 30px;
+    }
+
+    .profile-header {
+        flex-wrap: wrap;
+    }
+
+    .edit-profile-btn {
+        margin-left: 125px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .header {
+        height: 65px;
+
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-actions button {
+        display: none;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .profile-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+
+        padding: 15px 20px;
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sidebar-item {
+        margin: 0;
+    }
+
+    .logout-form {
+        margin-top: 0;
+    }
+
+    .profile-content {
+        padding: 40px 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 38px;
+    }
+
+    .profile-card {
+        padding: 25px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .security-row {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+}
+
+
+

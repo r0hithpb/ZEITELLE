@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>ZEITELLE | Luxury Timepieces</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/home.css"
+    >
+
+</head>
+
+
+<script>
+window.history.pushState(null, "", window.location.href);
+
+window.addEventListener("popstate", function () {
+    window.history.pushState(null, "", window.location.href);
+});
+</script>
+
+
+
+<body>
+
+
+    
+
+
+     <!-- NAVBAR -->
+
+<header class="navbar">
+
+    <!-- LOGO -->
+
+    <a href="/" class="logo">
+        ZEITELLE
+    </a>
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="nav-links">
+
+        <a href="/products">
+            COLLECTIONS
+        </a>
+
+        <a href="#heritage">
+            HERITAGE
+        </a>
+
+        <a href="#boutique">
+            BOUTIQUE
+        </a>
+
+    </nav>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="nav-right">
+
+
+        <!-- Search -->
+
+        <div class="search-box">
+
+            <span class="search-icon">
+                ⌕
+            </span>
+
+            <input
+                type="text"
+                placeholder="Search Masterpieces"
+            >
+
+        </div>
+
+
+        <!-- Wishlist -->
+
+        <a href="/wishlist" class="nav-icon">
+            ♡
+        </a>
+
+        
+
+        <!-- User -->
+        <a href="/profile" class="nav-icon" title="My Account">
+            ♙
+        </a>
+
+
+
+<!-- Cart -->
+<a href="/cart" class="cart-link">
+    <svg width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="1.5">
+
+        <path d="M5 8h14l-1 13H6L5 8z"></path>
+
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+
+    </svg>
+</a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="hero-content">
+
+        <p class="small-heading">
+            THE ART OF TIME
+        </p>
+
+
+        <h1>
+            Where Time Becomes
+            <br>
+            Eternal
+        </h1>
+
+
+        <p class="hero-description">
+
+            Discover the high-complication masterpieces
+            of Zeitelle. Each piece is a symphony of gold,
+            sapphire and centuries of horological artistry.
+
+        </p>
+
+
+        <a
+            href="#collections"
+            class="primary-button"
+        >
+            EXPLORE THE MASTERPIECES
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+<section class="statistics">
+
+    <div class="stat">
+
+        <h2>
+            132
+        </h2>
+
+        <p>
+            YEARS OF EXCELLENCE
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h2>
+            700+
+        </h2>
+
+        <p>
+            MASTERPIECES CREATED
+        </p>
+
+    </div>
+
+
+    <div class="stat">
+
+        <h2>
+            18
+        </h2>
+
+        <p>
+            GLOBAL BOUTIQUES
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LOCATIONS
+===================================================== -->
+
+<section class="locations">
+
+    <span>
+        Geneva
+    </span>
+
+    <span>
+        New York
+    </span>
+
+    <span>
+        London
+    </span>
+
+    <span>
+        Paris
+    </span>
+
+    <span>
+        Dubai
+    </span>
+
+</section>
+
+
+
+<!-- =====================================================
+     NEW ARRIVALS
+===================================================== -->
+
+<section
+    class="section"
+    id="collections"
+>
+
+
+    <div class="section-header">
+
+        <div>
+
+            <p class="section-label">
+                DISCOVER
+            </p>
+
+            <h2>
+                New Arrivals
+            </h2>
+
+        </div>
+
+
+        <a href="/products">
+            VIEW ALL COLLECTIONS
+        </a>
+
+    </div>
+
+
+
+<div class="products-grid">
+
+    <% newArrivals.forEach(product => { %>
+
+        <article class="product-card">
+
+            <!-- Clickable Product Image -->
+            <div class="product-image">
+
+                <a href="/products/<%= product._id %>"
+                   class="product-image-link">
+
+                    <% if (product.image && product.image.length > 0) { %>
+
+                        <img
+                            src="<%= product.image[0] %>"
+                            alt="<%= product.productName %>"
+                        >
+
+                    <% } %>
+
+                </a>
+
+            </div>
+
+            <!-- Product Information -->
+            <div class="product-info">
+
+                <p class="product-category">
+                    <%= product.category %>
+                </p>
+
+                <!-- Clickable Product Name -->
+                <h3>
+                    <a href="/products/<%= product._id %>"
+                       class="product-name-link">
+                        <%= product.productName %>
+                    </a>
+                </h3>
+
+                <p class="product-price">
+                    ₹<%= product.price.toLocaleString("en-IN") %>
+                </p>
+
+                <!-- Clickable View Detail Button -->
+                <a
+                    href="/products/<%= product._id %>"
+                    class="product-button"
+                >
+                    VIEW DETAIL
+                </a>
+
+            </div>
+
+        </article>
+
+    <% }) %>
+
+</div> 
+
+
+<!-- =====================================================
+     HERITAGE SECTION
+===================================================== -->
+
+<section
+    class="heritage-section"
+    id="heritage"
+>
+
+
+    <div class="heritage-image">
+
+        <img
+            src="/images/heritage.jpg"
+            alt="Watchmaking Heritage"
+        >
+
+    </div>
+
+
+    <div class="heritage-content">
+
+        <p class="section-label">
+            OUR HERITAGE
+        </p>
+
+
+        <h2>
+            A Century of
+            <br>
+            Unseen Precision
+        </h2>
+
+
+        <p>
+
+            Founded in 1927, Zeitelle has remained at the
+            forefront of horological innovation while
+            preserving the soul of traditional watchmaking.
+
+        </p>
+
+
+        <p>
+
+            Our master watchmakers continue to create
+            exceptional timepieces using techniques
+            passed down through generations.
+
+        </p>
+
+
+        <ul>
+
+            <li>
+                Exceptional Swiss craftsmanship
+            </li>
+
+            <li>
+                In-house movements
+            </li>
+
+            <li>
+                Limited edition masterpieces
+            </li>
+
+        </ul>
+
+
+        <a
+            href="#"
+            class="dark-button"
+        >
+            READ OUR HERITAGE
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURED COLLECTION
+===================================================== -->
+
+<section class="featured-section">
+
+
+    <div class="featured-heading">
+
+        <p class="section-label">
+            MASTERPIECES
+        </p>
+
+        <h2>
+            The Zenith of Collection
+        </h2>
+
+        <p>
+            Exceptional timepieces created for those
+            who appreciate horological excellence.
+        </p>
+
+    </div>
+
+
+
+    <div class="featured-content">
+
+
+        <div class="featured-image">
+
+            <img
+                src="/images/featured.jpg"
+                alt="Luxury Watch"
+            >
+
+        </div>
+
+
+        <div class="featured-text">
+
+            <p class="section-label">
+                LIMITED EDITION
+            </p>
+
+
+            <h2>
+                The Celestial
+                <br>
+                Perpetual Calendar
+            </h2>
+
+
+            <p>
+
+                A marvel of micro-mechanics featuring
+                a perpetual calendar, moon phase and
+                leap-year indication.
+
+            </p>
+
+
+            <p>
+
+                Crafted in platinum and finished with
+                exceptional attention to detail.
+
+            </p>
+
+
+            <p class="featured-price">
+                ₹1,25,00,000
+            </p>
+
+
+            <a
+                href="#"
+                class="dark-button"
+            >
+                REQUEST PRIVATE CONSULTATION
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     IMAGE GALLERY
+===================================================== -->
+
+<section
+    class="gallery"
+    id="boutique"
+>
+
+
+    <div class="gallery-large">
+
+        <img
+            src="/images/gallery1.jpg"
+            alt="Zeitelle Collection"
+        >
+
+    </div>
+
+
+    <div class="gallery-small">
+
+        <img
+            src="/images/gallery2.jpg"
+            alt="Watchmaking"
+        >
+
+        <img
+            src="/images/gallery3.jpg"
+            alt="Luxury Watch"
+        >
+
+        <img
+            src="/images/gallery4.jpg"
+            alt="Watch Workshop"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+
+<section class="newsletter">
+
+    <div class="newsletter-content">
+
+        <h2>
+            Join the Zeitelle Inner Circle
+        </h2>
+
+        <p>
+            Be the first to discover new releases
+            and private collection invitations.
+        </p>
+
+
+        <form>
+
+            <input
+                type="email"
+                placeholder="Your Email Address"
+                required
+            >
+
+            <button type="submit">
+                SUBSCRIBE
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+
+    <div class="footer-grid">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+            <a href="/" class="logo">
+                ZEITELLE
+            </a>
+
+
+            <p>
+
+                Defining the intersection of horological
+                heritage and contemporary luxury for the
+                modern collector.
+
+            </p>
+
+
+            <div class="social-icons">
+
+                <a href="#">
+                    X
+                </a>
+
+                <a href="#">
+                    f
+                </a>
+
+                <a href="#">
+                    ◎
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EXPLORE -->
+
+        <div class="footer-column">
+
+            <h3>
+                EXPLORE
+            </h3>
+
+            <a href="#collections">
+                Collections
+            </a>
+
+            <a href="#">
+                New Arrivals
+            </a>
+
+        </div>
+
+
+
+        <!-- ASSISTANCE -->
+
+        <div class="footer-column">
+
+            <h3>
+                ASSISTANCE
+            </h3>
+
+            <a href="#">
+                Shipping & Returns
+            </a>
+
+            <a href="#">
+                Contact Us
+            </a>
+
+            <a href="#">
+                About Us
+            </a>
+
+            <a href="#">
+                Refer & Earn
+            </a>
+
+        </div>
+
+
+
+        <!-- LEGAL -->
+
+        <div class="footer-column">
+
+            <h3>
+                LEGAL
+            </h3>
+
+            <a href="#">
+                Privacy Policy
+            </a>
+
+            <a href="#">
+                Terms of Service
+            </a>
+
+            <a href="#">
+                Our Story
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Zeitelle. All rights reserved.
+        </p>
+
+
+        <div>
+
+            <a href="#">
+                LEGAL
+            </a>
+
+            <a href="#">
+                PRIVACY POLICY
+            </a>
+
+            <a href="#">
+                COOKIES
+            </a>
+
+        </div>
+
+    </div>
+
+
+</footer>
+
+<script>
+    // Replace the current history entry with home
+    window.history.replaceState(null, "", "/");
+
+    // Keep the user inside the application when pressing Back
+    window.addEventListener("popstate", function () {
+        window.history.pushState(null, "", "/");
+    });
+</script>
+
+</body>
+
+</html>

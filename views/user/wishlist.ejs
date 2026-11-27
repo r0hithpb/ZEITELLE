@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | ZEITELLE</title>
+
+    <meta
+        name="description"
+        content="Your personal collection of exceptional timepieces, curated by ZEITELLE."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="/css/wishlist.css">
+</head>
+
+<body>
+
+    <%
+        const wishlistProducts = Array.isArray(products) ? products : [];
+        const formatPrice = (value) =>
+            Number(value || 0).toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+    %>
+
+    <!-- Announcement strip -->
+    <div class="luxury-strip">
+        <span class="strip-line"></span>
+        <span>THE ART OF TIMELESSNESS</span>
+        <span class="strip-line"></span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="wishlist-header">
+        <a href="/" class="brand-logo" aria-label="ZEITELLE Home">
+            <span class="brand-name">ZEITELLE</span>
+            <span class="brand-caption">TIMEPIECES · EST. WITH PURPOSE</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Main navigation">
+            <a href="/products">COLLECTIONS</a>
+            <a href="/profile">MY ACCOUNT</a>
+            <a href="/cart" class="bag-link">
+                MY BAG
+                <% if (typeof cartCount !== "undefined" && cartCount > 0) { %>
+                    <span class="bag-count"><%= cartCount %></span>
+                <% } %>
+            </a>
+        </nav>
+
+        <a href="/wishlist" class="header-heart" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+        </a>
+    </header>
+
+    <main>
+
+        <!-- Editorial hero -->
+        <section class="wishlist-hero">
+
+            <div class="hero-copy">
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    YOUR PERSONAL EDITION
+                </div>
+
+                <h1>
+                    Kept close.<br>
+                    <em>Chosen forever.</em>
+                </h1>
+
+                <p class="hero-description">
+                    A considered collection of timepieces that speak to
+                    your taste, your moments, and your own sense of time.
+                </p>
+
+                <div class="hero-bottom">
+                    <span class="hero-index">01 — YOUR COLLECTION</span>
+                    <span class="hero-count">
+                        <%= wishlistProducts.length %>
+                        <%= wishlistProducts.length === 1 ? "TIMEPIECE" : "TIMEPIECES" %>
+                    </span>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-art-glow"></div>
+                <div class="hero-art-circle circle-one"></div>
+                <div class="hero-art-circle circle-two"></div>
+
+                <div class="hero-art-center">
+                    <span class="roman roman-xii">XII</span>
+                    <span class="roman roman-iii">III</span>
+                    <span class="roman roman-vi">VI</span>
+                    <span class="roman roman-ix">IX</span>
+
+                    <span class="dial-hand hand-hour"></span>
+                    <span class="dial-hand hand-minute"></span>
+                    <span class="dial-pin"></span>
+                </div>
+
+                <span class="hero-art-caption">A MOMENT, MADE YOURS</span>
+            </div>
+
+        </section>
+
+        <!-- Breadcrumb -->
+        <div class="wishlist-breadcrumb">
+            <a href="/">HOME</a>
+            <span>/</span>
+            <span>MY WISHLIST</span>
+        </div>
+
+        <!-- Collection heading -->
+        <section class="collection-heading">
+            <div>
+                <span class="section-kicker">PERSONALLY SELECTED</span>
+                <h2>Your <em>private collection</em></h2>
+                <p>Exceptional pieces, saved for the right moment.</p>
+            </div>
+
+            <% if (wishlistProducts.length > 0) { %>
+                <a href="/products" class="continue-link">
+                    DISCOVER MORE <span>↗</span>
+                </a>
+            <% } %>
+        </section>
+
+        <!-- Flash messages -->
+        <% if (typeof successMessage !== "undefined" && successMessage && successMessage.length) { %>
+            <div class="wishlist-alert alert-success" role="status">
+                <span class="alert-symbol">✓</span>
+                <span><%= successMessage[0] %></span>
+            </div>
+        <% } %>
+
+        <% if (typeof errorMessage !== "undefined" && errorMessage && errorMessage.length) { %>
+            <div class="wishlist-alert alert-error" role="alert">
+                <span class="alert-symbol">!</span>
+                <span><%= errorMessage[0] %></span>
+            </div>
+        <% } %>
+
+        <!-- Product collection -->
+        <% if (wishlistProducts.length > 0) { %>
+
+            <section class="wishlist-grid" aria-label="Saved timepieces">
+
+                <% wishlistProducts.forEach((product, index) => {
+                    const productImages = Array.isArray(product.image)
+                        ? product.image
+                        : (Array.isArray(product.images) ? product.images : []);
+
+                    const productImage = productImages[0] ||
+                        (typeof product.image === "string" ? product.image : "") ||
+                        (typeof product.images === "string" ? product.images : "");
+
+                    const originalPrice = Number(product.orginalPrice || 0);
+                    const sellingPrice = Number(product.price || 0);
+                    const hasDiscount = originalPrice > sellingPrice && sellingPrice > 0;
+
+                    const availableSizes = Array.isArray(product.caseDiameters)
+                    ? [...new Set(product.caseDiameters.map(size =>
+                        String(size).trim().replace(/\s*mm$/i, "")
+                    ))]
+                    : String(product.size || "")
+                        .split(",")
+                        .map(size => size.trim().replace(/\s*mm$/i, ""))
+                        .filter(Boolean);
+
+                    const inStockSizes = availableSizes.filter(size => {
+                        const variant = (product.variants || []).find(
+                            item => Number(item.caseDiameter) === Number(size)
+                        );
+
+                        return variant && Number(variant.stock) > 0;
+                    });
+                %>
+
+                    <article class="watch-card">
+
+                        <div class="watch-image-wrap">
+
+                            <span class="watch-edition">
+                                NO. <%= String(index + 1).padStart(2, "0") %>
+                            </span>
+
+                            <form
+                                action="/wishlist/remove/<%= product._id %>"
+                                method="POST"
+                                class="remove-form"
+                            >
+                                    <button
+                                        type="submit"
+                                        class="remove-button is-wishlisted"
+                                        aria-label="Remove <%= product.productName %> from wishlist"
+                                        aria-pressed="true"
+                                        title="Remove from wishlist"
+                                    >
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
+                                    </svg>
+                                </button>
+                            </form>
+
+                            
+                            <% if (productImage) { %>
+                                <a
+                                    href="/products/<%= product._id %>"
+                                    class="watch-image-link"
+                                    aria-label="View <%= product.productName %> details"
+                                >
+                                    <img
+                                        src="<%= productImage %>"
+                                        alt="<%= product.productName %>"
+                                        class="watch-image"
+                                        loading="lazy"
+                                    >
+                                </a>
+                            <% } else { %>
+                                <a
+                                    href="/products/<%= product._id %>"
+                                    class="image-placeholder"
+                                    aria-label="View <%= product.productName %> details"
+                                >
+                                    <span>ZEITELLE</span>
+                                    <small>TIMELESS BY DESIGN</small>
+                                </a>
+                            <% } %>
+
+
+                            <div class="image-bottom-label">
+                                <span>CURATED FOR YOU</span>
+                                <span class="image-bottom-line"></span>
+                            </div>
+                        </div>
+
+                        <div class="watch-details">
+
+                            <div class="watch-meta">
+                                <span class="watch-brand">
+                                    <%= product.brand || "ZEITELLE" %>
+                                </span>
+
+                                <span class="saved-label">
+                                    <span class="saved-dot"></span>
+                                    SAVED
+                                </span>
+                            </div>
+
+                            <h3><%= product.productName %></h3>
+
+                            <div class="watch-price">
+                                <span class="selling-price">
+                                    ₹<%= formatPrice(product.price) %>
+                                </span>
+
+                                <% if (hasDiscount) { %>
+                                    <span class="original-price">
+                                        ₹<%= formatPrice(product.orginalPrice) %>
+                                    </span>
+
+                                    <span class="discount-label">
+                                        <%= Math.round((1 - sellingPrice / originalPrice) * 100) %>% OFF
+                                    </span>
+                                <% } %>
+                            </div>
+
+                            <div class="card-divider"></div>
+
+
+
+
+                                <!-- ADD TO CART FROM WISHLIST -->
+
+                                <form
+                                    action="/cart/add"
+                                    method="POST"
+                                    class="wishlist-cart-form"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="productId"
+                                        value="<%= product._id %>"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="quantity"
+                                        value="1"
+                                    >
+
+                                    <select
+                                        name="size"
+                                        class="wishlist-size-select"
+                                        required
+                                        <%= inStockSizes.length === 0 ? "disabled" : "" %>
+                                    >
+                                        <option value="">
+                                            SELECT CASE DIAMETER
+                                        </option>
+
+                                        <% inStockSizes.forEach(size => { %>
+                                            <option value="<%= size %>">
+                                                <%= size %> mm
+                                            </option>
+                                        <% }); %>
+                                    </select>
+
+                                    <button
+                                        type="submit"
+                                        class="wishlist-add-cart-button"
+                                        <%= inStockSizes.length === 0 ? "disabled" : "" %>
+                                    >
+                                        <%= inStockSizes.length === 0 ? "OUT OF STOCK" : "ADD TO CART" %>
+                                    </button>
+                                </form>
+
+
+
+                            <div class="watch-card-footer">
+                                <span class="footer-note">A PIECE TO REMEMBER</span>
+
+                                <form
+                                    action="/wishlist/remove/<%= product._id %>"
+                                    method="POST"
+                                    class="remove-text-form"
+                                >
+                                    <button type="submit" class="remove-text-button">
+                                        REMOVE <span>−</span>
+                                    </button>
+                                </form>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                <% }); %>
+
+            </section>
+
+        <% } else { %>
+
+            <!-- Elegant empty state -->
+            <section class="empty-wishlist">
+
+                <div class="empty-art">
+                    <div class="empty-ring ring-outer"></div>
+                    <div class="empty-ring ring-inner"></div>
+
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 54S8 39 8 22A13 13 0 0 1 32 15a13 13 0 0 1 24 7c0 17-24 32-24 32Z"/>
+                        <path d="M32 24v14M25 31h14"/>
+                    </svg>
+                </div>
+
+                <span class="section-kicker">A SPACE FOR YOUR FAVOURITES</span>
+
+                <h2>Nothing here, <em>just yet.</em></h2>
+
+                <p>
+                    Every great collection begins with one exceptional piece.
+                    Explore our timepieces and save the ones that feel like you.
+                </p>
+
+                <a href="/products" class="discover-button">
+                    <span>DISCOVER THE COLLECTION</span>
+                    <span class="button-arrow">↗</span>
+                </a>
+
+                <div class="empty-footnote">
+                    <span class="empty-footnote-line"></span>
+                    TIMELESSNESS, SELECTED BY YOU
+                    <span class="empty-footnote-line"></span>
+                </div>
+
+            </section>
+
+        <% } %>
+
+        <!-- Closing brand statement -->
+        <section class="wishlist-signature">
+            <span class="signature-star">✳</span>
+            <p>Some things are worth waiting for.</p>
+            <span class="signature-caption">ZEITELLE · BEYOND THE MOMENT</span>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="wishlist-footer">
+        <a href="/" class="footer-brand">ZEITELLE</a>
+
+        <span class="footer-copy">
+            © <%= new Date().getFullYear() %> ZEITELLE. ALL RIGHTS RESERVED.
+        </span>
+
+        <a href="/products" class="footer-back">
+            EXPLORE TIMEPIECES ↗
+        </a>
+    </footer>
+
+</body>
+</html>

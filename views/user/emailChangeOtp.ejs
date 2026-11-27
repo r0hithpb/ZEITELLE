@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | Zeitelle</title>
+
+    <link rel="stylesheet" href="/css/emailChangeOtp.css">
+
+</head>
+
+<body>
+
+    <!-- ==============================
+         MAIN PAGE
+    =============================== -->
+
+    <main class="otp-page">
+
+        <section class="otp-card">
+
+            <!-- Brand -->
+            <a href="/" class="logo">
+                ZEITELLE
+            </a>
+
+
+            <!-- Icon -->
+            <div class="verification-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+
+                    <path
+                        d="M4 6.5C4 5.67157 4.67157 5 5.5 5H18.5C19.3284 5 20 5.67157 20 6.5V17.5C20 18.3284 19.3284 19 18.5 19H5.5C4.67157 19 4 18.3284 4 17.5V6.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                    />
+
+                    <path
+                        d="M5 6L12 12L19 6"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                    />
+
+                </svg>
+
+            </div>
+
+
+            <!-- Heading -->
+            <div class="otp-heading">
+
+                <span class="eyebrow">
+                    EMAIL VERIFICATION
+                </span>
+
+                <h1>
+                    Verify your new email
+                </h1>
+
+                <p>
+                    We've sent a verification code to
+                </p>
+
+                <strong class="email-address">
+                    <%= email %>
+                </strong>
+
+            </div>
+
+
+            <!-- Flash Messages -->
+
+            <% if (typeof successMessage !== "undefined" && successMessage.length > 0) { %>
+
+                <div class="alert success-alert">
+                    <%= successMessage[0] %>
+                </div>
+
+            <% } %>
+
+
+            <% if (typeof errorMessage !== "undefined" && errorMessage.length > 0) { %>
+
+                <div class="alert error-alert">
+                    <%= errorMessage[0] %>
+                </div>
+
+            <% } %>
+
+
+            <!-- OTP Form -->
+
+            <form
+                action="/email-change-otp"
+                method="POST"
+                class="otp-form"
+                id="otpForm"
+            >
+
+                <input
+                    type="hidden"
+                    name="email"
+                    value="<%= email %>"
+                >
+
+
+                <label for="otp">
+                    VERIFICATION CODE
+                </label>
+
+
+                <input
+                    type="text"
+                    id="otp"
+                    name="otp"
+                    class="otp-input"
+                    maxlength="6"
+                    minlength="6"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    placeholder="000000"
+                    required
+                >
+
+                <p
+                    id="otpMessage"
+                    class="otp-message"
+                    style="display: none;"
+                ></p>
+
+
+                <p class="otp-helper">
+                    Enter the 6-digit code sent to your new email address.
+                </p>
+
+
+                <!-- Timer -->
+
+                <div class="timer-container">
+
+                    <span>
+                        CODE EXPIRES IN
+                    </span>
+
+                    <strong id="timer">
+                        01:00
+                    </strong>
+
+                </div>
+
+
+                <!-- Verify Button -->
+
+                <button
+                    type="submit"
+                    class="verify-button"
+                    id="verifyButton"
+                >
+                    VERIFY EMAIL
+                </button>
+
+            </form>
+
+
+            <!-- Resend Section -->
+
+            <div class="resend-section">
+
+                <p>
+                    Didn't receive the code?
+                </p>
+
+                <button
+                    type="button"
+                    class="resend-button"
+                    id="resendButton"
+                    disabled
+                >
+                    RESEND CODE
+                </button>
+
+                <p
+                    class="resend-status"
+                    id="resendStatus"
+                ></p>
+
+            </div>
+
+
+            <!-- Security Note -->
+
+            <div class="security-note">
+
+                <div class="security-icon">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+
+                        <path
+                            d="M12 3L19 6V11.5C19 15.91 16.03 19.74 12 21C7.97 19.74 5 15.91 5 11.5V6L12 3Z"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                        />
+
+                        <path
+                            d="M9 12L11 14L15 10"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                        />
+
+                    </svg>
+
+                </div>
+
+                <div>
+
+                    <h3>
+                        SECURITY CHECK
+                    </h3>
+
+                    <p>
+                        Never share your verification code with anyone.
+                        Zeitelle will never ask for your OTP.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Back -->
+
+            <a
+                href="/profile/change-email"
+                class="back-link"
+            >
+                ← BACK TO CHANGE EMAIL
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script>
+
+        const otpInput = document.getElementById("otp");
+        const otpForm = document.getElementById("otpForm");
+        const verifyButton = document.getElementById("verifyButton");
+        const resendButton = document.getElementById("resendButton");
+        const timerElement = document.getElementById("timer");
+        const resendStatus = document.getElementById("resendStatus");
+
+
+        /* =================================
+           ONLY ALLOW NUMBERS
+        ================================= */
+
+        otpInput.addEventListener("input", function () {
+
+            this.value = this.value
+                .replace(/\D/g, "")
+                .slice(0, 6);
+
+        });
+
+
+        /* =================================
+           TIMER
+        ================================= */
+
+        let remainingSeconds = 60;
+
+        function updateTimer() {
+
+            const minutes = Math.floor(
+                remainingSeconds / 60
+            );
+
+            const seconds = remainingSeconds % 60;
+
+            timerElement.textContent =
+                String(minutes).padStart(2, "0") +
+                ":" +
+                String(seconds).padStart(2, "0");
+
+
+            if (remainingSeconds <= 0) {
+
+                clearInterval(timerInterval);
+
+                timerElement.textContent = "00:00";
+
+                timerElement.classList.add("expired");
+
+                resendButton.disabled = false;
+
+                resendButton.classList.add("active");
+
+                return;
+
+            }
+
+            remainingSeconds--;
+
+        }
+
+
+        updateTimer();
+
+        const timerInterval = setInterval(
+            updateTimer,
+            1000
+        );
+
+
+/* =================================
+   OTP VERIFICATION
+================================= */
+
+const otpMessage = document.getElementById("otpMessage");
+
+
+otpForm.addEventListener("submit", async function (event) {
+
+    // Stop the normal form submission
+    // This prevents the page from reloading
+    event.preventDefault();
+
+
+    const otp = otpInput.value.trim();
+
+
+    /* ===============================
+       CHECK OTP LENGTH
+    =============================== */
+
+    if (otp.length !== 6) {
+
+        otpMessage.textContent =
+            "Please enter the 6-digit OTP.";
+
+        otpMessage.style.display = "block";
+
+        otpInput.classList.add("input-error");
+
+        otpInput.focus();
+
+        return;
+    }
+
+
+    // Hide previous error
+    otpMessage.style.display = "none";
+
+    otpInput.classList.remove("input-error");
+
+
+    // Disable button while verifying
+    verifyButton.disabled = true;
+
+    verifyButton.textContent = "VERIFYING...";
+
+
+    try {
+
+        const response = await fetch(
+            "/email-change-otp",
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    otp: otp
+                })
+            }
+        );
+
+
+        const result = await response.json();
+
+
+        /* ===============================
+           CORRECT OTP
+        =============================== */
+
+        if (result.success) {
+
+            window.location.href = "/profile";
+
+            return;
+        }
+
+
+        /* ===============================
+           WRONG OTP
+        =============================== */
+
+        otpMessage.textContent =
+            "The OTP you entered is incorrect. Please re-enter the OTP.";
+
+        otpMessage.style.display = "block";
+
+
+        // Clear the old OTP
+        otpInput.value = "";
+
+
+        // Enable the button again
+        verifyButton.disabled = false;
+
+        verifyButton.textContent =
+            "VERIFY EMAIL";
+
+
+        // Put cursor back in OTP field
+        otpInput.focus();
+
+
+    } catch (error) {
+
+        console.error(
+            "OTP verification error:",
+            error
+        );
+
+
+        otpMessage.textContent =
+            "Something went wrong. Please try again.";
+
+        otpMessage.style.display = "block";
+
+
+        verifyButton.disabled = false;
+
+        verifyButton.textContent =
+            "VERIFY EMAIL";
+
+        otpInput.focus();
+
+    }
+
+});
+
+
+        /* =================================
+           RESEND CODE
+        ================================= */
+
+        resendButton.addEventListener("click", async function () {
+
+            if (resendButton.disabled) {
+                return;
+            }
+
+
+            resendButton.disabled = true;
+
+            resendButton.classList.remove("active");
+
+            resendButton.textContent = "SENDING...";
+
+
+            try {
+
+                const response = await fetch(
+                    "/resend-email-change-otp",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: "<%= email %>"
+                        })
+                    }
+                );
+
+
+                if (response.ok) {
+
+                    remainingSeconds = 60;
+
+                    timerElement.classList.remove("expired");
+
+                    resendStatus.textContent =
+                        "A new verification code has been sent.";
+
+                    resendStatus.classList.add("success");
+
+                    resendButton.textContent =
+                        "RESEND CODE";
+
+                    const timerIntervalNew = setInterval(
+                        function () {
+
+                            const minutes =
+                                Math.floor(
+                                    remainingSeconds / 60
+                                );
+
+                            const seconds =
+                                remainingSeconds % 60;
+
+                            timerElement.textContent =
+                                String(minutes).padStart(2, "0") +
+                                ":" +
+                                String(seconds).padStart(2, "0");
+
+                            if (remainingSeconds <= 0) {
+
+                                clearInterval(timerIntervalNew);
+
+                                timerElement.textContent = "00:00";
+
+                                timerElement.classList.add("expired");
+
+                                resendButton.disabled = false;
+
+                                resendButton.classList.add("active");
+
+                                return;
+
+                            }
+
+                            remainingSeconds--;
+
+                        },
+                        1000
+                    );
+
+                } else {
+
+                    resendButton.disabled = false;
+
+                    resendButton.textContent =
+                        "RESEND CODE";
+
+                    resendStatus.textContent =
+                        "Unable to resend the code. Please try again.";
+
+                    resendStatus.classList.add("error");
+
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Resend OTP error:",
+                    error
+                );
+
+                resendButton.disabled = false;
+
+                resendButton.textContent =
+                    "RESEND CODE";
+
+                resendStatus.textContent =
+                    "Something went wrong. Please try again.";
+
+                resendStatus.classList.add("error");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Profile | Zeitelle</title>
+
+<link rel="stylesheet" href="/css/editProfile.css">
+
+
+<style>
+
+.sidebar {
+    width: 227px;
+    background: #f1eee7;
+    padding: 55px 35px;
+    border-right: 1px solid #e4ded4;
+}
+
+.sidebar-title {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin-bottom: 38px;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 24px;
+}
+
+.sidebar-menu a {
+    text-decoration: none;
+    color: #69635c;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover {
+    color: #9b7440;
+}
+
+.sidebar-menu .active {
+    color: #9b7440;
+    font-weight: 600;
+}
+
+.logout-link {
+    color: #9b4d45 !important;
+}
+
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="header">
+
+    <a href="/" class="logo">
+        ZEITELLE
+    </a>
+
+
+    <nav class="nav">
+
+        <a href="/">
+            COLLECTIONS
+        </a>
+
+        <a href="/">
+            HERITAGE
+        </a>
+
+        <a href="/">
+            BOUTIQUE
+        </a>
+
+    </nav>
+
+
+    <div class="header-icons">
+
+        <a href="/" title="Search">
+            ⌕
+        </a>
+
+        <a href="/wishlist" title="Wishlist">
+            ♡
+        </a>
+
+        <a href="/profile" title="Profile">
+            ♙
+        </a>
+
+<a href="/cart" class="header-icon">
+
+    <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+    >
+
+        <path d="M5 8h14l-1 13H6L5 8z"></path>
+
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+
+    </svg>
+
+</a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================
+     PAGE
+========================================= -->
+
+<div class="page">
+
+
+        <!-- =====================================
+             SIDEBAR
+        ===================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                My Account
+            </div>
+
+
+            <ul class="sidebar-menu">
+
+
+                <li>
+
+                    <a
+                        href="/profile"
+                        class="active"
+                    >
+                        Account Overview
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/">
+                        My Orders
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/wishlist">
+                        My Wishlist
+                    </a>
+
+                </li>
+
+
+                <li>
+                    <a href="/profile#addresses">
+                        Addresses
+                    </a>
+                </li>
+
+
+                <li>
+
+                    <a href="/">
+                        Wallet
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/">
+                        My Coupons
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/profile/edit">
+                        Account Settings
+                    </a>
+
+                </li>
+
+
+                <li>
+                    <a
+                        href="/logout"
+                        onclick="openLogoutModal(event)"
+                        class="logout-link"
+                    >
+                        Logout
+                    </a>
+                </li>
+
+
+            </ul>
+
+        </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main class="main-content">
+
+
+        <!-- =========================================
+             FLASH MESSAGES
+        ========================================= -->
+
+        <% if (successMessage && successMessage.length > 0) { %>
+
+            <div class="alert alert-success">
+
+                <span>✓</span>
+
+                <%= successMessage[0] %>
+
+            </div>
+
+        <% } %>
+
+
+        <% if (errorMessage && errorMessage.length > 0) { %>
+
+            <div class="alert alert-error">
+
+                <span>!</span>
+
+                <%= errorMessage[0] %>
+
+            </div>
+
+        <% } %>
+
+
+
+        <!-- =========================================
+             PAGE HEADING
+        ========================================= -->
+
+        <h1 class="page-title">
+            ACCOUNT SETTINGS
+        </h1>
+
+        <p class="page-subtitle">
+            Update your personal information and manage your account security.
+        </p>
+
+
+
+        <!-- =========================================
+             PERSONAL INFORMATION
+        ========================================= -->
+
+        <section class="settings-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Personal Information
+                    </h2>
+
+                    <p>
+                        Keep your account details up to date.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form
+                action="/profile/edit"
+                method="POST"
+                class="profile-form"
+            >
+
+
+                <!-- FIRST + LAST NAME -->
+
+                <div class="form-row two-columns">
+
+
+                    <div class="form-group">
+
+                        <label for="firstName">
+                            FIRST NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            value="<%= user.firstName || '' %>"
+                            required
+                            minlength="3"
+                            autocomplete="given-name"
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="lastName">
+                            LAST NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            value="<%= user.lastName || '' %>"
+                            required
+                            minlength="3"
+                            autocomplete="family-name"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            PHONE NUMBER
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="<%= user.phone || '' %>"
+                            autocomplete="tel"
+                            placeholder="Enter your phone number"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL - READ ONLY -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            EMAIL ADDRESS
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            value="<%= user.email || '' %>"
+                            readonly
+                            class="readonly-input"
+                        >
+
+                        <small>
+                            To change your email address, use the Change Email option below.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                    <a
+                        href="/profile"
+                        class="cancel-btn"
+                    >
+                        CANCEL
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        SAVE CHANGES
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- =========================================
+             SECURITY
+        ========================================= -->
+
+        <section class="security-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Security
+                    </h2>
+
+                    <p>
+                        Manage your email address and password.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="security-row">
+
+                <div class="security-content">
+
+                    <span class="security-label">
+                        Email Address
+                    </span>
+
+                    <span class="security-value">
+                        <%= user.email %>
+                    </span>
+
+                </div>
+
+
+                <a
+                    href="/profile/change-email"
+                    class="change-link"
+                >
+                    CHANGE EMAIL
+                </a>
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <% if (!user.googleId) { %>
+
+                <div class="security-row">
+
+                    <div class="security-content">
+
+                        <span class="security-label">
+                            Password
+                        </span>
+
+                        <span class="security-value password-value">
+                            ••••••••••••
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="/profile/change-password"
+                        class="change-link"
+                    >
+                        CHANGE PASSWORD
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="google-security-message">
+
+                    <strong>
+                        Google Account
+                    </strong>
+
+                    <p>
+                        Password management is handled through your Google account.
+                    </p>
+
+                </div>
+
+            <% } %>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             ADDRESS MANAGEMENT
+        ========================================= -->
+
+        <section class="address-card">
+
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Addresses
+                    </h2>
+
+                    <p>
+                        Manage your saved delivery addresses.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/profile/addresses/add"
+                    class="add-address-btn"
+                >
+                    + ADD ADDRESS
+                </a>
+
+            </div>
+
+
+
+            <% if (user.address && user.address.length > 0) { %>
+
+
+                <div class="address-list">
+
+
+                    <% user.address.forEach(address => { %>
+
+
+                        <div class="address-item">
+
+
+                            <div class="address-item-top">
+
+
+                                <div>
+
+                                    <h3>
+                                        <%= address.fullName || "No name" %>
+                                    </h3>
+
+                                    <% if (address.isDefault) { %>
+
+                                        <span class="default-badge">
+                                            DEFAULT
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+
+                                <div class="address-actions">
+
+                                    <a
+                                        href="/profile/addresses/edit/<%= address._id %>"
+                                        class="small-edit-btn"
+                                    >
+                                        EDIT
+                                    </a>
+
+
+                                    <form
+                                        action="/profile/addresses/delete/<%= address._id %>"
+                                        method="POST"
+                                        onsubmit="return confirmDeleteAddress(event)"
+                                    >
+
+                                        <button
+                                            type="submit"
+                                            class="small-delete-btn"
+                                        >
+                                            DELETE
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="address-details">
+
+                                <% if (address.phone) { %>
+
+                                    <p>
+                                        <%= address.phone %>
+                                    </p>
+
+                                <% } %>
+
+
+                                <% if (address.street) { %>
+
+                                    <p>
+                                        <%= address.street %>
+                                    </p>
+
+                                <% } %>
+
+
+                                <p>
+
+                                    <% if (address.city) { %>
+                                        <%= address.city %>
+                                    <% } %>
+
+                                    <% if (address.state) { %>
+                                        , <%= address.state %>
+                                    <% } %>
+
+                                    <% if (address.pincode) { %>
+                                        - <%= address.pincode %>
+                                    <% } %>
+
+                                </p>
+
+                            </div>
+
+
+
+                            <% if (!address.isDefault) { %>
+
+                                <form
+                                    action="/profile/addresses/default/<%= address._id %>"
+                                    method="POST"
+                                    class="default-form"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="set-default-btn"
+                                    >
+                                        SET AS DEFAULT
+                                    </button>
+
+                                </form>
+
+                            <% } %>
+
+
+                        </div>
+
+
+                    <% }) %>
+
+
+                </div>
+
+
+            <% } else { %>
+
+
+                <div class="empty-address">
+
+                    <p>
+                        You have not added any delivery addresses yet.
+                    </p>
+
+                    <a
+                        href="/profile/addresses/add"
+                        class="add-address-btn"
+                    >
+                        + ADD YOUR FIRST ADDRESS
+                    </a>
+
+                </div>
+
+
+            <% } %>
+
+
+        </section>
+
+
+
+        <!-- =========================================
+             ACCOUNT ACTIONS
+        ========================================= -->
+
+        <section class="bottom-section">
+
+            <div>
+
+                <h3>
+                    Need assistance?
+                </h3>
+
+                <p>
+                    Our Concierge Service is here to assist you.
+                </p>
+
+            </div>
+
+
+            <a href="/">
+                CONTACT OUR CONCIERGE →
+            </a>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+
+<!-- =========================================
+     LOGOUT MODAL
+========================================= -->
+
+<div
+    id="logoutModal"
+    class="logout-modal"
+>
+
+    <div class="logout-modal-content">
+
+
+        <button
+            type="button"
+            class="logout-close"
+            onclick="closeLogoutModal()"
+        >
+            &times;
+        </button>
+
+
+        <div class="logout-icon">
+            ↪
+        </div>
+
+
+        <h2>
+            Logout?
+        </h2>
+
+
+        <p>
+            Are you sure you want to logout from your ZEITELLE account?
+        </p>
+
+
+        <div class="logout-actions">
+
+            <button
+                type="button"
+                class="cancel-btn"
+                onclick="closeLogoutModal()"
+            >
+                CANCEL
+            </button>
+
+
+            <a
+                href="/logout"
+                class="confirm-logout-btn"
+            >
+                LOGOUT
+            </a>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+
+    /* =========================================
+       ALERT AUTO HIDE
+    ========================================= */
+
+    setTimeout(() => {
+
+        const alerts =
+            document.querySelectorAll(".alert");
+
+        alerts.forEach(alert => {
+
+            alert.style.opacity = "0";
+
+            alert.style.transform =
+                "translateY(-10px)";
+
+            setTimeout(() => {
+
+                alert.remove();
+
+            }, 300);
+
+        });
+
+    }, 3000);
+
+
+
+    /* =========================================
+       LOGOUT MODAL
+    ========================================= */
+
+    function openLogoutModal(event) {
+
+        event.preventDefault();
+
+        const modal =
+            document.getElementById("logoutModal");
+
+        if (modal) {
+
+            modal.classList.add("active");
+
+        }
+
+    }
+
+
+    function closeLogoutModal() {
+
+        const modal =
+            document.getElementById("logoutModal");
+
+        if (modal) {
+
+            modal.classList.remove("active");
+
+        }
+
+    }
+
+
+
+    /* =========================================
+       CLOSE MODAL OUTSIDE CLICK
+    ========================================= */
+
+    const logoutModal =
+        document.getElementById("logoutModal");
+
+
+    if (logoutModal) {
+
+        logoutModal.addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === logoutModal) {
+
+                    closeLogoutModal();
+
+                }
+
+            }
+        );
+
+    }
+
+
+
+    /* =========================================
+       ESCAPE KEY
+    ========================================= */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Escape") {
+
+                closeLogoutModal();
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================================
+       ADDRESS DELETE CONFIRMATION
+    ========================================= */
+
+    function confirmDeleteAddress(event) {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this address?"
+        );
+
+        if (!confirmed) {
+
+            event.preventDefault();
+
+            return false;
+
+        }
+
+        return true;
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

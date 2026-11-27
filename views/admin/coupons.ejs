@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coupons | ZEITELLE Admin</title>
+
+    <link rel="stylesheet" href="/css/adminCoupons.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <a href="/admin/dashboard" class="brand">
+            <span class="brand-name">ZEITELLE</span>
+            <span class="brand-caption">ADMINISTRATION</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-link">
+                <span class="nav-icon">⌂</span> Dashboard
+            </a>
+
+            <a href="/admin/orders" class="nav-link">
+                <span class="nav-icon">▤</span> Orders
+            </a>
+
+            <a href="/admin/users" class="nav-link">
+                <span class="nav-icon">♙</span> Customers
+            </a>
+
+            <a href="/admin/products" class="nav-link">
+                <span class="nav-icon">◷</span> Inventory
+            </a>
+
+            <a href="/admin/categories" class="nav-link">
+                <span class="nav-icon">▦</span> Categories
+            </a>
+
+            <a href="/admin/coupons" class="nav-link active">
+                <span class="nav-icon">◇</span> Coupons
+            </a>
+
+            <a href="/admin/offers" class="nav-link">
+                <span class="nav-icon">✧</span> Offers
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                TIMELESS DESIGN.<br>
+                EXCEPTIONAL DETAIL.
+            </div>
+
+            <button type="button" class="logout-link" id="logoutButton">
+                ↗ &nbsp; Sign out
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Administration / Marketing</div>
+                <div class="topbar-title">Coupon Management</div>
+            </div>
+
+            <div class="admin-chip">
+                <span class="admin-dot"></span>
+                Administrator
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">CUSTOMER REWARDS</p>
+                    <h1>Coupons</h1>
+
+                    <p class="page-description">
+                        Create and manage exclusive discounts for the ZEITELLE collection.
+                    </p>
+                </div>
+
+                <a href="/admin/coupons/add" class="primary-button">
+                    <span>＋</span> Create coupon
+                </a>
+            </div>
+
+            <!-- SERVER MESSAGE -->
+            <% if (typeof message !== "undefined" && message) { %>
+                <div class="notice <%= messageType === "error" ? "notice-error" : "notice-success" %>">
+                    <%= message %>
+                </div>
+            <% } %>
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL COUPONS</span>
+                        <span class="stat-icon">◇</span>
+                    </div>
+
+                    <div class="stat-number"><%= totalCoupons %></div>
+                    <div class="stat-caption">Created discount codes</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">ACTIVE</span>
+                        <span class="stat-icon status-icon">●</span>
+                    </div>
+
+                    <div class="stat-number"><%= activeCoupons %></div>
+                    <div class="stat-caption">Enabled coupon codes</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">INACTIVE</span>
+                        <span class="stat-icon muted-icon">○</span>
+                    </div>
+
+                    <div class="stat-number"><%= inactiveCoupons %></div>
+                    <div class="stat-caption">Disabled coupon codes</div>
+                </div>
+
+            </div>
+
+            <!-- COUPON TABLE PANEL -->
+            <section class="panel table-panel">
+
+                <div class="table-heading">
+                    <div>
+                        <p class="eyebrow">YOUR DISCOUNT PROGRAM</p>
+                        <h2>All coupons</h2>
+                    </div>
+
+                    <div class="table-count">
+                        <%= coupons.length %> entries
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="table-toolbar">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+
+                        <input
+                            id="couponSearch"
+                            type="search"
+                            placeholder="Search coupon codes..."
+                            aria-label="Search coupons"
+                            value="<%= search || '' %>"
+                        >
+                    </div>
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all" <%= status === "all" ? "selected" : "" %>>
+                            All statuses
+                        </option>
+
+                        <option value="active" <%= status === "active" ? "selected" : "" %>>
+                            Active
+                        </option>
+
+                        <option value="inactive" <%= status === "inactive" ? "selected" : "" %>>
+                            Inactive
+                        </option>
+                    </select>
+
+                </div>
+
+                <!-- COUPON TABLE -->
+                <div class="table-scroll">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>COUPON</th>
+                                <th>DISCOUNT</th>
+                                <th>MIN. ORDER</th>
+                                <th>USAGE</th>
+                                <th>EXPIRY</th>
+                                <th>STATUS</th>
+                                <th class="actions-heading">ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="couponTableBody">
+
+                            <% coupons.forEach(coupon => { %>
+
+                                <%
+                                    const used = Number(coupon.usedCount || 0);
+
+                                    const hasLimit =
+                                        coupon.usageLimit !== null &&
+                                        coupon.usageLimit !== undefined;
+
+                                    const usageText = hasLimit
+                                        ? `${used} / ${coupon.usageLimit}`
+                                        : `${used} / Unlimited`;
+
+                                    const expired =
+                                        new Date(coupon.expiresAt) < new Date();
+
+                                    const scheduled =
+                                        new Date(coupon.startsAt) > new Date();
+
+                                    const couponStatus = !coupon.isActive
+                                        ? "inactive"
+                                        : expired
+                                            ? "expired"
+                                            : scheduled
+                                                ? "scheduled"
+                                                : "active";
+
+                                    const couponStatusLabel = {
+                                        active: "Active",
+                                        inactive: "Inactive",
+                                        expired: "Expired",
+                                        scheduled: "Scheduled"
+                                    }[couponStatus];
+                                %>
+
+                                <tr
+                                    class="coupon-row"
+                                    data-code="<%= coupon.code.toLowerCase() %>"
+                                    data-status="<%= coupon.isActive ? 'active' : 'inactive' %>"
+                                >
+
+                                    <!-- COUPON CODE -->
+                                    <td>
+                                        <div class="coupon-cell">
+
+                                            <div class="coupon-avatar">◇</div>
+
+                                            <div class="coupon-info">
+                                                <span class="coupon-code">
+                                                    <%= coupon.code %>
+                                                </span>
+
+                                                <span class="coupon-description">
+                                                    <%= coupon.description || "ZEITELLE discount coupon" %>
+                                                </span>
+                                            </div>
+
+                                        </div>
+                                    </td>
+
+                                    <!-- DISCOUNT -->
+                                    <td>
+                                        <span class="discount-value">
+                                            <% if (coupon.discountType === "PERCENTAGE") { %>
+                                                <%= coupon.discountValue %>%
+                                            <% } else { %>
+                                                ₹<%= Number(coupon.discountValue).toLocaleString("en-IN") %>
+                                            <% } %>
+                                        </span>
+
+                                        <span class="discount-type">
+                                            <%= coupon.discountType === "PERCENTAGE" ? "Percentage" : "Fixed amount" %>
+                                        </span>
+                                    </td>
+
+                                    <!-- MINIMUM ORDER -->
+                                    <td>
+                                        ₹<%= Number(coupon.minOrderAmount || 0).toLocaleString("en-IN") %>
+                                    </td>
+
+                                    <!-- USAGE -->
+                                    <td>
+                                        <span class="usage-value"><%= usageText %></span>
+
+                                        <span class="usage-caption">
+                                            <% if (hasLimit) { %>
+                                                <%= Math.max(0, coupon.usageLimit - used) %> remaining
+                                            <% } else { %>
+                                                No usage limit
+                                            <% } %>
+                                        </span>
+                                    </td>
+
+                                    <!-- EXPIRY -->
+                                    <td>
+                                        <span class="expiry-date">
+                                            <%= new Date(coupon.expiresAt).toLocaleDateString("en-IN", {
+                                                day: "2-digit",
+                                                month: "short",
+                                                year: "numeric"
+                                            }) %>
+                                        </span>
+                                    </td>
+
+                                    <!-- STATUS -->
+                                    <td>
+                                        <span class="status-pill <%= couponStatus %>">
+                                            <span class="status-dot"></span>
+                                            <%= couponStatusLabel %>
+                                        </span>
+                                    </td>
+
+                                    <!-- ACTIONS -->
+                                    <td>
+                                        <div class="action-buttons">
+
+                                            <a
+                                                href="/admin/coupons/edit/<%= coupon._id %>"
+                                                class="icon-button edit-button"
+                                                title="Edit coupon"
+                                                aria-label="Edit <%= coupon.code %>"
+                                            >✎</a>
+
+                                            <form
+                                                action="/admin/coupons/toggle-status/<%= coupon._id %>"
+                                                method="POST"
+                                                class="inline-form"
+                                            >
+                                                <button type="submit" class="text-action">
+                                                    <%= coupon.isActive ? "Deactivate" : "Activate" %>
+                                                </button>
+                                            </form>
+
+                                            <form
+                                                action="/admin/coupons/delete/<%= coupon._id %>"
+                                                method="POST"
+                                                class="inline-form delete-form"
+                                                data-code="<%= coupon.code %>"
+                                            >
+                                                <button
+                                                    type="submit"
+                                                    class="icon-button delete-button"
+                                                    title="Delete coupon"
+                                                    aria-label="Delete <%= coupon.code %>"
+                                                >⌫</button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                            <!-- EMPTY STATE -->
+                            <tr id="emptyRow" class="empty-row">
+                                <td colspan="7" class="empty-state">
+                                    <div class="empty-symbol">◇</div>
+                                    <strong>No coupons found</strong>
+                                    <span>Create a coupon or adjust your search.</span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <!-- TABLE FOOTER -->
+                <div class="table-footer">
+                    <span>
+                        Usage reflects successfully placed and paid orders.
+                    </span>
+
+                    <span>ZEITELLE · MARKETING</span>
+                </div>
+
+            </section>
+
+            <!-- PAGE FOOTER -->
+            <footer class="page-footer">
+                <span>© <%= new Date().getFullYear() %> ZEITELLE</span>
+                <span>CRAFTED FOR TIMELESS LIVING</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+    <div class="modal-card logout-card" role="dialog" aria-modal="true">
+
+        <div class="logout-symbol">↗</div>
+
+        <p class="eyebrow">ADMINISTRATION</p>
+
+        <h2>Sign out?</h2>
+
+        <p class="modal-description">
+            Are you sure you want to leave your admin session?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="secondary-button" id="cancelLogout">
+                Stay here
+            </button>
+
+            <form action="/admin/logout" method="POST">
+                <button type="submit" class="primary-button">
+                    Sign out
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal-overlay" id="deleteModal" aria-hidden="true">
+
+    <div class="modal-card delete-confirm-card" role="dialog" aria-modal="true">
+
+        <div class="delete-confirm-symbol">!</div>
+
+        <p class="eyebrow">CONFIRM DELETION</p>
+
+        <h2>Are you sure?</h2>
+
+        <p class="modal-description">
+            Do you really want to delete
+            <strong id="deleteCouponCode"></strong>?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="secondary-button" id="cancelDelete">
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="primary-button delete-confirm-button"
+                id="confirmDelete"
+            >
+                Yes, Delete
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ELEMENT REFERENCES
+    const couponSearch = document.getElementById("couponSearch");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const rows = [
+        ...document.querySelectorAll(".coupon-row")
+    ];
+
+    const emptyRow = document.getElementById("emptyRow");
+
+    const logoutModal = document.getElementById("logoutModal");
+    const deleteModal = document.getElementById("deleteModal");
+
+    const deleteCouponCode = document.getElementById("deleteCouponCode");
+
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+
+    let selectedDeleteForm = null;
+
+
+    // MODAL FUNCTIONS
+    function openModal(modal) {
+        if (!modal) return;
+
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.classList.add("modal-open");
+    }
+
+    function closeModal(modal) {
+        if (!modal) return;
+
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+
+        if (!document.querySelector(".modal-overlay.show")) {
+            document.body.classList.remove("modal-open");
+        }
+    }
+
+
+    // SEARCH AND FILTER
+    function filterCoupons() {
+        const query = couponSearch.value.trim().toLowerCase();
+        const status = statusFilter.value;
+
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+            const code = row.dataset.code || "";
+            const rowStatus = row.dataset.status || "";
+
+            const matchesSearch = code.includes(query);
+
+            const matchesStatus =
+                status === "all" || rowStatus === status;
+
+            const visible = matchesSearch && matchesStatus;
+
+            row.style.display = visible ? "" : "none";
+
+            if (visible) visibleCount++;
+        });
+
+        emptyRow.style.display =
+            visibleCount === 0 ? "" : "none";
+    }
+
+    couponSearch.addEventListener("input", filterCoupons);
+    statusFilter.addEventListener("change", filterCoupons);
+
+    filterCoupons();
+
+
+    // LOGOUT MODAL
+    document
+        .getElementById("logoutButton")
+        .addEventListener("click", () => {
+            openModal(logoutModal);
+        });
+
+    document
+        .getElementById("cancelLogout")
+        .addEventListener("click", () => {
+            closeModal(logoutModal);
+        });
+
+
+    // DELETE MODAL
+    document.querySelectorAll(".delete-form").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            selectedDeleteForm = form;
+
+            deleteCouponCode.textContent =
+                `"${form.dataset.code}"`;
+
+            openModal(deleteModal);
+        });
+    });
+
+    cancelDelete.addEventListener("click", () => {
+        closeModal(deleteModal);
+        selectedDeleteForm = null;
+    });
+
+    confirmDelete.addEventListener("click", () => {
+        if (!selectedDeleteForm) return;
+
+        const formToSubmit = selectedDeleteForm;
+
+        selectedDeleteForm = null;
+
+        closeModal(deleteModal);
+
+        formToSubmit.submit();
+    });
+
+
+    // CLOSE MODALS ON OUTSIDE CLICK
+    [logoutModal, deleteModal].forEach((modal) => {
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+                closeModal(modal);
+
+                if (modal === deleteModal) {
+                    selectedDeleteForm = null;
+                }
+            }
+        });
+    });
+
+
+    // CLOSE MODALS WITH ESCAPE
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            closeModal(logoutModal);
+            closeModal(deleteModal);
+
+            selectedDeleteForm = null;
+        }
+    });
+
+
+    // AUTO DISMISS NOTICES
+    document.querySelectorAll(".notice").forEach((alert) => {
+        setTimeout(() => {
+            alert.style.transition =
+                "opacity 0.4s ease, transform 0.4s ease";
+
+            alert.style.opacity = "0";
+            alert.style.transform = "translateY(-10px)";
+
+            setTimeout(() => alert.remove(), 400);
+        }, 3000);
+    });
+
+
+    // CLEAN QUERY PARAMETERS
+    if (window.location.search) {
+        window.history.replaceState(
+            {},
+            document.title,
+            window.location.pathname
+        );
+    }
+
+});
+</script>
+
+</body>
+</html>

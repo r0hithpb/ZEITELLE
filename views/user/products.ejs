@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Collections | Zeitelle</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/products.css"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+     <!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="navbar-left">
+
+        <div class="logo">
+            <a href="/">
+                ZEITELLE
+            </a>
+        </div>
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a
+            href="/products"
+            class="active"
+        >
+            COLLECTIONS
+        </a>
+
+        <a href="#">
+            HERITAGE
+        </a>
+
+        <a href="#">
+            BOUTIQUE
+        </a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+
+<!-- SEARCH -->
+
+<form
+    class="search-box"
+    action="/products"
+    method="GET"
+>
+
+    <span class="search-icon">
+
+        <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+        >
+
+            <circle
+                cx="11"
+                cy="11"
+                r="7"
+            />
+
+            <path
+                d="M20 20L16.65 16.65"
+            />
+
+        </svg>
+
+    </span>
+
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Masterpieces"
+        value="<%= typeof search !== 'undefined' ? search : '' %>"
+    >
+
+</form>
+
+
+
+
+
+
+<!-- WISHLIST NAVIGATION -->
+<a
+    href="/wishlist"
+    class="nav-icon"
+    aria-label="View Wishlist"
+    title="My Wishlist"
+>
+    <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+    >
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+    </svg>
+</a>
+
+
+
+
+        <!-- ACCOUNT -->
+
+        <a
+            href="/profile"
+            class="nav-icon"
+            aria-label="Account"
+        >
+
+            <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+            >
+
+                <circle
+                    cx="12"
+                    cy="7"
+                    r="3.2"
+                />
+
+                <path
+                    d="M5.5 20c.8-3.5 3.1-5.4 6.5-5.4s5.7 1.9 6.5 5.4"
+                />
+
+            </svg>
+
+        </a>
+
+
+        <!-- BAG -->
+
+        <a
+            href="/cart"
+            class="nav-icon bag-icon"
+            aria-label="Shopping bag"
+        >
+
+            <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+            >
+
+                <path
+                    d="M5 8h14l-1 13H6L5 8z"
+                />
+
+                <path
+                    d="M9 8V6a3 3 0 0 1 6 0v2"
+                />
+
+            </svg>
+
+            <span class="bag-count">
+                <%= typeof cartCount !== "undefined" ? cartCount : 0 %>
+            </span>
+                
+
+</a>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     PAGE HEADER
+===================================================== -->
+
+<main>
+
+
+<section class="page-header">
+
+    <div class="breadcrumb">
+
+        <a href="/">
+            HOME
+        </a>
+
+        <span>
+            ›
+        </span>
+
+        <span class="breadcrumb-active">
+            COLLECTIONS
+        </span>
+
+    </div>
+
+
+    <h1>
+        Artisanal Masterpieces
+    </h1>
+
+</section>
+
+
+
+<!-- =====================================================
+     PRODUCTS SECTION
+===================================================== -->
+
+<section class="collection-section">
+
+
+    <!-- ================================================
+         TOP BAR
+    ================================================= -->
+
+    <div class="collection-topbar">
+
+
+        <div class="mobile-filter-trigger">
+
+            <button
+                type="button"
+                onclick="toggleFilters()"
+            >
+
+                <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                >
+
+                    <line
+                        x1="4"
+                        y1="6"
+                        x2="20"
+                        y2="6"
+                    />
+
+                    <line
+                        x1="7"
+                        y1="12"
+                        x2="17"
+                        y2="12"
+                    />
+
+                    <line
+                        x1="10"
+                        y1="18"
+                        x2="14"
+                        y2="18"
+                    />
+
+                </svg>
+
+                FILTERS
+
+            </button>
+
+        </div>
+
+
+            <div class="product-result">
+                Showing
+                <strong>
+                    <%= products.length %>
+                </strong>
+                of
+                <strong>
+                    <%= totalProducts %>
+                </strong>
+                Products
+            </div>
+
+
+
+        <div class="sort-wrapper">
+
+            <span class="sort-label">
+                Sort by:
+            </span>
+
+
+            <div class="custom-sort">
+
+                <select
+                    id="sort"
+                    class="sort-select"
+                    onchange="sortProducts(this.value)"
+                >
+
+                <option
+                    value="newest"
+                    <%= sortOption === "newest" ? "selected" : "" %>
+                >
+                    Most Popular
+                </option>
+
+                <option
+                    value="priceLow"
+                    <%= sortOption === "priceLow" ? "selected" : "" %>
+                >
+                    Price: Low to High
+                </option>
+
+                <option
+                    value="priceHigh"
+                    <%= sortOption === "priceHigh" ? "selected" : "" %>
+                >
+                    Price: High to Low
+                </option>
+
+                <option
+                    value="nameAZ"
+                    <%= sortOption === "nameAZ" ? "selected" : "" %>
+                >
+                    Name: A-Z
+                </option>
+
+                <option
+                    value="nameZA"
+                    <%= sortOption === "nameZA" ? "selected" : "" %>
+                >
+                    Name: Z-A
+                </option>
+
+                </select>
+
+
+                <svg
+                    class="sort-chevron"
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+
+                    <path
+                        d="m6 9 6 6 6-6"
+                    />
+
+                </svg>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================
+         MAIN COLLECTION LAYOUT
+    ================================================= -->
+
+    <div class="collection-layout">
+
+
+        <!-- ============================================
+             FILTER SIDEBAR
+        ============================================= -->
+
+        <aside
+            class="filter-sidebar"
+            id="filterSidebar"
+        >
+        <form 
+        action="/products"
+        method="GET"
+        id="filterForm"
+        >
+
+        <!-- PRESERVE SEARCH -->
+
+<input
+    type="hidden"
+    name="search"
+    value="<%= search || '' %>"
+>
+
+
+<!-- PRESERVE SORT -->
+
+<input
+    type="hidden"
+    name="sort"
+    value="<%= sortOption || 'newest' %>"
+>
+
+
+            <div class="filter-heading">
+
+                <span>
+                    FILTERS
+                </span>
+
+
+                <button
+                    type="button"
+                    class="filter-settings"
+                    aria-label="Filter settings"
+                >
+
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                    >
+
+                        <line
+                            x1="4"
+                            y1="6"
+                            x2="20"
+                            y2="6"
+                        />
+
+                        <circle
+                            cx="9"
+                            cy="6"
+                            r="2"
+                            fill="#f7f3ec"
+                        />
+
+                        <line
+                            x1="4"
+                            y1="12"
+                            x2="20"
+                            y2="12"
+                        />
+
+                        <circle
+                            cx="15"
+                            cy="12"
+                            r="2"
+                            fill="#f7f3ec"
+                        />
+
+                        <line
+                            x1="4"
+                            y1="18"
+                            x2="20"
+                            y2="18"
+                        />
+
+                        <circle
+                            cx="11"
+                            cy="18"
+                            r="2"
+                            fill="#f7f3ec"
+                        />
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+            
+
+
+
+
+
+
+<!-- CATEGORY -->
+
+
+<!-- CATEGORY -->
+
+<div class="filter-group">
+
+    <button
+        type="button"
+        class="filter-title"
+        onclick="toggleFilter(this)"
+    >
+        <span>CATEGORY</span>
+        <span class="filter-plus">+</span>
+    </button>
+
+    <div class="filter-options">
+
+        <!-- ALL -->
+
+        <label class="filter-option">
+
+            <input
+                type="radio"
+                name="category"
+                value=""
+                <%= !category && sortOption !== "relevance" ? "checked" : "" %>
+            >
+
+            <span>ALL</span>
+
+        </label>
+
+
+        <!-- DYNAMIC CATEGORIES -->
+
+        <% categories.forEach(categoryItem => { %>
+
+            <label class="filter-option">
+
+                <input
+                    type="radio"
+                    name="category"
+                    value="<%= categoryItem.name %>"
+                    <%= category && category.toLowerCase() === categoryItem.name.toLowerCase() ? "checked" : "" %>
+                >
+
+                <span>
+                    <%= categoryItem.name.toUpperCase() %>
+                </span>
+
+            </label>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+
+
+            <!-- PRICE -->
+
+<div class="filter-group">
+
+    <div class="filter-section-title">
+        PRICE RANGE
+    </div>
+
+    <div class="price-slider">
+
+        <div class="price-track"></div>
+
+        <div
+            class="price-progress"
+            id="priceProgress"
+        ></div>
+
+        <input
+            type="range"
+            id="minPriceRange"
+            min="<%= availableMinPrice %>"
+            max="<%= availableMaxPrice %>"
+            value="<%= minPrice !== null ? minPrice : availableMinPrice %>"
+            step="1000"
+        >
+
+        <input
+            type="range"
+            id="maxPriceRange"
+            min="<%= availableMinPrice %>"
+            max="<%= availableMaxPrice %>"
+            value="<%= maxPrice !== null ? maxPrice : availableMaxPrice %>"
+            step="1000"
+        >
+
+    </div>
+
+    <div class="price-values">
+
+        <span id="minPriceDisplay">
+            ₹<%= minPrice !== null ? minPrice.toLocaleString("en-IN") : availableMinPrice.toLocaleString("en-IN") %>
+        </span>
+
+        <span id="maxPriceDisplay">
+            ₹<%= maxPrice !== null ? maxPrice.toLocaleString("en-IN") : availableMaxPrice.toLocaleString("en-IN") %>
+        </span>
+
+    </div>
+
+    <!-- Values actually submitted to backend -->
+
+    <input
+        type="hidden"
+        name="minPrice"
+        id="minPriceInput"
+        value="<%= minPrice !== null ? minPrice : '' %>"
+    >
+
+    <input
+        type="hidden"
+        name="maxPrice"
+        id="maxPriceInput"
+        value="<%= maxPrice !== null ? maxPrice : '' %>"
+    >
+
+</div>
+
+
+<!-- CASE DIAMETER -->
+
+<div class="filter-group">
+
+    <div class="filter-section-title">
+        CASE DIAMETER
+    </div>
+
+    <div class="diameter-grid">
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '28' ? 'selected' : '' %>"
+            data-diameter="28"
+        >
+            28mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '30' ? 'selected' : '' %>"
+            data-diameter="30"
+        >
+            30mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '32' ? 'selected' : '' %>"
+            data-diameter="32"
+        >
+            32mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '34' ? 'selected' : '' %>"
+            data-diameter="34"
+        >
+            34mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '36' ? 'selected' : '' %>"
+            data-diameter="36"
+        >
+            36mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '38' ? 'selected' : '' %>"
+            data-diameter="38"
+        >
+            38mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '40' ? 'selected' : '' %>"
+            data-diameter="40"
+        >
+            40mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '42' ? 'selected' : '' %>"
+            data-diameter="42"
+        >
+            42mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '44' ? 'selected' : '' %>"
+            data-diameter="44"
+        >
+            44mm
+        </button>
+
+        <button
+            type="button"
+            class="<%= caseDiameter === '46' ? 'selected' : '' %>"
+            data-diameter="46"
+        >
+            46mm
+        </button>
+
+    </div>
+
+    <!-- Selected diameter sent to backend -->
+
+    <input
+        type="hidden"
+        name="caseDiameter"
+        id="caseDiameterInput"
+        value="<%= caseDiameter || '' %>"
+    >
+
+</div>
+
+
+
+
+            <!-- APPLY -->
+
+            <button
+                type="submit"
+                class="apply-filter"
+            >
+                APPLY FILTER
+            </button>
+
+        </form>
+
+        </aside>
+
+
+
+        <!-- ============================================
+             PRODUCTS
+        ============================================= -->
+
+        <div class="products-area">
+
+
+            <% if (products.length === 0) { %>
+
+
+                <div class="empty-products">
+
+                    <div class="empty-icon">
+
+                        <svg
+                            width="38"
+                            height="38"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.2"
+                        >
+
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="9"
+                            />
+
+                            <path
+                                d="M8 12h8"
+                            />
+
+                        </svg>
+
+                    </div>
+
+
+                    <h2>
+                        No timepieces available
+                    </h2>
+
+                    <p>
+                        Our collection is currently being updated.
+                        Please check back soon.
+                    </p>
+
+                    <a href="/products">
+                        VIEW COLLECTION
+                    </a>
+
+                </div>
+
+
+            <% } else { %>
+
+
+                <div class="product-grid">
+
+
+                    <% products.forEach(product => { %>
+
+
+                        <article class="product-card">
+
+
+
+<div class="product-image-container">
+
+    <% if (product.image && product.image.length > 0) { %>
+
+
+<a
+    href="/products/<%= product._id %>"
+    class="product-image-link"
+    aria-label="View <%= product.productName %> details"
+>
+    <img
+        src="<%= product.image[0] %>"
+        alt="<%= product.productName %>"
+        class="product-image"
+        loading="lazy"
+        data-images='<%- JSON.stringify(product.image) %>'
+    >
+</a>
+        <% if (product.image.length > 1) { %>
+
+            <button
+                type="button"
+                class="gallery-arrow gallery-prev"
+                aria-label="Previous product image"
+            >
+                &#10094;
+            </button>
+
+            <button
+                type="button"
+                class="gallery-arrow gallery-next"
+                aria-label="Next product image"
+            >
+                &#10095;
+            </button>
+
+            <span class="gallery-counter">
+                1 / <%= product.image.length %>
+            </span>
+
+        <% } %>
+
+    <% } else { %>
+
+        <div class="no-image">
+            <span>NO IMAGE</span>
+        </div>
+
+    <% } %>
+
+    <!-- WISHLIST -->
+
+
+
+
+
+<!-- PRODUCT WISHLIST BUTTON -->
+<form
+    action="/wishlist/add/<%= product._id %>"
+    method="POST"
+    class="wishlist-form"
+    data-product-id="<%= product._id %>"
+>
+    <button
+        type="submit"
+        class="wishlist-button"
+        aria-label="Add to wishlist"
+        aria-pressed="false"
+        title="Add to Wishlist"
+    >
+        <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+        >
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+    </button>
+</form>
+
+
+
+
+</div>
+
+
+
+
+                            <!-- PRODUCT INFORMATION -->
+
+                            <div class="product-details">
+
+
+                                <%
+    const stockCount = Number(product.stock ?? 0);
+%>
+
+<div class="stock-status-container">
+
+    <% if (stockCount <= 0) { %>
+
+        <span class="stock-status sold-out">
+            SOLD OUT
+        </span>
+
+    <% } else if (stockCount <= 3) { %>
+
+        <span class="stock-status low-stock">
+            ONLY <%= stockCount %> LEFT
+        </span>
+
+    <% } else { %>
+
+        <span class="stock-status in-stock">
+            IN STOCK
+        </span>
+
+    <% } %>
+
+</div>
+
+
+                                <div class="product-meta">
+
+                                    <span class="product-brand">
+                                        <%= product.brand %>
+                                    </span>
+
+                                    <span class="product-category">
+                                        <%= product.category %>
+                                    </span>
+
+                                </div>
+
+
+
+                                    <h3 class="product-name">
+                                        <a href="/products/<%= product._id %>">
+                                            <%= product.productName %>
+                                        </a>
+                                    </h3>
+
+                                <div class="product-rating">
+
+                                    <span class="stars">
+                                        ★★★★★
+                                    </span>
+
+                                    <span class="rating">
+                                        4.8/5
+                                    </span>
+
+                                </div>
+
+
+                               
+
+<!-- PRODUCT PRICING -->
+
+
+
+
+<div class="product-price-row">
+
+    <div class="product-pricing">
+
+        <!-- Final selling price after product offer -->
+        <span class="product-price">
+            ₹<%= Number(product.finalPrice ?? product.price).toLocaleString("en-IN") %>
+        </span>
+
+        <!-- Product-specific offer -->
+        <% if (product.offer) { %>
+
+            <div class="product-discount-row">
+
+                <span class="product-original-price">
+                    ₹<%= Number(product.originalPriceBeforeOffer).toLocaleString("en-IN") %>
+                </span>
+
+                <span class="product-discount-badge">
+                    <%= product.offer.discountPercentage %>% OFFER
+                </span>
+
+            </div>
+
+        <% } %>
+
+        <!-- Existing product discount -->
+        <% if (
+            product.orginalPrice != null &&
+            Number(product.orginalPrice) > Number(product.price)
+        ) { %>
+
+            <div class="product-discount-row">
+
+                <span class="product-original-price">
+                    ₹<%= Number(product.orginalPrice).toLocaleString("en-IN") %>
+                </span>
+
+                <span class="product-discount-badge">
+                    <%= product.discountPercentage %>% OFF
+                </span>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+    <!-- Product details link -->
+    <a
+        href="/products/<%= product._id %>"
+        class="view-product"
+    >
+        VIEW DETAIL
+
+        <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+        >
+            <path d="M5 12h13" />
+            <path d="m13 6 6 6-6 6" />
+        </svg>
+
+    </a>
+
+</div>
+
+
+
+
+
+                            </div>
+
+
+                        </article>
+
+
+                    <% }) %>
+
+
+                </div>
+
+
+            <% } %>
+
+
+            <!-- ========================================
+                 PAGINATION
+            ========================================= -->
+
+
+<% if (typeof totalPages !== "undefined" && totalPages > 1) { %>
+
+    <div class="pagination">
+
+        <% if (currentPage > 1) { %>
+            <a
+                href="?<%= new URLSearchParams({
+                    search: search || '',
+                    category: category || '',
+                    minPrice: minPrice ?? '',
+                    maxPrice: maxPrice ?? '',
+                    caseDiameter: caseDiameter || '',
+                    sort: sortOption || 'newest',
+                    page: String(currentPage - 1)
+                }).toString() %>"
+                class="pagination-arrow"
+            >
+                ← Previous
+            </a>
+        <% } else { %>
+            <span class="pagination-arrow disabled">
+                ← Previous
+            </span>
+        <% } %>
+
+        <div class="page-numbers">
+            <% for (let i = 1; i <= totalPages; i++) { %>
+                <a
+                    href="?<%= new URLSearchParams({
+                        search: search || '',
+                        category: category || '',
+                        minPrice: minPrice ?? '',
+                        maxPrice: maxPrice ?? '',
+                        caseDiameter: caseDiameter || '',
+                        sort: sortOption || 'newest',
+                        page: String(i)
+                    }).toString() %>"
+                    class="<%= currentPage === i ? 'active' : '' %>"
+                >
+                    <%= i %>
+                </a>
+            <% } %>
+        </div>
+
+        <% if (currentPage < totalPages) { %>
+            <a
+                href="?<%= new URLSearchParams({
+                    search: search || '',
+                    category: category || '',
+                    minPrice: minPrice ?? '',
+                    maxPrice: maxPrice ?? '',
+                    caseDiameter: caseDiameter || '',
+                    sort: sortOption || 'newest',
+                    page: String(currentPage + 1)
+                }).toString() %>"
+                class="pagination-arrow"
+            >
+                Next →
+            </a>
+        <% } else { %>
+            <span class="pagination-arrow disabled">
+                Next →
+            </span>
+        <% } %>
+
+    </div>
+
+<% } %>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     NEWSLETTER
+===================================================== -->
+
+<section class="newsletter-section">
+
+
+    <div class="newsletter-content">
+
+
+        <div class="newsletter-text">
+
+            <p class="newsletter-eyebrow">
+                THE CIRCLE OF ZEITELLE
+            </p>
+
+
+            <h2>
+
+                Gain exclusive access to
+                <br>
+                new arrivals &amp; limited
+                <br>
+                editions
+
+            </h2>
+
+
+            <p>
+
+                Join the Circle of Zeitelle. Be the first to witness
+                our newest artisanal collections and receive private
+                invitations to bespoke unveiling events.
+
+            </p>
+
+        </div>
+
+
+
+        <form class="newsletter-form">
+
+
+            <div class="newsletter-input">
+
+                <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                >
+
+                    <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="14"
+                        rx="1"
+                    />
+
+                    <path
+                        d="m3 7 9 6 9-6"
+                    />
+
+                </svg>
+
+
+                <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+
+                JOIN THE CLUB
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</section>
+
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <div class="footer-main">
+
+
+        <!-- BRAND -->
+
+        <div class="footer-brand">
+
+
+                <a href="/" class="logo">
+                    ZEITELLE
+                </a>
+
+
+            <p>
+
+                Defining the intersection of
+                <br>
+                horological heritage and
+                <br>
+                contemporary luxury for the
+                <br>
+                modern collector.
+
+            </p>
+
+
+            <div class="social-icons">
+
+                <a href="#" aria-label="Twitter">
+                    𝕏
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    f
+                </a>
+
+                <a href="#" aria-label="Instagram">
+                    ◎
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- EXPLORE -->
+
+        <div class="footer-column">
+
+            <h4>
+                EXPLORE
+            </h4>
+
+            <a href="/products">
+                Collections
+            </a>
+
+            <a href="#">
+                New Arrivals
+            </a>
+
+            <a href="#">
+                Limited Editions
+            </a>
+
+        </div>
+
+
+
+        <!-- ASSISTANCE -->
+
+        <div class="footer-column">
+
+            <h4>
+                ASSISTANCE
+            </h4>
+
+            <a href="#">
+                Shipping &amp; Returns
+            </a>
+
+            <a href="#">
+                Contact Us
+            </a>
+
+            <a href="#">
+                About Us
+            </a>
+
+            <a href="#">
+                Refer &amp; Earn
+            </a>
+
+        </div>
+
+
+
+        <!-- LEGAL -->
+
+        <div class="footer-column">
+
+            <h4>
+                LEGAL
+            </h4>
+
+            <a href="#">
+                Privacy Policy
+            </a>
+
+            <a href="#">
+                Terms of Service
+            </a>
+
+            <a href="#">
+                Our Story
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- FOOTER BOTTOM -->
+
+    <div class="footer-bottom">
+
+
+        <span>
+            © 2024 Zeitelle Horology. All prices in INR.
+        </span>
+
+
+        <div class="footer-bottom-links">
+
+            <a href="#">
+                LEGAL
+            </a>
+
+            <a href="#">
+                PRIVACY POLICY
+            </a>
+
+            <a href="#">
+                COOKIES
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+
+
+
+/* ================= SORT ================= */
+
+function sortProducts(sortValue) {
+
+    const url = new URL(window.location.href);
+
+
+    if (sortValue === "newest") {
+
+        url.searchParams.delete("sort");
+
+    } else {
+
+        url.searchParams.set(
+            "sort",
+            sortValue
+        );
+
+    }
+
+
+    /* Reset pagination */
+
+    url.searchParams.delete("page");
+
+
+    window.location.href =
+        url.toString();
+
+}
+
+
+
+/* ================= FILTER TOGGLE ================= */
+
+function toggleFilter(button) {
+
+    const options = button.nextElementSibling;
+    const plus = button.querySelector(".filter-plus");
+
+    if (options.style.maxHeight && options.style.maxHeight !== "0px") {
+
+        options.style.maxHeight = "0px";
+        options.style.marginTop = "0";
+
+        plus.textContent = "+";
+
+    } else {
+
+        options.style.maxHeight = options.scrollHeight + "px";
+        options.style.marginTop = "14px";
+
+        plus.textContent = "−";
+
+    }
+}
+
+
+
+/* ================= MOBILE FILTER ================= */
+
+function toggleFilters() {
+
+    const sidebar =
+        document.getElementById(
+            "filterSidebar"
+        );
+
+    sidebar.classList.toggle(
+        "mobile-visible"
+    );
+
+}
+
+
+
+
+
+
+
+
+/* ================= WISHLIST UI ================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const forms = document.querySelectorAll(".wishlist-form");
+
+    if (!forms.length) return;
+
+    function setWishlistState(form, isAdded) {
+
+        const button = form.querySelector(".wishlist-button");
+        const productId = form.dataset.productId;
+
+        button.classList.toggle("is-wishlisted", isAdded);
+
+        button.setAttribute("aria-pressed", String(isAdded));
+
+        button.setAttribute(
+            "aria-label",
+            isAdded ? "Remove from wishlist" : "Add to wishlist"
+        );
+
+        button.title = isAdded
+            ? "Remove from Wishlist"
+            : "Add to Wishlist";
+
+        form.action = isAdded
+            ? `/wishlist/remove/${productId}`
+            : `/wishlist/add/${productId}`;
+    }
+
+
+    // Fetch the latest wishlist IDs from the database
+    async function refreshWishlistHearts() {
+
+        try {
+
+            const response = await fetch("/wishlist/ids", {
+                method: "GET",
+                headers: {
+                    Accept: "application/json"
+                },
+                credentials: "same-origin",
+                cache: "no-store"
+            });
+
+            if (response.redirected) return;
+
+            if (!response.ok) {
+                throw new Error("Unable to load wishlist.");
+            }
+
+            const data = await response.json();
+
+            if (!data.success || !Array.isArray(data.productIds)) {
+                return;
+            }
+
+            const savedIds = new Set(
+                data.productIds.map(String)
+            );
+
+            forms.forEach(form => {
+
+                const productId = String(form.dataset.productId);
+
+                setWishlistState(
+                    form,
+                    savedIds.has(productId)
+                );
+
+            });
+
+        } catch (error) {
+
+            console.error("Wishlist refresh error:", error);
+
+        }
+    }
+
+
+    // Initial wishlist status
+    refreshWishlistHearts();
+
+
+    // Update hearts when returning to the listing page
+    window.addEventListener("pageshow", refreshWishlistHearts);
+
+
+    // Handle changes made in another tab
+    window.addEventListener("focus", refreshWishlistHearts);
+
+
+    // Handle add/remove directly from product listing
+    forms.forEach(form => {
+
+        form.addEventListener("submit", async event => {
+
+            event.preventDefault();
+
+            const button = form.querySelector(".wishlist-button");
+
+            if (button.disabled) return;
+
+            const wasAdded = button.classList.contains("is-wishlisted");
+
+            button.disabled = true;
+
+            try {
+
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    headers: {
+                        Accept: "application/json"
+                    },
+                    credentials: "same-origin"
+                });
+
+                if (response.redirected) {
+                    window.location.href = response.url;
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    throw new Error(
+                        data.message || "Unable to update wishlist."
+                    );
+                }
+
+                setWishlistState(
+                    form,
+                    data.action === "added"
+                );
+
+
+                // Show success toast
+                let toast = document.getElementById("wishlistToast");
+
+                if (!toast) {
+
+                    toast = document.createElement("div");
+
+                    toast.id = "wishlistToast";
+                    toast.className = "wishlist-toast";
+
+                    toast.setAttribute("role", "status");
+                    toast.setAttribute("aria-live", "polite");
+
+                    document.body.appendChild(toast);
+                }
+
+                toast.textContent = data.message;
+
+                toast.classList.add("show");
+
+                clearTimeout(toast.hideTimer);
+
+                toast.hideTimer = setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 2200);
+
+            } catch (error) {
+
+                console.error("Wishlist error:", error);
+
+                setWishlistState(form, wasAdded);
+
+                alert(error.message || "Unable to update wishlist.");
+
+            } finally {
+
+                button.disabled = false;
+
+            }
+
+        });
+
+    });
+
+});
+
+
+
+
+    /* ================= PRICE RANGE ================= */
+
+const minPriceRange =
+    document.getElementById("minPriceRange");
+
+const maxPriceRange =
+    document.getElementById("maxPriceRange");
+
+const minPriceInput =
+    document.getElementById("minPriceInput");
+
+const maxPriceInput =
+    document.getElementById("maxPriceInput");
+
+const minPriceDisplay =
+    document.getElementById("minPriceDisplay");
+
+const maxPriceDisplay =
+    document.getElementById("maxPriceDisplay");
+
+const priceProgress =
+    document.getElementById("priceProgress");
+
+
+function formatPrice(value) {
+
+    return Number(value).toLocaleString("en-IN");
+
+}
+
+
+
+
+
+/* ================= PRODUCT IMAGE GALLERY ================= */
+
+document.querySelectorAll(".product-image-container").forEach(container => {
+    const image = container.querySelector(".product-image");
+    const previousButton = container.querySelector(".gallery-prev");
+    const nextButton = container.querySelector(".gallery-next");
+    const counter = container.querySelector(".gallery-counter");
+
+    if (!image || !previousButton || !nextButton) return;
+
+    let images;
+
+    try {
+        images = JSON.parse(image.dataset.images || "[]");
+    } catch (error) {
+        console.error("Unable to load product gallery images", error);
+        return;
+    }
+
+    if (images.length <= 1) return;
+
+    let currentIndex = 0;
+
+    function showImage(index) {
+        currentIndex = (index + images.length) % images.length;
+
+        image.style.opacity = "0.65";
+
+        image.src = images[currentIndex];
+
+        image.onload = () => {
+            image.style.opacity = "1";
+        };
+
+        if (counter) {
+            counter.textContent =
+                `${currentIndex + 1} / ${images.length}`;
+        }
+    }
+
+    previousButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        showImage(currentIndex - 1);
+    });
+
+    nextButton.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        showImage(currentIndex + 1);
+    });
+});
+
+
+
+
+
+/* ================= CASE DIAMETER ================= */
+
+const diameterButtons =
+    document.querySelectorAll("[data-diameter]");
+
+const caseDiameterInput =
+    document.getElementById("caseDiameterInput");
+
+
+diameterButtons.forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const selectedDiameter =
+            this.dataset.diameter;
+
+
+        /*
+         * If the user clicks
+         * the already selected diameter,
+         * clear the filter.
+         */
+
+        if (
+            caseDiameterInput.value ===
+            selectedDiameter
+        ) {
+
+            caseDiameterInput.value = "";
+
+            this.classList.remove("selected");
+
+            return;
+        }
+
+
+        /*
+         * Remove selected state
+         * from all diameter buttons.
+         */
+
+        diameterButtons.forEach(btn => {
+
+            btn.classList.remove("selected");
+
+        });
+
+
+        /*
+         * Select clicked diameter.
+         */
+
+        this.classList.add("selected");
+
+
+        /*
+         * Store value in hidden input.
+         * This will be submitted when
+         * APPLY FILTER is clicked.
+         */
+
+        caseDiameterInput.value =
+            selectedDiameter;
+
+    });
+
+});
+
+
+function updatePriceRange() {
+
+    let minValue =
+        Number(minPriceRange.value);
+
+    let maxValue =
+        Number(maxPriceRange.value);
+
+
+    /*
+     * Make sure minimum
+     * never goes above maximum
+     */
+
+    if (minValue > maxValue) {
+
+        minValue = maxValue;
+
+        minPriceRange.value =
+            minValue;
+
+    }
+
+
+    /*
+     * Update displayed prices
+     */
+
+    minPriceDisplay.textContent =
+        "₹" + formatPrice(minValue);
+
+    maxPriceDisplay.textContent =
+        "₹" + formatPrice(maxValue);
+
+
+    /*
+     * Update hidden inputs
+     *
+     * These values will be
+     * submitted to the controller.
+     */
+
+    minPriceInput.value =
+        minValue;
+
+    maxPriceInput.value =
+        maxValue;
+
+
+    /*
+     * Update visual progress
+     */
+
+    const min =
+        Number(minPriceRange.min);
+
+    const max =
+        Number(minPriceRange.max);
+
+    const range =
+        max - min;
+
+
+    if (range <= 0) {
+        return;
+    }
+
+
+    const left =
+        ((minValue - min) / range) * 100;
+
+    const right =
+        ((maxValue - min) / range) * 100;
+
+
+    priceProgress.style.left =
+        left + "%";
+
+    priceProgress.style.right =
+        (100 - right) + "%";
+
+}
+
+
+/*
+ * Minimum slider
+ */
+
+minPriceRange.addEventListener(
+    "input",
+    updatePriceRange
+);
+
+
+/*
+ * Maximum slider
+ */
+
+maxPriceRange.addEventListener(
+    "input",
+    updatePriceRange
+);
+
+
+/*
+ * Initialize slider
+ */
+
+updatePriceRange();
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>

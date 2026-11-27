@@ -1,0 +1,1010 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    background: #faf9f7;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* BRAND */
+
+.brand-section {
+    height: 110px;
+    padding: 25px 20px 0;
+    text-align: center;
+}
+
+.brand {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #806717;
+    font-weight: 600;
+}
+
+.admin-label {
+    margin-top: 17px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #555;
+}
+
+
+/* NAVIGATION */
+
+.sidebar-nav {
+    margin-top: 0;
+}
+
+
+.nav-item {
+    height: 53px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 22px;
+    color: #555;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    border-left: 2px solid transparent;
+}
+
+
+.nav-item:hover {
+    background: #f7f7f7;
+    color: #806717;
+}
+
+
+.nav-item.active {
+    background: #f4f3f3;
+    color: #806717;
+    border-left-color: #806717;
+}
+
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+/* SECONDARY HEADING */
+
+.sidebar-heading {
+    margin: 30px 15px 15px;
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+
+/* SECONDARY NAV */
+
+.sidebar-secondary {
+    display: flex;
+    flex-direction: column;
+}
+
+
+.secondary-item {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 20px;
+    color: #222;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+
+.secondary-item:hover {
+    color: #806717;
+}
+
+
+.secondary-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #e3e3e3;
+    padding: 15px 0 20px;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    height: 72px;
+    background: #fff;
+    border-bottom: 1px solid #eeeeee;
+    display: flex;
+    align-items: center;
+    padding: 0 36px;
+}
+
+
+.search-box {
+    width: 404px;
+    height: 39px;
+    border: 1px solid #dedede;
+    background: #f8f8f8;
+    display: flex;
+    align-items: center;
+    padding: 0 11px;
+}
+
+
+.search-icon {
+    font-size: 25px;
+    margin-right: 10px;
+    color: #333;
+    transform: rotate(-20deg);
+}
+
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #555;
+}
+
+
+.search-box input::placeholder {
+    color: #777;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.page-header {
+    padding: 22px 36px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.page-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+
+.page-header p {
+    font-size: 15px;
+    color: #555;
+}
+
+
+.sales-button {
+    border: none;
+    background: #806717;
+    color: #fff;
+    height: 36px;
+    padding: 0 27px;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+.sales-button:hover {
+    background: #695513;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats-grid {
+    padding: 0 36px 36px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+
+.stat-card {
+    height: 145px;
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    padding: 22px;
+}
+
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    background: #f0eeee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #806717;
+    font-size: 19px;
+}
+
+
+.red-icon {
+    color: #d10000;
+}
+
+
+.stat-change {
+    font-size: 10px;
+}
+
+
+.positive {
+    color: #806717;
+}
+
+
+.neutral {
+    color: #444;
+}
+
+
+.negative {
+    color: #d00000;
+}
+
+
+.stat-title {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+
+.stat-value {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   ANALYTICS
+========================================= */
+
+.analytics-card {
+    margin: 0 36px 36px;
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    height: 450px;
+}
+
+
+.analytics-header {
+    height: 95px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+
+.analytics-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+
+.analytics-header p {
+    font-size: 14px;
+    color: #555;
+}
+
+
+.period-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+
+.period {
+    height: 27px;
+    padding: 0 15px;
+    border: 1px solid #ddd;
+    background: #fff;
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    color: #555;
+}
+
+
+.period.active {
+    border-color: #806717;
+    color: #806717;
+}
+
+
+/* CHART */
+
+.chart {
+    height: 330px;
+    position: relative;
+    margin: 0 20px 0 70px;
+}
+
+
+.grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid #eeeeee;
+}
+
+
+.line-300 {
+    top: 18px;
+}
+
+
+.line-200 {
+    top: 108px;
+}
+
+
+.line-100 {
+    top: 198px;
+}
+
+
+.line-0 {
+    top: 288px;
+}
+
+
+.chart-y-label {
+    position: absolute;
+    left: -44px;
+    font-size: 9px;
+    color: #444;
+    font-weight: 700;
+}
+
+
+.label-300 {
+    top: 12px;
+}
+
+
+.label-200 {
+    top: 102px;
+}
+
+
+.label-100 {
+    top: 192px;
+}
+
+
+.label-0 {
+    top: 282px;
+}
+
+
+.sales-chart {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 300px;
+    overflow: visible;
+}
+
+
+.chart-tooltip {
+    position: absolute;
+    right: 8%;
+    top: 47px;
+    background: #050505;
+    color: #fff;
+    padding: 11px 13px;
+    width: 130px;
+    font-size: 10px;
+}
+
+
+.chart-tooltip strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+
+.chart-tooltip span {
+    font-size: 9px;
+    color: #ddd;
+}
+
+
+.chart-days {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2px;
+}
+
+
+.chart-days span {
+    font-size: 9px;
+    font-weight: 700;
+    color: #555;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   BOTTOM SECTION
+========================================= */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin: 0 36px 36px;
+}
+
+
+.best-selling-card,
+.progress-card {
+    background: #fff;
+    border: 1px solid #e2e2e2;
+}
+
+
+.best-selling-card {
+    min-height: 350px;
+}
+
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+}
+
+
+.section-heading h2,
+.progress-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+
+.section-heading a {
+    color: #806717;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* PRODUCT TABLE */
+
+.product-table {
+    padding: 0 30px;
+}
+
+
+.table-header,
+.product-row {
+    display: grid;
+    grid-template-columns: 2.7fr 0.55fr 0.8fr 1fr;
+    align-items: center;
+}
+
+
+.table-header {
+    border-bottom: 1px solid #dedede;
+    padding: 0 0 13px;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #555;
+}
+
+
+.product-row {
+    min-height: 73px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 13px;
+}
+
+
+.product-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+}
+
+
+.product-image {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    background: #eee;
+}
+
+
+.watch-one {
+    background: #272727;
+}
+
+
+.watch-two {
+    background: #e4ddd3;
+}
+
+
+.watch-three {
+    background: #18232c;
+}
+
+
+.orders {
+    font-size: 14px;
+}
+
+
+.stock {
+    display: inline-block;
+    width: max-content;
+    padding: 5px 7px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+
+.in-stock {
+    background: #ffe1a8;
+}
+
+
+.low-stock {
+    background: #ffe1a8;
+}
+
+
+.sold-out {
+    background: #e8e8e8;
+}
+
+
+.price {
+    font-size: 14px;
+    text-align: right;
+}
+
+
+/* =========================================
+   MONTHLY PROGRESS
+========================================= */
+
+.progress-card {
+    padding: 30px;
+    text-align: center;
+}
+
+
+.progress-card h2 {
+    margin-bottom: 30px;
+}
+
+
+.progress-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    background: conic-gradient(
+        #806717 0deg 270deg,
+        #eeeeee 270deg 360deg
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.progress-inner {
+    width: 137px;
+    height: 137px;
+    background: #fff;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.progress-inner strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+
+.progress-inner strong span {
+    font-size: 18px;
+}
+
+
+.progress-inner small {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #555;
+}
+
+
+.progress-card p {
+    max-width: 220px;
+    margin: 0 auto 24px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #555;
+}
+
+
+.projection-button {
+    border: none;
+    background: #806717;
+    color: #fff;
+    height: 34px;
+    padding: 0 23px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    cursor: pointer;
+}
+
+
+.projection-button:hover {
+    background: #695513;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .sidebar {
+        width: 75px;
+    }
+
+    .brand {
+        font-size: 17px;
+        letter-spacing: 1px;
+    }
+
+    .admin-label,
+    .nav-item span:last-child,
+    .sidebar-heading,
+    .secondary-item span:last-child {
+        display: none;
+    }
+
+    .nav-item,
+    .secondary-item {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .stats-grid,
+    .page-header {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .bottom-grid {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .topbar {
+        padding: 0 15px;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .product-table {
+        overflow-x: auto;
+    }
+
+    .table-header,
+    .product-row {
+        min-width: 650px;
+    }
+
+}
+
+
+
+/* =========================================
+   ADMIN LOGOUT MODAL
+========================================= */
+
+.logout-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 9999;
+}
+
+.logout-modal-overlay.active {
+    display: flex;
+}
+
+.logout-modal {
+    position: relative;
+
+    width: 420px;
+    max-width: 90%;
+
+    background: #ffffff;
+    border-radius: 14px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    animation: logoutModalShow 0.2s ease;
+}
+
+@keyframes logoutModalShow {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.logout-modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    border: none;
+    background: transparent;
+
+    font-size: 28px;
+    color: #777;
+
+    cursor: pointer;
+}
+
+.logout-modal-close:hover {
+    color: #111;
+}
+
+.logout-modal-icon {
+    width: 55px;
+    height: 55px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5f5f5;
+
+    font-size: 25px;
+}
+
+.logout-modal h2 {
+    margin-bottom: 10px;
+
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.logout-modal p {
+    margin-bottom: 28px;
+
+    color: #777;
+    font-size: 15px;
+}
+
+.logout-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logout-cancel,
+.logout-confirm {
+    min-width: 110px;
+
+    padding: 11px 20px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    text-decoration: none;
+    text-align: center;
+}
+
+.logout-cancel {
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #333;
+}
+
+.logout-cancel:hover {
+    background: #f5f5f5;
+}
+
+.logout-confirm {
+    border: none;
+    background: #111;
+    color: #fff;
+}
+
+.logout-confirm:hover {
+    background: #333;
+}
+
+
+
+

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Product Offer | ZEITELLE Admin</title>
+
+    <link rel="stylesheet" href="/css/adminOffers.css">
+
+    <style>
+        /* Validation error message (red) */
+        .form-group .field-error {
+            display: block;
+            margin-top: 6px;
+            color: #d93025 !important;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .form-group .field-error:empty {
+            display: none;
+        }
+
+        .form-group .field-error:not(:empty)::before {
+            content: "\26A0\FE0F  ";
+        }
+
+        /* Invalid input / select (red border) */
+        .form-group input.is-invalid,
+        .form-group select.is-invalid {
+            border: 1px solid #d93025 !important;
+            background-color: #fff5f5 !important;
+            box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.12) !important;
+        }
+
+        /* Hides the product / category dropdown that is not in use */
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* Server-side error banner */
+        .notice.notice-error {
+            border: 1px solid #d93025 !important;
+            background: #fff5f5 !important;
+            color: #d93025 !important;
+            font-weight: 600;
+        }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <a href="/admin/dashboard" class="brand">
+            <span class="brand-name">ZEITELLE</span>
+            <span class="brand-caption">ADMINISTRATION</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/admin/dashboard" class="nav-link">⌂ Dashboard</a>
+            <a href="/admin/orders" class="nav-link">▤ Orders</a>
+            <a href="/admin/users" class="nav-link">♙ Customers</a>
+            <a href="/admin/products" class="nav-link">◷ Inventory</a>
+            <a href="/admin/categories" class="nav-link">▦ Categories</a>
+            <a href="/admin/coupons" class="nav-link">◇ Coupons</a>
+            <a href="/admin/offers" class="nav-link active">✧ Offers</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                TIMELESS DESIGN.<br>
+                EXCEPTIONAL DETAIL.
+            </div>
+
+            <button type="button" class="logout-link" id="logoutButton">
+                ↗ &nbsp; Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Administration / Marketing / Offers / Edit
+                </div>
+
+                <div class="topbar-title">
+                    Edit Product Offer
+                </div>
+            </div>
+
+            <div class="admin-chip">
+                <span class="admin-dot"></span>
+                Administrator
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">PRODUCT DISCOUNT PROGRAM</p>
+
+                    <h1>Edit Offer</h1>
+
+                    <p class="page-description">
+                        Update the details and schedule of this product offer.
+                    </p>
+                </div>
+
+                <a href="/admin/offers" class="secondary-button">
+                    ← Back to offers
+                </a>
+
+            </div>
+
+            <% if (typeof message !== "undefined" && message) { %>
+
+                <div class="notice notice-error">
+                    <%= message %>
+                </div>
+
+            <% } %>
+
+            <section class="panel form-panel">
+
+                <div class="table-heading">
+                    <div>
+                        <p class="eyebrow">OFFER CONFIGURATION</p>
+                        <h2>Update offer details</h2>
+                    </div>
+                </div>
+
+                <form
+                    action="/admin/offers/edit/<%= offer._id %>"
+                    method="POST"
+                    id="offerForm"
+                    novalidate
+                >
+
+                    <div class="form-grid">
+
+                        <!-- OFFER NAME -->
+
+                        <div class="form-group full-width">
+
+                            <label for="offerName">
+                                Offer name <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="offerName"
+                                name="offerName"
+                                value="<%= (typeof formData !== 'undefined' && formData.offerName !== undefined) ? formData.offerName : offer.offerName %>"
+                                maxlength="100"
+                                required
+                            >
+
+                            <small class="field-error" id="offerNameError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.offerName) ? fieldErrors.offerName : '' %></small>
+
+                        </div>
+
+                        <%
+                            const hasFormData = typeof formData !== "undefined" && formData;
+                            const currentType = hasFormData && formData.offerType
+                                ? formData.offerType
+                                : (offer.offerType || "product");
+                            const selectedProductId = hasFormData && formData.product !== undefined
+                                ? String(formData.product)
+                                : String(offer.product?._id || "");
+                            const selectedCategoryId = hasFormData && formData.category !== undefined
+                                ? String(formData.category)
+                                : String(offer.category?._id || "");
+                        %>
+
+                        <!-- OFFER TYPE -->
+
+                        <div class="form-group full-width">
+
+                            <label for="offerType">
+                                Offer type <span class="required">*</span>
+                            </label>
+
+                            <select id="offerType" name="offerType">
+                                <option value="product" <%= currentType === "product" ? "selected" : "" %>>Product offer</option>
+                                <option value="category" <%= currentType === "category" ? "selected" : "" %>>Category offer</option>
+                            </select>
+
+                            <small>
+                                A product offer applies to one product. A category offer applies to
+                                every product in the category. If a product has both, the larger
+                                discount is used.
+                            </small>
+
+                            <small class="field-error" id="offerTypeError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.offerType) ? fieldErrors.offerType : '' %></small>
+
+                        </div>
+
+                        <!-- PRODUCT -->
+
+                        <div
+                            class="form-group full-width <%= currentType === 'product' ? '' : 'is-hidden' %>"
+                            id="productGroup"
+                        >
+
+                            <label for="product">
+                                Select product <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="product"
+                                name="product"
+                            >
+
+                                <option value="">Choose a product</option>
+
+                                <% products.forEach(product => { %>
+
+                                    <option
+                                        value="<%= product._id %>"
+                                        <%= selectedProductId === String(product._id) ? "selected" : "" %>
+                                    >
+                                        <%= product.productName %>
+                                        — ₹<%= Number(product.price).toLocaleString("en-IN") %>
+                                    </option>
+
+                                <% }) %>
+
+                            </select>
+
+                            <small>
+                                This offer applies to one product only.
+                            </small>
+
+                            <small class="field-error" id="productError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.product) ? fieldErrors.product : '' %></small>
+
+                        </div>
+
+                        <!-- CATEGORY -->
+
+                        <div
+                            class="form-group full-width <%= currentType === 'category' ? '' : 'is-hidden' %>"
+                            id="categoryGroup"
+                        >
+
+                            <label for="category">
+                                Select category <span class="required">*</span>
+                            </label>
+
+                            <select
+                                id="category"
+                                name="category"
+                            >
+
+                                <option value="">Choose a category</option>
+
+                                <% categories.forEach(category => { %>
+
+                                    <option
+                                        value="<%= category._id %>"
+                                        <%= selectedCategoryId === String(category._id) ? "selected" : "" %>
+                                    >
+                                        <%= category.name %>
+                                    </option>
+
+                                <% }) %>
+
+                            </select>
+
+                            <small>
+                                This offer applies to every product in the selected category.
+                            </small>
+
+                            <small class="field-error" id="categoryError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.category) ? fieldErrors.category : '' %></small>
+
+                        </div>
+
+                        <!-- DISCOUNT -->
+
+                        <div class="form-group">
+
+                            <label for="discountPercentage">
+                                Discount percentage <span class="required">*</span>
+                            </label>
+
+                            <div class="input-with-suffix">
+
+                                <input
+                                    type="number"
+                                    id="discountPercentage"
+                                    name="discountPercentage"
+                                    min="1"
+                                    max="90"
+                                    step="0.01"
+                                    value="<%= offer.discountPercentage %>"
+                                >
+
+                                <span>%</span>
+
+                            </div>
+
+                            <small>
+                                Minimum 1%, maximum 90%.
+                            </small>
+                            <small class="field-error" id="discountPercentageError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.discountPercentage) ? fieldErrors.discountPercentage : '' %></small>
+
+                        </div>
+
+                        <!-- START DATE -->
+
+                        <div class="form-group">
+
+                            <label for="startDate">
+                                Start date and time <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="datetime-local"
+                                id="startDate"
+                                name="startDate"
+                                data-iso="<%= new Date(offer.startDate).toISOString() %>"
+                            >
+
+                            <small class="field-error" id="startDateError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.startDate) ? fieldErrors.startDate : '' %></small>
+
+                        </div>
+
+                        <!-- END DATE -->
+
+                        <div class="form-group">
+
+                            <label for="endDate">
+                                End date and time <span class="required">*</span>
+                            </label>
+
+                            <input
+                                type="datetime-local"
+                                id="endDate"
+                                name="endDate"
+                                data-iso="<%= new Date(offer.endDate).toISOString() %>"
+                            >
+
+                            <small class="field-error" id="endDateError"><%= (typeof fieldErrors !== 'undefined' && fieldErrors.endDate) ? fieldErrors.endDate : '' %></small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- STATUS -->
+
+                    <div class="form-group status-form-group">
+
+                        <label class="checkbox-label">
+
+                            <input
+                                type="checkbox"
+                                name="isActive"
+                                id="isActive"
+                                <%= offer.isActive ? "checked" : "" %>
+                            >
+
+                            <span>Enable this offer</span>
+
+                        </label>
+
+                        <small>
+                            Disabled offers will not be applied to customer purchases.
+                        </small>
+
+                    </div>
+
+                    <!-- ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <a href="/admin/offers" class="secondary-button">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="primary-button">
+                            Save changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    document.getElementById("logoutButton")?.addEventListener("click", () => {
+        window.location.href = "/admin/logout";
+    });
+
+    const startInput = document.getElementById("startDate");
+    const endInput = document.getElementById("endDate");
+    const form = document.getElementById("offerForm");
+
+    const toLocalDateTime = (isoDate) => {
+        const date = new Date(isoDate);
+        const offset = date.getTimezoneOffset() * 60000;
+
+        return new Date(date.getTime() - offset)
+            .toISOString()
+            .slice(0, 16);
+    };
+
+    startInput.value = toLocalDateTime(startInput.dataset.iso);
+    endInput.value = toLocalDateTime(endInput.dataset.iso);
+
+    startInput.addEventListener("change", () => {
+        endInput.min = startInput.value;
+
+        if (endInput.value && endInput.value <= startInput.value) {
+            endInput.value = "";
+        }
+    });
+
+    endInput.min = startInput.value;
+
+    // ===== INLINE VALIDATION =====
+
+    const offerNameInput = document.getElementById("offerName");
+    const offerTypeInput = document.getElementById("offerType");
+    const productInput = document.getElementById("product");
+    const categoryInput = document.getElementById("category");
+    const productGroup = document.getElementById("productGroup");
+    const categoryGroup = document.getElementById("categoryGroup");
+    const discountInput = document.getElementById("discountPercentage");
+
+    const fields = {
+        offerName: {
+            input: offerNameInput,
+            error: document.getElementById("offerNameError")
+        },
+        offerType: {
+            input: offerTypeInput,
+            error: document.getElementById("offerTypeError")
+        },
+        product: {
+            input: productInput,
+            error: document.getElementById("productError")
+        },
+        category: {
+            input: categoryInput,
+            error: document.getElementById("categoryError")
+        },
+        discountPercentage: {
+            input: discountInput,
+            error: document.getElementById("discountPercentageError")
+        },
+        startDate: {
+            input: startInput,
+            error: document.getElementById("startDateError")
+        },
+        endDate: {
+            input: endInput,
+            error: document.getElementById("endDateError")
+        }
+    };
+
+    const showError = (name, message) => {
+        fields[name].error.textContent = message;
+        fields[name].input.classList.add("is-invalid");
+    };
+
+    const clearError = (name) => {
+        fields[name].error.textContent = "";
+        fields[name].input.classList.remove("is-invalid");
+    };
+
+    // Each validator returns an error message, or "" when the value is valid
+    const validators = {
+        offerName: () => {
+            const value = offerNameInput.value.trim();
+
+            if (!value) return "Please enter an offer name.";
+            if (value.length > 100) return "Offer name cannot exceed 100 characters.";
+
+            return "";
+        },
+
+        offerType: () => {
+            if (
+                offerTypeInput.value !== "product" &&
+                offerTypeInput.value !== "category"
+            ) {
+                return "Please select a valid offer type.";
+            }
+
+            return "";
+        },
+
+        product: () => {
+            // Only required for product offers
+            if (offerTypeInput.value !== "product") return "";
+
+            if (!productInput.value) return "Please select a product.";
+
+            return "";
+        },
+
+        category: () => {
+            // Only required for category offers
+            if (offerTypeInput.value !== "category") return "";
+
+            if (!categoryInput.value) return "Please select a category.";
+
+            return "";
+        },
+
+        discountPercentage: () => {
+            const raw = discountInput.value.trim();
+            const value = Number(raw);
+
+            if (raw === "") return "Please enter a discount percentage.";
+            if (!Number.isFinite(value)) return "Discount must be a valid number.";
+            if (value < 1 || value > 90) return "Discount must be between 1% and 90%.";
+
+            return "";
+        },
+
+        startDate: () => {
+            if (!startInput.value || Number.isNaN(new Date(startInput.value).getTime())) {
+                return "Please select a valid start date and time.";
+            }
+
+            return "";
+        },
+
+        endDate: () => {
+            if (!endInput.value || Number.isNaN(new Date(endInput.value).getTime())) {
+                return "Please select a valid end date and time.";
+            }
+
+            if (startInput.value && endInput.value <= startInput.value) {
+                return "End date must be later than the start date.";
+            }
+
+            return "";
+        }
+    };
+
+    const validateField = (name) => {
+        const message = validators[name]();
+
+        if (message) {
+            showError(name, message);
+            return false;
+        }
+
+        clearError(name);
+        return true;
+    };
+
+    // Show the product or category dropdown depending on the offer type
+    const applyOfferType = () => {
+        const isCategory = offerTypeInput.value === "category";
+
+        productGroup.classList.toggle("is-hidden", isCategory);
+        categoryGroup.classList.toggle("is-hidden", !isCategory);
+
+        productInput.disabled = isCategory;
+        categoryInput.disabled = !isCategory;
+
+        // Clear errors of the hidden dropdown
+        clearError(isCategory ? "product" : "category");
+    };
+
+    offerTypeInput.addEventListener("change", () => {
+        applyOfferType();
+        validateField("offerType");
+    });
+
+    applyOfferType();
+
+    // Validate while typing, and when leaving a field
+    Object.keys(fields).forEach((name) => {
+        const { input } = fields[name];
+
+        input.addEventListener("input", () => validateField(name));
+        input.addEventListener("change", () => validateField(name));
+        input.addEventListener("blur", () => validateField(name));
+    });
+
+    // Changing the start date also affects the end date check
+    startInput.addEventListener("change", () => {
+        if (endInput.value) validateField("endDate");
+    });
+
+    // Validate everything on submit and focus the first invalid field
+    form.addEventListener("submit", (event) => {
+        let firstInvalid = null;
+
+        Object.keys(fields).forEach((name) => {
+            if (!validateField(name) && !firstInvalid) {
+                firstInvalid = fields[name].input;
+            }
+        });
+
+        if (firstInvalid) {
+            event.preventDefault();
+            firstInvalid.focus();
+            return;
+        }
+
+        offerNameInput.value = offerNameInput.value.trim();
+    });
+
+    // Server-side errors rendered into the page should also get the red border
+    Object.keys(fields).forEach((name) => {
+        if (fields[name].error.textContent.trim()) {
+            fields[name].input.classList.add("is-invalid");
+        }
+    });
+</script>
+
+</body>
+</html>

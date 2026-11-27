@@ -1,0 +1,1546 @@
+<%
+    const address = order.deliveryAddress || {};
+
+    const money = (value) => Number(value || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    const formatOrderStatus = (status) => {
+    const labels = {
+        PENDING: "Pending",
+        PLACED: "Placed",
+        CONFIRMED: "Confirmed",
+        PROCESSING: "Processing",
+        SHIPPED: "Shipped",
+        OUT_FOR_DELIVERY: "Out for Delivery",
+        DELIVERED: "Delivered",
+        CANCELLED: "Cancelled"
+    };
+
+    return labels[status] || "Processing";
+};
+
+    const addressName = address.fullName || address.name || address.recipientName || "";
+    const addressPhone = address.phone || address.phoneNumber || address.mobile || "";
+    const addressLine1 = address.houseName || address.addressLine1 || address.address || address.street || "";
+    const addressLine2 = address.addressLine2 || address.landmark || "";
+    const addressCity = address.city || "";
+    const addressState = address.state || "";
+    const addressPincode = address.pincode || address.postalCode || address.zipCode || "";
+
+    const activeItems = order.items.filter(item => item.status !== "CANCELLED");
+    const cancelledItems = order.items.filter(item => item.status === "CANCELLED");
+
+    // Paid online orders (Razorpay or ZEITELLE Wallet) are refundable
+    const isPrepaid = ["RAZORPAY", "WALLET"].includes(order.paymentMethod);
+
+    // Razorpay order whose payment was never completed: nothing to refund
+    const isUnpaidOnline = order.paymentMethod === "RAZORPAY" &&
+        order.orderStatus === "PENDING" &&
+        ["PENDING", "FAILED"].includes(order.paymentStatus);
+
+    // COD must be unpaid; Razorpay/Wallet orders must be paid (refundable)
+    const paymentAllowsCancel = isPrepaid
+        ? (order.paymentStatus === "PAID" || isUnpaidOnline)
+        : order.paymentStatus !== "PAID";
+
+    const canCancel =
+        (["PLACED", "CONFIRMED", "PROCESSING"].includes(order.orderStatus) || isUnpaidOnline) &&
+        paymentAllowsCancel;
+
+    // True when no refund will be made for this order
+    const noRefundOrder = !isPrepaid || isUnpaidOnline;
+
+    const noticeKind = typeof notice !== "undefined" ? notice : "";
+    const noticeItemIndex = typeof noticeItem !== "undefined" ? noticeItem : null;
+    const noticeItemData = noticeItemIndex !== null ? order.items[noticeItemIndex] : null;
+
+    const refundLabels = {
+        PENDING: "Refund in progress",
+        PROCESSED: "Refund processed",
+        FAILED: "Refund needs attention"
+    };
+
+
+        const canReturn = order.orderStatus === "DELIVERED";
+
+const canReturnEntireOrder =
+    canReturn &&
+    activeItems.length > 0 &&
+    ["NONE", undefined, null].includes(order.returnStatus) &&
+    activeItems.every(item =>
+        ["NONE", undefined, null].includes(item.returnStatus)
+    );
+
+    const statusSteps = [
+    "PLACED",
+    "CONFIRMED",
+    "PROCESSING",
+    "SHIPPED",
+    "OUT_FOR_DELIVERY",
+    "DELIVERED"
+];
+
+const currentStepMap = {
+    PENDING: 0,
+    PLACED: 0,
+    CONFIRMED: 1,
+    PROCESSING: 2,
+    SHIPPED: 3,
+    OUT_FOR_DELIVERY: 4,
+    DELIVERED: 5
+};
+
+const currentStep = currentStepMap[order.orderStatus] ?? -1;
+
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order <%= order.orderId %> | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #28251f;
+            --muted: #8b857a;
+            --gold: #a88b58;
+            --gold-light: #d5bd8c;
+            --ivory: #f8f6f1;
+            --white: #ffffff;
+            --line: #eae5dc;
+            --green: #647b63;
+            --red: #a44e46;
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Manrope', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .order-page {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 54px 36px 100px;
+        }
+
+        /* TOP NAVIGATION */
+
+        .top-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 55px;
+        }
+
+        .brand-mark {
+            font-family: var(--serif);
+            font-size: 31px;
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+
+        .brand-caption {
+            display: block;
+            font-family: var(--sans);
+            font-size: 8px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-top: -2px;
+            text-align: center;
+        }
+
+        .back-link {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: #756d60;
+            transition: color .25s;
+        }
+
+        .back-link:hover {
+            color: var(--gold);
+        }
+
+        /* PAGE INTRO */
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--gold);
+            font-size: 9px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 27px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .page-heading {
+            font-family: var(--serif);
+            font-size: clamp(43px, 6vw, 67px);
+            line-height: .98;
+            font-weight: 400;
+            letter-spacing: -.8px;
+        }
+
+        .page-heading span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .intro-description {
+            margin-top: 17px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+            letter-spacing: .2px;
+        }
+
+        /* ORDER HERO */
+
+        .order-hero {
+            margin-top: 43px;
+            padding: 31px 35px;
+            background: #302c25;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-hero::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(213, 189, 140, .17);
+            border-radius: 50%;
+            right: 10%;
+            top: -145px;
+            box-shadow: 0 0 0 28px rgba(213, 189, 140, .025),
+                        0 0 0 58px rgba(213, 189, 140, .025);
+        }
+
+        .hero-label {
+            font-size: 8px;
+            letter-spacing: 2.5px;
+            color: #cbb88f;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .hero-order-id {
+            font-family: var(--serif);
+            font-size: 30px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-date {
+            margin-top: 8px;
+            font-size: 10px;
+            color: #c1baad;
+        }
+
+        .hero-status {
+            position: relative;
+            z-index: 1;
+            text-align: right;
+        }
+
+
+        .invoice-download-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+            padding: 11px 16px;
+            border: 1px solid var(--gold-light);
+            color: #e5d3aa;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            transition: all .25s ease;
+        }
+
+        .invoice-download-button:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: #fff;
+        }
+
+
+        .hero-status-label {
+            color: #cbb88f;
+            font-size: 8px;
+            letter-spacing: 2px;
+            margin-bottom: 11px;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 10px 17px;
+            border: 1px solid rgba(213, 189, 140, .55);
+            color: #e5d3aa;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        /* MAIN GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 345px;
+            gap: 25px;
+            margin-top: 27px;
+            align-items: start;
+        }
+
+        .main-column,
+        .side-column {
+            min-width: 0;
+        }
+
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--line);
+            margin-bottom: 22px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 27px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .panel-title {
+            font-family: var(--serif);
+            font-size: 25px;
+            font-weight: 500;
+        }
+
+        .panel-subtitle {
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: .5px;
+            margin-top: 5px;
+        }
+
+        .item-count {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+
+
+
+
+        /* PRODUCT ITEMS */
+
+        .product-item {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 20px 23px;
+            padding: 27px;
+            border-bottom: 1px solid #f0ede7;
+            align-items: center;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-visual {
+            height: 137px;
+            background: #f7f5f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            position: relative;
+            border: 1px solid #eeeae2;
+        }
+
+        .product-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .product-overline {
+            color: var(--gold);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .product-name {
+            font-family: var(--serif);
+            font-size: 25px;
+            line-height: 1.15;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        .product-description {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 2;
+            margin-top: 10px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 13px;
+            flex-wrap: wrap;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .2px;
+        }
+
+        .product-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 11px;
+            background: #edf3ec;
+            color: var(--green);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 2px;
+        }
+
+        .product-status.cancelled {
+            background: #f9e9e7;
+            color: var(--red);
+        }
+
+        .product-cancel-form {
+            margin-top: 15px;
+        }
+
+        .text-action {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #c9a9a2;
+            color: var(--red);
+            padding: 0 0 4px;
+            cursor: pointer;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            transition: .2s;
+        }
+
+        .text-action:hover {
+            color: #73312b;
+            border-color: #73312b;
+        }
+
+        /* CANCELLED PRODUCT DESIGN */
+
+        .product-item.cancelled-item {
+            background: #fffafa;
+            border-left: 3px solid #b96c64;
+        }
+
+        .product-item.cancelled-item .product-visual {
+            background: #f8f3f1;
+        }
+
+        .product-item.cancelled-item .product-visual img {
+            opacity: .65;
+        }
+
+        .cancelled-banner {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 13px 16px;
+            margin: 0;
+            background: #fbefed;
+            border: 1px solid #f0d9d5;
+            border-left: 3px solid var(--red);
+            border-radius: 3px;
+        }
+
+        .cancelled-icon {
+            width: 25px;
+            height: 25px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f2d9d5;
+            color: var(--red);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .cancelled-banner-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .cancelled-banner-content strong {
+            color: #963f38;
+            font-size: 9px;
+            letter-spacing: 1.3px;
+            font-weight: 800;
+        }
+
+        .cancelled-banner-content span {
+            color: #98716c;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+
+
+
+
+        /* ORDER PROGRESS */
+
+        .progress-body {
+            padding: 27px;
+        }
+
+        .progress-track {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            gap: 5px;
+        }
+
+        .progress-track::before {
+            content: "";
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            height: 1px;
+            background: var(--line);
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            text-align: center;
+        }
+
+        .progress-dot {
+            width: 17px;
+            height: 17px;
+            margin: 0 auto 12px;
+            background: #fff;
+            border: 1px solid #d8d0c1;
+            border-radius: 50%;
+        }
+
+        .progress-step.completed .progress-dot {
+            background: var(--gold);
+            border: 4px solid #eee5d4;
+        }
+
+        .progress-step.current .progress-dot {
+            background: #302c25;
+            border: 4px solid #d7c39a;
+        }
+
+        .progress-label {
+            font-size: 8px;
+            letter-spacing: .4px;
+            color: #9b958a;
+            font-weight: 700;
+        }
+
+        .progress-step.completed .progress-label,
+        .progress-step.current .progress-label {
+            color: var(--ink);
+        }
+
+        .cancelled-progress {
+            color: var(--red);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* SIDE PANELS */
+
+        .side-panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .side-title {
+            font-family: var(--serif);
+            font-size: 23px;
+            font-weight: 500;
+            margin-bottom: 19px;
+        }
+
+        .side-label {
+            font-size: 8px;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .address-name {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .address-text {
+            font-size: 10px;
+            line-height: 2;
+            color: #777064;
+            overflow-wrap: anywhere;
+        }
+
+        .address-divider {
+            border: none;
+            border-top: 1px solid var(--line);
+            margin: 19px 0;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1eee8;
+            font-size: 10px;
+        }
+
+        .payment-row:last-child {
+            border-bottom: none;
+        }
+
+        .payment-label {
+            color: var(--muted);
+        }
+
+        .payment-value {
+            font-weight: 800;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* PRICE SUMMARY */
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 0;
+            color: #777064;
+            font-size: 10px;
+        }
+
+        .summary-row strong {
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .summary-total {
+            border-top: 1px solid var(--line);
+            margin-top: 10px;
+            padding-top: 19px;
+            color: var(--ink);
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .summary-total strong {
+            font-family: var(--serif);
+            font-size: 25px;
+            font-weight: 600;
+        }
+
+        .summary-note {
+            margin-top: 17px;
+            color: #9b958a;
+            font-size: 8px;
+            line-height: 1.8;
+        }
+
+
+
+
+        .original-price {
+            color: #86868b !important;
+            text-decoration: line-through;
+            text-decoration-thickness: 1px;
+        }
+
+        .discount-price {
+            color: #16834a !important;
+            font-weight: 700 !important;
+        }
+
+        .savings-banner {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 14px;
+            background: #edf7ef;
+            color: #16834a;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        .savings-icon {
+            width: 19px;
+            height: 19px;
+            border: 1px solid #16834a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 11px;
+        }
+
+
+
+
+        /* CANCELLATION PANEL */
+
+        .cancellation-panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .cancellation-title {
+            font-family: var(--serif);
+            font-size: 23px;
+            font-weight: 500;
+        }
+
+        .cancellation-copy {
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.9;
+            margin-top: 9px;
+        }
+
+        .cancel-order-button {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            background: transparent;
+            color: var(--red);
+            border: 1px solid #cda7a1;
+            padding: 14px 15px;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all .25s;
+        }
+
+        .cancel-order-button:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+
+
+
+
+        /* RETURN FUNCTIONALITY */
+
+        .item-actions {
+            margin-top: 15px;
+        }
+
+        .return-action {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: #927445;
+            padding: 10px 14px;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .return-action:hover {
+            background: var(--gold);
+            color: #fff;
+        }
+
+        .return-status {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 9px 12px;
+            background: #f5f0e5;
+            color: #927445;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+
+
+
+
+
+        /* CANCELLATION REASON DROPDOWN */
+
+        .cancellation-reason {
+            margin-top: 17px;
+        }
+
+        .cancellation-reason label {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 9px;
+        }
+
+        .cancellation-reason select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 10px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .cancellation-reason select:focus {
+            border-color: var(--gold);
+        }
+    
+
+
+
+
+
+
+
+        .refund-note {
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+
+        .page-footer {
+            border-top: 1px solid var(--line);
+            margin-top: 40px;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            color: #a29b8f;
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand {
+            font-family: var(--serif);
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #82775f;
+        }
+
+
+
+
+
+
+
+        /* Cancelled product highlighting */
+        .product-item.cancelled-item {
+            position: relative;
+            border: 1px solid #d9a3a3;
+            background: #fff8f8;
+            opacity: 0.85;
+        }
+
+        .cancelled-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 16px;
+            margin-bottom: 15px;
+            background: #fce8e8;
+            border-left: 4px solid #b83232;
+            border-radius: 4px;
+        }
+
+        .cancelled-banner span {
+            color: #a32323;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .cancelled-banner p {
+            margin: 0;
+            color: #8d4545;
+            font-size: 12px;
+        }
+
+
+        .text-action {
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .cancel-order-button {
+            text-align: center;
+            text-decoration: none;
+        }
+
+
+
+        /* CANCELLATION NOTICE */
+
+        .cancel-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin: 28px 0 0;
+            padding: 18px 20px;
+            background: #f1f6f0;
+            border: 1px solid #d6e4d3;
+            border-left: 3px solid var(--green);
+            color: #3f5a3d;
+        }
+
+        .cancel-notice.warning {
+            background: #fbf3f1;
+            border-color: #ead5d0;
+            border-left-color: var(--red);
+            color: #8a4036;
+        }
+
+        .cancel-notice-icon {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            font-size: 13px;
+        }
+
+        .cancel-notice strong {
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .cancel-notice p {
+            margin-top: 5px;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 950px) {
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) 290px;
+            }
+
+            .order-page {
+                padding-left: 24px;
+                padding-right: 24px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .side-column {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .side-panel,
+            .cancellation-panel {
+                margin-bottom: 0;
+            }
+
+            .summary-panel,
+            .cancellation-panel {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .order-page {
+                padding: 27px 16px 65px;
+            }
+
+            .top-navigation {
+                margin-bottom: 40px;
+            }
+
+            .brand-mark {
+                font-size: 25px;
+            }
+
+            .order-hero {
+                padding: 24px 19px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero-status {
+                text-align: left;
+            }
+
+            .product-item {
+                grid-template-columns: 91px minmax(0, 1fr);
+                gap: 15px;
+                padding: 19px 15px;
+            }
+
+            .product-visual {
+                height: 112px;
+            }
+
+            .product-name {
+                font-size: 21px;
+            }
+
+            .panel-header {
+                padding: 20px 17px;
+            }
+
+            .progress-body {
+                padding: 22px 12px;
+            }
+
+            .progress-label {
+                font-size: 7px;
+            }
+
+            .side-column {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-panel,
+            .cancellation-panel {
+                grid-column: auto;
+            }
+
+            .page-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .panel,
+            .side-panel,
+            .cancellation-panel,
+            .order-hero {
+                animation: reveal .55s ease both;
+            }
+
+            @keyframes reveal {
+                from {
+                    opacity: 0;
+                    transform: translateY(9px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="order-page">
+
+        <!-- TOP NAVIGATION -->
+
+        <nav class="top-navigation">
+
+            <a href="/" aria-label="ZEITELLE home">
+                <div class="brand-mark">ZEITELLE</div>
+                <span class="brand-caption">TIMELESS BY DESIGN</span>
+            </a>
+
+            <a href="/orders/my-orders" class="back-link">
+                ← MY ORDERS
+            </a>
+
+        </nav>
+
+
+        <!-- INTRODUCTION -->
+
+        <header>
+
+            <div class="eyebrow">YOUR PURCHASE JOURNEY</div>
+
+            <h1 class="page-heading">
+                The details of<br>
+                <span>your timepiece.</span>
+            </h1>
+
+            <p class="intro-description">
+                Every detail matters. Explore your purchase information,
+                delivery details and order progress below.
+            </p>
+
+        </header>
+
+
+        <!-- ORDER HERO -->
+
+        <section class="order-hero">
+
+            <div>
+                <p class="hero-label">ORDER REFERENCE</p>
+
+                <h2 class="hero-order-id">
+                    <%= order.orderId %>
+                </h2>
+
+                <p class="hero-date">
+                    Placed on
+                    <%= new Date(order.createdAt).toLocaleDateString("en-IN", {
+                        day: "2-digit",
+                        month: "long",
+                        year: "numeric"
+                    }) %>
+                </p>
+            </div>
+
+            <div class="hero-status">
+                <p class="hero-status-label">CURRENT ORDER STATUS</p>
+
+            <span class="status-pill">
+                <%= formatOrderStatus(order.orderStatus) %>
+            </span>
+
+                <a
+                    href="/orders/<%= order._id %>/invoice"
+                    class="invoice-download-button"
+                >
+                    DOWNLOAD INVOICE (PDF) ↓
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- CANCELLATION NOTICE -->
+
+        <% if ((noticeKind === "order-cancelled" || (noticeKind === "item-cancelled" && noticeItemData)) && typeof noticeRefund !== "undefined" && noticeRefund) { %>
+
+            <% const refundState = noticeRefund.status; %>
+
+            <div class="cancel-notice <%= (!noRefundOrder && refundState === 'FAILED') ? 'warning' : '' %>">
+                <span class="cancel-notice-icon">✓</span>
+
+                <div>
+                    <strong>
+                        <%= noticeKind === "order-cancelled"
+                            ? "Your order has been cancelled."
+                            : "The product has been cancelled." %>
+                    </strong>
+
+                    <% if (noRefundOrder) { %>
+                        <p>No payment was confirmed for this order, so no refund will be initiated.</p>
+                    <% } else if (refundState === "FAILED") { %>
+                        <p>
+                            Cancellation status: Cancelled.<br>
+                            Refund amount: ₹<%= money(noticeRefund.amount) %><br>
+                            Refund status: Needs attention. We could not send your refund automatically;
+                            our team has been flagged and will refund it to your original payment method.
+                        </p>
+
+                        <% } else if (refundState === "PROCESSED" && noticeRefund.destination === "WALLET") { %>
+    <p>
+        Cancellation status: Cancelled.<br>
+        Refund amount: ₹<%= money(noticeRefund.amount) %><br>
+        Refund status: Credited to your ZEITELLE Wallet.
+        <a href="/wallet">View wallet</a>
+    </p>
+
+                    <% } else if (refundState === "PROCESSED") { %>
+                        <p>
+                            Cancellation status: Cancelled.<br>
+                            Refund amount: ₹<%= money(noticeRefund.amount) %><br>
+                            Refund status: Processed by Razorpay to your original payment method.
+                            Your bank may take 5 to 7 working days to show it.
+                        </p>
+                    <% } else { %>
+                        <p>
+                            Cancellation status: Cancelled.<br>
+                            Refund amount: ₹<%= money(noticeRefund.amount) %><br>
+                            Refund status: Initiated through Razorpay to your original payment method
+                            and being processed. It usually reaches you within 5 to 7 working days.
+                        </p>
+                    <% } %>
+                </div>
+            </div>
+
+        <% } %>
+
+        <!-- MAIN CONTENT -->
+
+        <%
+            const refundStatusLabel = (state) => refundLabels[state] || "";
+            const itemReturnable = (item) =>
+                canReturn &&
+                item.status !== "CANCELLED" &&
+                ["NONE", undefined, null].includes(item.returnStatus);
+            const remainingRefundable = Number(order.totalAmount || 0);
+        %>
+
+        <section class="content-grid">
+
+            <div class="main-column">
+
+                <!-- PRODUCTS -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Your Products</h2>
+                            <p class="panel-subtitle">
+                                <%= activeItems.length %> active<% if (cancelledItems.length) { %>, <%= cancelledItems.length %> cancelled<% } %>
+                            </p>
+                        </div>
+                        <span class="item-count"><%= order.items.length %> ITEM(S)</span>
+                    </div>
+
+                    <% order.items.forEach((item, index) => { %>
+                        <% const cancelled = item.status === "CANCELLED"; %>
+
+                        <div class="product-item <%= cancelled ? 'cancelled-item' : '' %>">
+
+                            <% if (cancelled) { %>
+                                <div class="cancelled-banner">
+                                    <div class="cancelled-banner-content">
+                                        <strong>PRODUCT CANCELLED</strong>
+                                        <% if (isPrepaid && item.refundStatus && item.refundStatus !== "NOT_INITIATED") { %>
+                                            <span>
+                                                Refund of ₹<%= money(item.refundAmount) %> ·
+                                                <%= refundStatusLabel(item.refundStatus) %>
+                                            </span>
+                                        <% } else if (noRefundOrder) { %>
+                                            <span>No payment was confirmed, so no refund is needed.</span>
+                                        <% } %>
+                                    </div>
+                                </div>
+                            <% } %>
+
+                            <div class="product-visual">
+                                <% if (item.image) { %>
+                                    <img src="<%= item.image %>" alt="<%= item.productName %>">
+                                <% } else { %>
+                                    <span>ZEITELLE</span>
+                                <% } %>
+                            </div>
+
+                            <div class="product-info">
+                                <p class="product-overline">Case diameter <%= item.size %><%= /mm$/i.test(String(item.size)) ? "" : " mm" %></p>
+                                <h3 class="product-name"><%= item.productName %></h3>
+                                <p class="product-description">Quantity: <%= item.quantity %></p>
+
+                                <div class="product-bottom">
+                                    <span class="product-price">₹<%= money(Number(item.price) * Number(item.quantity)) %></span>
+                                    <span class="product-status <%= cancelled ? 'cancelled' : '' %>">
+                                        <%= cancelled ? "Cancelled" : "Active" %>
+                                    </span>
+                                </div>
+
+                                <% if (!cancelled && canCancel && !isUnpaidOnline && ["NONE", undefined, null].includes(item.returnStatus)) { %>
+                                    <div class="product-cancel-form">
+                                        <a class="text-action" href="/orders/<%= order._id %>/cancel?itemIndex=<%= index %>">
+                                            CANCEL THIS PRODUCT
+                                        </a>
+                                    </div>
+                                <% } %>
+
+                                <% if (itemReturnable(item)) { %>
+                                    <div class="item-actions">
+                                        <a class="return-action" href="/orders/<%= order._id %>/return?itemIndex=<%= index %>">
+                                            RETURN THIS PRODUCT
+                                        </a>
+                                    </div>
+                                <% } else if (!cancelled && item.returnStatus && item.returnStatus !== "NONE") { %>
+                                    <span class="return-status">RETURN: <%= item.returnStatus %></span>
+
+                                    <% if (item.returnStatus === "REJECTED") { %>
+                                        <p class="refund-note" style="margin-top:10px;">
+                                            Your return request was not approved.
+                                            <% if (item.returnRejectionReason) { %>
+                                                Reason: <%= item.returnRejectionReason %>
+                                            <% } %>
+                                        </p>
+                                    <% } else if (item.returnStatus === "APPROVED" && item.refundStatus === "PROCESSED" && Number(item.refundAmount) > 0) { %>
+                                        <p class="refund-note" style="margin-top:10px;">
+                                            Return approved. ₹<%= money(item.refundAmount) %> has been credited to your ZEITELLE Wallet.
+                                            <a href="/wallet">View wallet</a>
+                                        </p>
+                                    <% } else if (item.returnStatus === "REQUESTED") { %>
+                                        <p class="refund-note" style="margin-top:10px;">
+                                            Your return request is awaiting review.
+                                        </p>
+                                    <% } %>
+                                <% } %>
+                            </div>
+
+                        </div>
+                    <% }) %>
+                </section>
+
+                <!-- PROGRESS -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Order Progress</h2>
+                            <p class="panel-subtitle"><%= formatOrderStatus(order.orderStatus).toUpperCase() %></p>
+                        </div>
+                    </div>
+
+                    <div class="progress-body">
+                        <% if (order.orderStatus === "CANCELLED") { %>
+                            <p class="cancelled-progress">THIS ORDER HAS BEEN CANCELLED</p>
+                        <% } else { %>
+                            <div class="progress-track">
+                                <% statusSteps.forEach((step, stepIndex) => { %>
+                                    <div class="progress-step <%= stepIndex < currentStep ? 'completed' : (stepIndex === currentStep ? 'current' : '') %>">
+                                        <div class="progress-dot"></div>
+                                        <div class="progress-label"><%= formatOrderStatus(step).toUpperCase() %></div>
+                                    </div>
+                                <% }) %>
+                            </div>
+                        <% } %>
+                    </div>
+                </section>
+
+            </div>
+
+            <aside class="side-column">
+
+                <!-- DELIVERY ADDRESS -->
+                <section class="side-panel">
+                    <h3 class="side-title">Delivery Address</h3>
+                    <p class="address-name"><%= addressName %></p>
+                    <p class="address-text">
+                        <%= addressLine1 %><% if (addressLine2) { %>, <%= addressLine2 %><% } %><br>
+                        <%= addressCity %>, <%= addressState %> <%= addressPincode %><br>
+                        <%= addressPhone %>
+                    </p>
+                </section>
+
+                <!-- PAYMENT -->
+                <section class="side-panel">
+                    <h3 class="side-title">Payment</h3>
+                    <div class="payment-row">
+                        <span class="payment-label">Method</span>
+                        <span class="payment-value"><%= order.paymentMethod === "WALLET" ? "ZEITELLE Wallet" : (Number(order.walletAmountUsed) > 0 ? "ZEITELLE Wallet + Razorpay" : (isPrepaid ? "Razorpay (Online)" : "Cash on Delivery")) %></span>
+                    </div>
+                    <div class="payment-row">
+                        <span class="payment-label">Payment status</span>
+                        <span class="payment-value"><%= String(order.paymentStatus || "").replace("_", " ") %></span>
+                    </div>
+                    <% if (Number(order.walletAmountUsed) > 0 && order.paymentStatus !== "PENDING") { %>
+                        <div class="payment-row">
+                            <span class="payment-label">Paid from wallet</span>
+                            <span class="payment-value">₹<%= money(order.walletAmountUsed) %></span>
+                        </div>
+                        <div class="payment-row">
+                            <span class="payment-label">Paid via Razorpay</span>
+                            <span class="payment-value">₹<%= money(order.razorpayAmount) %></span>
+                        </div>
+                    <% } %>
+                    <% if (isPrepaid && Number(order.refundAmount) > 0) { %>
+                        <div class="payment-row">
+                            <span class="payment-label">Refunded / refunding</span>
+                            <span class="payment-value">₹<%= money(order.refundAmount) %></span>
+                        </div>
+                        <div class="payment-row">
+                            <span class="payment-label">Refund status</span>
+                            <span class="payment-value"><%= refundStatusLabel(order.refundStatus) || "—" %></span>
+                        </div>
+                    <% } %>
+                </section>
+
+                <!-- PRICE SUMMARY -->
+                <section class="side-panel">
+                    <h3 class="side-title">Price Summary</h3>
+                    <div class="summary-row"><span>Subtotal<%= cancelledItems.length ? " (active products)" : "" %></span><strong>₹<%= money(order.subtotal) %></strong></div>
+                    <% if (Number(order.couponDiscount) > 0) { %>
+                        <div class="summary-row"><span>Coupon<%= order.couponCode ? " (" + order.couponCode + ")" : "" %></span><strong>− ₹<%= money(order.couponDiscount) %></strong></div>
+                    <% } %>
+                    <div class="summary-row"><span>Shipping</span><strong><%= Number(order.shippingCharge) > 0 ? "₹" + money(order.shippingCharge) : "Free" %></strong></div>
+                    <div class="summary-row summary-total"><span><%= isPrepaid && order.paymentStatus !== "PAID" ? "Balance" : "Total" %></span><strong>₹<%= money(order.totalAmount) %></strong></div>
+                    <% if (isPrepaid && Number(order.amountPaid) > 0) { %>
+                        <p class="summary-note">Originally paid: ₹<%= money(order.amountPaid) %></p>
+                    <% } %>
+                    <p class="summary-note">Tax is included in the product price.</p>
+                </section>
+
+                <!-- CANCEL ENTIRE ORDER -->
+                <% if (canCancel && activeItems.length > 0) { %>
+                    <section class="cancellation-panel">
+                        <h3 class="cancellation-title">Cancel entire order</h3>
+                        <p class="cancellation-copy">
+                            <% if (activeItems.length > 1) { %>
+                                This cancels all <%= activeItems.length %> remaining products together.
+                            <% } else { %>
+                                This cancels the remaining product in this order.
+                            <% } %>
+                            <% if (isUnpaidOnline) { %>
+                                Payment for this order was not completed, so nothing was charged
+                                and no refund will be initiated.
+                            <% } else if (isPrepaid) { %>
+                                The applicable refund of ₹<%= money(remainingRefundable) %> will be
+                                credited to your ZEITELLE Wallet.
+                            <% } else { %>
+                                No payment has been taken, so no refund is needed.
+                            <% } %>
+                        </p>
+                        <a class="cancel-order-button" style="text-align:center;" href="/orders/<%= order._id %>/cancel">
+                            CANCEL ENTIRE ORDER
+                        </a>
+                    </section>
+                <% } %>
+
+                <!-- RETURN ENTIRE ORDER -->
+                <% if (canReturnEntireOrder) { %>
+                    <section class="cancellation-panel">
+                        <h3 class="cancellation-title">Return order</h3>
+                        <a class="cancel-order-button" style="text-align:center;" href="/orders/<%= order._id %>/return">
+                            RETURN ENTIRE ORDER
+                        </a>
+                    </section>
+                <% } %>
+
+            </aside>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <span class="footer-brand">ZEITELLE</span>
+
+            <span>CRAFTED FOR THOSE WHO VALUE TIME.</span>
+
+            <a href="/orders/my-orders" class="back-link">
+                RETURN TO ORDERS ↑
+            </a>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

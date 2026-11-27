@@ -1,0 +1,1212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= product.productName %> | ZEITELLE</title>
+
+    <link rel="stylesheet" href="/css/productDetails.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ZEITELLE</a>
+
+    <nav>
+        <a href="/products">Collections</a>
+        <a href="/products">Heritage</a>
+        <a href="/products">Boutiques</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="/profile" aria-label="Account">♙</a>
+        <a href="/wishlist" aria-label="Wishlist">♡</a>
+        <a href="/cart" aria-label="Shopping bag">♧</a>
+    </div>
+</header>
+
+
+<!-- ZEITELLE TOAST NOTIFICATION -->
+<div
+    id="toastContainer"
+    class="toast-container"
+    aria-live="polite"
+    aria-atomic="true">
+</div>
+
+<main>
+
+    <div class="breadcrumb">
+        <a href="/">HOME</a>
+        <span>›</span>
+        <a href="/products">MASTERPIECE COLLECTION</a>
+        <span>›</span>
+        <span><%= product.productName %></span>
+    </div>
+
+    <section class="product-section">
+
+        <div class="gallery">
+            <div class="thumbnails">
+                <% (product.image || []).forEach((img, index) => { %>
+                    <button
+                        type="button"
+                        class="thumbnail <%= index === 0 ? 'active' : '' %>"
+                        data-image="<%= img %>"
+                        aria-label="View product image <%= index + 1 %>">
+
+                        <img src="<%= img %>" alt="<%= product.productName %> view <%= index + 1 %>">
+                    </button>
+                <% }) %>
+            </div>
+
+            <div class="main-image">
+                <% if (product.image && product.image.length) { %>
+                    <img
+                        id="mainProductImage"
+                        src="<%= product.image[0] %>"
+                        alt="<%= product.productName %>">
+                <% } else { %>
+                    <div class="image-placeholder">ZEITELLE</div>
+                <% } %>
+            </div>
+        </div>
+
+        <div class="product-info">
+
+            <p class="eyebrow">
+                <%= product.category || "MASTERPIECE COLLECTION" %>
+            </p>
+
+            <h1><%= product.productName %></h1>
+
+            <p class="description">
+                <%= product.description %>
+            </p>
+
+<div class="price-block">
+
+    <!-- Final price after product-specific offer -->
+    <span class="current-price">
+        <%= Number(product.finalPrice ?? product.price).toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        }) %>
+    </span>
+
+    <!-- Product-specific offer -->
+    <% if (product.offer) { %>
+
+        <div class="offer-price-details">
+
+            <span class="offer-original-price">
+                <%= Number(product.originalPriceBeforeOffer).toLocaleString("en-IN", {
+                    style: "currency",
+                    currency: "INR",
+                    maximumFractionDigits: 0
+                }) %>
+            </span>
+
+            <span class="offer-discount-badge">
+                <%= product.offer.discountPercentage %>% OFFER
+            </span>
+
+        </div>
+
+        <p class="offer-name">
+            <%= product.offer.offerName %>
+        </p>
+
+    <% } %>
+
+        <!-- Existing product discount -->
+        <% if (
+            product.orginalPrice != null &&
+            Number(product.orginalPrice) > Number(product.price)
+        ) { %>
+
+            <div class="existing-product-discount">
+
+                <span>
+                    Original price:
+                    <%= Number(product.orginalPrice).toLocaleString("en-IN", {
+                        style: "currency",
+                        currency: "INR",
+                        maximumFractionDigits: 0
+                    }) %>
+                </span>
+
+                <span>
+                    <%= product.discountPercentage %>% OFF
+                </span>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+
+
+<%
+    // Get the available case diameters
+    const availableSizes = Array.isArray(product.caseDiameters)
+        ? [...new Set(
+            product.caseDiameters
+                .map(d => String(d).trim())
+                .filter(Boolean)
+          )]
+        : String(product.size || "")
+            .split(",")
+            .map(size => size.trim().replace(/\s*mm$/i, ""))
+            .filter(Boolean);
+
+    // Get stock for the selected diameter
+    const getStockForDiameter = (diameter) => {
+        const variant = Array.isArray(product.variants)
+            ? product.variants.find(
+                item => Number(item.caseDiameter) === Number(diameter)
+              )
+            : null;
+
+        // Use variant stock when an inventory entry exists
+        return variant
+            ? Math.max(0, Number(variant.stock) || 0)
+            : 0;
+    };
+
+    const initialSize = availableSizes[0] || "";
+    const stockCount = initialSize
+        ? getStockForDiameter(initialSize)
+        : 0;
+%>
+
+<div class="product-divider"></div>
+
+<div class="selection-heading">
+    <span>CASE SIZE</span>
+    <span id="selectedSize">
+        <%= initialSize ? initialSize + " mm" : "Unavailable" %>
+    </span>
+</div>
+
+<div class="size-options">
+    <% availableSizes.forEach((size, index) => { %>
+        <button
+            type="button"
+            class="size-option <%= index === 0 ? 'selected' : '' %>"
+            data-size="<%= size %>"
+            data-stock="<%= getStockForDiameter(size) %>"
+            aria-pressed="<%= index === 0 ? 'true' : 'false' %>"
+        >
+            <%= size %> mm
+        </button>
+    <% }) %>
+</div>
+
+
+
+
+<div class="availability" id="stockAvailability">
+    <% if (stockCount <= 0) { %>
+        <span class="out-of-stock">
+            SOLD OUT — Currently unavailable
+        </span>
+    <% } else if (stockCount <= 3) { %>
+        <span class="stock-dot low-stock-dot"></span>
+        <span class="low-stock-text">
+            Only <%= stockCount %> left in stock
+        </span>
+    <% } else { %>
+        <span class="stock-dot"></span>
+        <span>Available to order</span>
+    <% } %>
+</div>
+
+
+<form action="/cart/add" method="POST" id="addToCartForm">
+
+    <input
+        type="hidden"
+        name="productId"
+        value="<%= product._id %>"
+    >
+
+    <input
+        type="hidden"
+        name="size"
+        id="cartSelectedSize"
+        value="<%= initialSize %>"
+    >
+
+
+<div class="quantity-selector">
+    <label for="quantity">QUANTITY</label>
+
+    <div class="quantity-controls">
+        <button
+            type="button"
+            id="decreaseQuantity"
+            aria-label="Decrease quantity"
+            <%= stockCount <= 0 ? "disabled" : "" %>
+        >−</button>
+
+        <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            value="<%= stockCount > 0 ? 1 : 0 %>"
+            min="<%= stockCount > 0 ? 1 : 0 %>"
+            max="<%= stockCount %>"
+            readonly
+        >
+
+        <button
+            type="button"
+            id="increaseQuantity"
+            aria-label="Increase quantity"
+            <%= stockCount <= 0 || stockCount <= 1 ? "disabled" : "" %>
+        >+</button>
+    </div>
+</div>
+
+
+
+
+    <button
+        type="submit"
+        class="primary-button"
+        id="addToCartButton"
+        <%= stockCount <= 0 ? "disabled" : "" %>
+    >
+        <%= stockCount <= 0 ? "SOLD OUT" : "ADD TO CART" %>
+    </button>
+
+</form>
+
+<!-- BUY NOW - ADD TO CART FIRST, THEN OPEN CHECKOUT -->
+<form
+    id="buyNowForm"
+    action="/cart/add"
+    method="POST"
+>
+
+    <input
+        type="hidden"
+        name="productId"
+        value="<%= product._id %>"
+    >
+
+    <input
+        type="hidden"
+        name="size"
+        id="buyNowSelectedSize"
+        value="<%= initialSize %>"
+    >
+
+    <input
+        type="hidden"
+        name="quantity"
+        id="buyNowQuantity"
+        value="<%= stockCount > 0 ? 1 : 0 %>"
+    >
+
+    <input
+        type="hidden"
+        name="returnTo"
+        value="buy-now"
+    >
+
+    <button
+        type="submit"
+        class="secondary-button"
+        id="buyNowButton"
+        <%= stockCount <= 0 ? "disabled" : "" %>
+    >
+        BUY NOW
+    </button>
+
+</form>
+
+
+
+
+            <button
+                type="button"
+                class="secondary-button"
+                id="wishlistButton"
+                data-product-id="<%= product._id %>">
+                ♡ &nbsp; ADD TO WISHLIST
+            </button>
+
+            <div class="quick-specs">
+                <div class="specs-heading">
+                    <span>QUICK SPECS</span>
+                    <span>—</span>
+                </div>
+
+                <div class="spec-row">
+                    <span>Brand</span>
+                    <span><%= product.brand || "ZEITELLE" %></span>
+                </div>
+
+                <div class="spec-row">
+                    <span>Collection</span>
+                    <span><%= product.category || "Masterpiece" %></span>
+                </div>
+
+                <div class="spec-row">
+                    <span>Case diameter</span>
+<span>
+    <%= Array.isArray(product.caseDiameters) && product.caseDiameters.length
+        ? product.caseDiameters.map(d => `${d} mm`).join(" / ")
+        : "—" %>
+</span>                </div>
+
+                <div class="spec-row">
+                    <span>Water resistance</span>
+                    <span><%= product.waterResistance ? product.waterResistance + " m" : "—" %></span>
+                </div>
+
+                <div class="spec-row">
+                    <span>Warranty</span>
+                    <span><%= product.warrantyPeriod || "Contact us" %></span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="details-section">
+
+        <div class="details-main">
+            <p class="eyebrow">DISCOVERY</p>
+            <h2>Product Details</h2>
+
+            <details class="detail-accordion" open>
+                <summary>Technical Specifications</summary>
+                <div class="accordion-content">
+                    <div class="spec-row">
+                        <span>Product name</span>
+                        <span><%= product.productName %></span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Brand</span>
+                        <span><%= product.brand || "ZEITELLE" %></span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Category</span>
+                        <span><%= product.category || "—" %></span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Gender</span>
+                        <span><%= product.gender || "Unisex" %></span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Case diameter</span>
+                        <span><%= product.caseDiameter || "—" %><%= product.caseDiameter ? " mm" : "" %></span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Water resistance</span>
+                        <span><%= product.waterResistance ? product.waterResistance + " meters" : "—" %></span>
+                    </div>
+                    <div class="spec-row">
+                        <span>Warranty</span>
+                        <span><%= product.warrantyPeriod || "Please enquire" %></span>
+                    </div>
+                </div>
+            </details>
+
+            <details class="detail-accordion">
+                <summary>Craftsmanship</summary>
+                <div class="accordion-content">
+                    <p>
+                        Every ZEITELLE timepiece is selected for its design,
+                        attention to detail and timeless character. Discover
+                        the details and finishes that make this piece unique.
+                    </p>
+                    <p><%= product.description %></p>
+                </div>
+            </details>
+
+            <details class="detail-accordion">
+                <summary>Shipping &amp; Returns</summary>
+                <div class="accordion-content">
+                    <p>
+                        Contact our team for delivery estimates, order
+                        assistance, warranty information and applicable
+                        return conditions before placing your order.
+                    </p>
+                    <a href="/contact">Contact ZEITELLE →</a>
+                </div>
+            </details>
+        </div>
+
+        <aside class="client-voices">
+            <h3>Client Voices <span>5.0 ★</span></h3>
+
+            <div class="review">
+                <p class="reviewer">A TIMEPIECE ENTHUSIAST</p>
+                <p>
+                    Exceptional detailing and a beautiful presence.
+                    A truly distinctive addition to a collection.
+                </p>
+            </div>
+
+            <div class="review">
+                <p class="reviewer">ZEITELLE CLIENT</p>
+                <p>
+                    Refined design, thoughtful presentation and an
+                    experience that feels special.
+                </p>
+            </div>
+
+            <a class="review-link" href="/contact">ENQUIRE WITH OUR TEAM</a>
+        </aside>
+
+    </section>
+
+
+
+<!-- RELATED TIMEPIECES -->
+
+<% if (relatedProducts && relatedProducts.length > 0) { %>
+<section class="related-section">
+
+    <div class="section-heading">
+        <p class="eyebrow">CURATED FOR YOU</p>
+        <h2>Discover More Timepieces</h2>
+        <p class="section-description">
+            Explore more exceptional designs from the ZEITELLE collection.
+        </p>
+    </div>
+
+    <div class="related-grid">
+
+        <% relatedProducts.forEach(item => { %>
+            <a
+                href="/products/<%= item._id %>"
+                class="related-card"
+            >
+
+                <div class="related-image">
+                    <% if (item.image && item.image.length > 0) { %>
+                        <img
+                            src="<%= item.image[0] %>"
+                            alt="<%= item.productName %>"
+                            loading="lazy"
+                        >
+                    <% } else { %>
+                        <div class="related-placeholder">ZEITELLE</div>
+                    <% } %>
+
+                    <% if (Number(item.stock ?? 0) <= 0) { %>
+                        <span class="related-badge sold-out-badge">
+                            Sold Out
+                        </span>
+                    <% } %>
+                </div>
+
+                <div class="related-info">
+                    <p class="related-brand">
+                        <%= item.brand || "ZEITELLE" %>
+                    </p>
+
+                    <h3><%= item.productName %></h3>
+
+                    <div class="related-pricing">
+
+                        <p class="related-price">
+                            <%= Number(item.finalPrice ?? item.price).toLocaleString("en-IN", {
+                                style: "currency",
+                                currency: "INR",
+                                maximumFractionDigits: 0
+                            }) %>
+                        </p>
+
+                        <% if (item.offer) { %>
+
+                            <div class="related-offer-details">
+
+                                <span class="related-original-price">
+                                    <%= Number(item.originalPriceBeforeOffer).toLocaleString("en-IN", {
+                                        style: "currency",
+                                        currency: "INR",
+                                        maximumFractionDigits: 0
+                                    }) %>
+                                </span>
+
+                                <span class="related-offer-badge">
+                                    <%= item.offer.discountPercentage %>% OFFER
+                                </span>
+
+                            </div>
+
+                        <% } %>
+
+                    </div>
+
+                    <span class="related-link">
+                        DISCOVER TIMEPIECE →
+                    </span>
+                </div>
+
+            </a>
+        <% }) %>
+
+    </div>
+</section>
+<% } %>
+
+
+
+
+<!-- PRODUCT HIGHLIGHTS -->
+
+<section class="highlights-section">
+    <div class="section-heading">
+        <p class="eyebrow">THE DETAILS THAT MATTER</p>
+        <h2>Product Highlights</h2>
+        <p class="section-description">
+            Discover the defining features of this ZEITELLE timepiece.
+        </p>
+    </div>
+
+    <div class="highlights-grid">
+
+        <div class="highlight-card">
+            <span class="highlight-icon">◷</span>
+            <h3>Case Diameter</h3>
+            <p>
+                <%= Array.isArray(product.caseDiameters) &&
+                    product.caseDiameters.length
+                    ? product.caseDiameters.map(d => `${d} mm`).join(" / ")
+                    : "Contact us for details" %>
+            </p>
+        </div>
+
+        <div class="highlight-card">
+            <span class="highlight-icon">◇</span>
+            <h3>Collection</h3>
+            <p><%= product.category || "Masterpiece" %></p>
+        </div>
+
+        <div class="highlight-card">
+            <span class="highlight-icon">◈</span>
+            <h3>Water Resistance</h3>
+            <p>
+                <%= product.waterResistance
+                    ? `${product.waterResistance} meters`
+                    : "Contact us for details" %>
+            </p>
+        </div>
+
+        <div class="highlight-card">
+            <span class="highlight-icon">✧</span>
+            <h3>Warranty</h3>
+            <p><%= product.warrantyPeriod || "Contact us for details" %></p>
+        </div>
+
+    </div>
+</section>
+
+
+
+
+    <section class="faq-section">
+        <p class="eyebrow">ASSISTANCE</p>
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-grid">
+            <div>
+                <h4>HOW DO I ENQUIRE ABOUT THIS WATCH?</h4>
+                <p>Use the enquiry button above to contact our team about this timepiece.</p>
+            </div>
+
+            <div>
+                <h4>WHAT IS THE WARRANTY PERIOD?</h4>
+                <p>Warranty details are available in the technical specifications. Contact us to confirm the applicable terms.</p>
+            </div>
+
+            <div>
+                <h4>CAN I PERSONALISE MY TIMEPIECE?</h4>
+                <p>Contact our team to discuss personalisation options, where available.</p>
+            </div>
+
+            <div>
+                <h4>HOW CAN I CHECK DELIVERY?</h4>
+                <p>Our team can assist with delivery availability and estimated timelines for your location.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div>
+            <h2>Join the Zeitelle Inner Circle</h2>
+            <p>Discover new releases, exceptional timepieces and stories behind our collections.</p>
+        </div>
+
+        <form action="/newsletter/subscribe" method="POST">
+            <input type="email" name="email" placeholder="Email address" required>
+            <button type="submit">SUBSCRIBE</button>
+        </form>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-brand">
+        <a href="/" class="logo">ZEITELLE</a>
+        <p>Defining the intersection of timeless elegance and contemporary design.</p>
+    </div>
+
+    <div>
+        <h4>EXPLORE</h4>
+        <a href="/products">Collections</a>
+        <a href="/products">New Arrivals</a>
+    </div>
+
+    <div>
+        <h4>ASSISTANCE</h4>
+        <a href="/contact">Contact Us</a>
+        <a href="/contact">Shipping &amp; Returns</a>
+    </div>
+
+    <div>
+        <h4>LEGAL</h4>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+    </div>
+
+    <div class="footer-bottom">
+        © <%= new Date().getFullYear() %> ZEITELLE. All rights reserved.
+    </div>
+</footer>
+
+
+<script>
+    // ========================================
+    // PRODUCT IMAGE THUMBNAILS
+    // ========================================
+
+    const mainImage = document.getElementById("mainProductImage");
+    const imageContainer = document.querySelector(".main-image");
+
+    document.querySelectorAll(".thumbnail").forEach(thumbnail => {
+        thumbnail.addEventListener("click", () => {
+            if (mainImage) {
+                mainImage.src = thumbnail.dataset.image;
+                mainImage.style.transform = "scale(1)";
+                mainImage.style.transformOrigin = "center center";
+            }
+
+            document.querySelectorAll(".thumbnail").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            thumbnail.classList.add("active");
+        });
+    });
+
+    
+/* ========================================
+   POINTER-FOLLOW IMAGE MAGNIFIER
+======================================== */
+
+if (mainImage && imageContainer) {
+    const zoomLevel = 2.5;
+
+    imageContainer.addEventListener("mousemove", event => {
+        if (!window.matchMedia(
+            "(hover: hover) and (pointer: fine)"
+        ).matches) {
+            return;
+        }
+
+        const rect = imageContainer.getBoundingClientRect();
+
+        // Pointer position within the image container
+        const x = Math.max(
+            0,
+            Math.min(1, (event.clientX - rect.left) / rect.width)
+        );
+
+        const y = Math.max(
+            0,
+            Math.min(1, (event.clientY - rect.top) / rect.height)
+        );
+
+        // Enlarge the image around the pointer position
+        mainImage.style.transformOrigin =
+            `${x * 100}% ${y * 100}%`;
+
+        mainImage.style.transform = `scale(${zoomLevel})`;
+    });
+
+    imageContainer.addEventListener("mouseleave", () => {
+        mainImage.style.transform = "scale(1)";
+        mainImage.style.transformOrigin = "center center";
+    });
+}
+
+
+
+
+/* ========================================
+   CASE SIZE SELECTION
+======================================== */
+
+
+
+/* ========================================
+   CASE SIZE SELECTION + CART QUANTITY
+======================================== */
+
+const sizeButtons = document.querySelectorAll(".size-option");
+const selectedSizeLabel = document.getElementById("selectedSize");
+const cartSelectedSize = document.getElementById("cartSelectedSize");
+
+const quantityInput = document.getElementById("quantity");
+const decreaseButton = document.getElementById("decreaseQuantity");
+const increaseButton = document.getElementById("increaseQuantity");
+
+const addToCartButton = document.getElementById("addToCartButton");
+const buyNowButton = document.getElementById("buyNowButton");
+const stockAvailability = document.getElementById("stockAvailability");
+
+function updateQuantityForStock(stock) {
+
+    stock = Math.max(0, Number(stock) || 0);
+
+    // Reset quantity whenever the case size changes
+    quantityInput.min = stock > 0 ? 1 : 0;
+    quantityInput.max = stock;
+    quantityInput.value = stock > 0 ? 1 : 0;
+
+    // Disable quantity controls according to stock
+    decreaseButton.disabled = stock <= 0;
+    increaseButton.disabled = stock <= 1;
+
+    // Update purchase buttons
+    addToCartButton.disabled = stock <= 0;
+    buyNowButton.disabled = stock <= 0;
+
+    addToCartButton.textContent =
+        stock <= 0 ? "SOLD OUT" : "ADD TO CART";
+
+    // Update stock availability message
+    if (stockAvailability) {
+
+        if (stock <= 0) {
+            stockAvailability.innerHTML =
+                '<span class="out-of-stock">SOLD OUT — Currently unavailable</span>';
+
+        } else if (stock <= 3) {
+            stockAvailability.innerHTML = `
+                <span class="stock-dot low-stock-dot"></span>
+                <span class="low-stock-text">Only ${stock} left in stock</span>
+            `;
+
+        } else {
+            stockAvailability.innerHTML = `
+                <span class="stock-dot"></span>
+                <span>Available to order</span>
+            `;
+        }
+    }
+}
+
+
+// Select a case diameter and update its stock
+sizeButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        sizeButtons.forEach(item => {
+            item.classList.remove("selected");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("selected");
+        button.setAttribute("aria-pressed", "true");
+
+        const selectedSize = button.dataset.size;
+        const selectedStock = Number(button.dataset.stock) || 0;
+
+        selectedSizeLabel.textContent = `${selectedSize} mm`;
+        cartSelectedSize.value = selectedSize;
+
+        updateQuantityForStock(selectedStock);
+    });
+
+});
+
+
+// Initialize the first available case size
+let initialButton = document.querySelector(".size-option.selected");
+
+if (!initialButton || Number(initialButton.dataset.stock) <= 0) {
+
+    initialButton = [...sizeButtons].find(
+        button => Number(button.dataset.stock) > 0
+    );
+
+}
+
+if (initialButton) {
+
+    initialButton.click();
+
+} else {
+
+    updateQuantityForStock(0);
+
+}
+
+
+// Decrease quantity
+decreaseButton.addEventListener("click", () => {
+
+    const currentQuantity = Number(quantityInput.value) || 1;
+
+    if (currentQuantity > 1) {
+        quantityInput.value = currentQuantity - 1;
+    }
+
+});
+
+
+// Increase quantity without exceeding selected variant stock
+increaseButton.addEventListener("click", () => {
+
+    const currentQuantity = Number(quantityInput.value) || 1;
+    const availableStock = Number(quantityInput.max) || 0;
+
+    if (currentQuantity < availableStock) {
+        quantityInput.value = currentQuantity + 1;
+    }
+
+});
+
+
+
+
+
+
+
+
+
+/* ========================================
+   PRODUCT ENQUIRY
+======================================== */
+
+const collectionButton = document.getElementById("collectionButton");
+
+if (collectionButton) {
+    collectionButton.addEventListener("click", () => {
+        // Keep your existing collection button code here
+    });
+}
+
+
+
+
+
+
+
+
+
+// ========================================
+// ZEITELLE TOAST NOTIFICATION
+// ========================================
+
+function showToast(message, type = "success") {
+
+    const toastContainer = document.getElementById("toastContainer");
+
+    if (!toastContainer) return;
+
+    const toast = document.createElement("div");
+
+    toast.className = `toast-message ${type}`;
+
+    const title = type === "success"
+    ? "✦  ZEITELLE  ✦"
+    : "✦  A GENTLE NOTE  ✦";
+
+    toast.innerHTML = `
+        <div class="toast-title">${title}</div>
+        <div class="toast-description"></div>
+    `;
+
+    // Safely display the message as text
+    toast.querySelector(".toast-description").textContent = message;
+
+    toastContainer.appendChild(toast);
+
+    setTimeout(() => {
+
+        toast.classList.add("removing");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 300);
+
+    }, 3000);
+}
+
+
+// ========================================
+// WISHLIST
+// ========================================
+
+const wishlistButton = document.getElementById("wishlistButton");
+const productId = wishlistButton.dataset.productId;
+
+let isInWishlist = false;
+
+
+// Update wishlist button
+function updateWishlistButton() {
+
+    if (isInWishlist) {
+
+        wishlistButton.innerHTML = "♥ &nbsp; REMOVE FROM WISHLIST";
+
+    } else {
+
+        wishlistButton.innerHTML = "♡ &nbsp; ADD TO WISHLIST";
+
+    }
+}
+
+
+// Check wishlist status
+async function checkWishlistStatus() {
+
+    try {
+
+        const response = await fetch("/wishlist/ids", {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            credentials: "same-origin"
+        });
+
+        if (response.redirected || !response.ok) {
+            return;
+        }
+
+        const data = await response.json();
+
+        if (data.success) {
+
+            isInWishlist = data.productIds.includes(productId);
+
+            updateWishlistButton();
+
+        }
+
+    } catch (error) {
+
+        console.error("Wishlist status error:", error);
+
+    }
+}
+
+
+
+// Add or remove wishlist product
+wishlistButton.addEventListener("click", async () => {
+
+    try {
+        wishlistButton.disabled = true;
+
+        const url = isInWishlist
+            ? `/wishlist/remove/${productId}`
+            : `/wishlist/add/${productId}`;
+
+        const requestOptions = {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
+            credentials: "same-origin"
+        };
+
+        // Send the selected case diameter when adding to wishlist
+        if (!isInWishlist) {
+            const selectedSize = cartSelectedSize.value;
+
+            if (!selectedSize) {
+                showToast("Please select a case size.", "error");
+                return;
+            }
+
+            requestOptions.headers["Content-Type"] = "application/json";
+            requestOptions.body = JSON.stringify({
+                size: selectedSize
+            });
+        }
+
+        const response = await fetch(url, requestOptions);
+
+        if (response.redirected) {
+            window.location.href = response.url;
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            showToast(
+                data.message || "Unable to update your wishlist.",
+                "error"
+            );
+            return;
+        }
+
+        isInWishlist = data.action === "added";
+
+        updateWishlistButton();
+
+        showToast(data.message, "success");
+
+    } catch (error) {
+        console.error("Wishlist update error:", error);
+
+        showToast(
+            "Something went wrong. Please try again.",
+            "error"
+        );
+
+    } finally {
+        wishlistButton.disabled = false;
+    }
+});
+
+
+
+// Initialize wishlist status
+checkWishlistStatus();
+
+
+
+
+
+// ========================================
+// BUY NOW - SEPARATE CHECKOUT
+// ========================================
+
+const addToCartForm = document.getElementById("addToCartForm");
+
+const buyNowForm = document.getElementById("buyNowForm");
+
+const buyNowSelectedSize =
+    document.getElementById("buyNowSelectedSize");
+
+const buyNowQuantity =
+    document.getElementById("buyNowQuantity");
+
+
+// Prevent duplicate Add to Cart submissions
+if (addToCartForm) {
+
+    addToCartForm.addEventListener("submit", (event) => {
+
+        if (addToCartButton.disabled) {
+            event.preventDefault();
+            return;
+        }
+
+        addToCartButton.disabled = true;
+        addToCartButton.textContent = "ADDING...";
+
+    });
+
+}
+
+
+// Update Buy Now form when case size changes
+sizeButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        buyNowSelectedSize.value = button.dataset.size;
+
+    });
+
+});
+
+
+// Update Buy Now quantity when quantity changes
+function syncBuyNowQuantity() {
+
+    buyNowQuantity.value = quantityInput.value;
+
+}
+
+decreaseButton.addEventListener("click", syncBuyNowQuantity);
+increaseButton.addEventListener("click", syncBuyNowQuantity);
+
+
+// Validate and submit Buy Now independently
+if (buyNowForm) {
+
+    buyNowForm.addEventListener("submit", (event) => {
+
+        const selectedSizeButton =
+            document.querySelector(".size-option.selected");
+
+        const selectedSize = cartSelectedSize.value;
+
+        const quantity = Number(quantityInput.value);
+
+        const availableStock = Number(
+            selectedSizeButton?.dataset.stock || 0
+        );
+
+        if (!selectedSize) {
+            event.preventDefault();
+            showToast("Please select a case diameter.", "error");
+            return;
+        }
+
+        if (availableStock <= 0) {
+            event.preventDefault();
+            showToast("This case diameter is out of stock.", "error");
+            return;
+        }
+
+        if (
+            !Number.isSafeInteger(quantity) ||
+            quantity < 1 ||
+            quantity > availableStock
+        ) {
+            event.preventDefault();
+            showToast("Please select a valid quantity.", "error");
+            return;
+        }
+
+        buyNowSelectedSize.value = selectedSize;
+        buyNowQuantity.value = quantity;
+
+        buyNowButton.disabled = true;
+        buyNowButton.textContent = "PROCESSING...";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wallet | ZEITELLE</title>
+
+    <link rel="stylesheet" href="/css/myOrders.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --wallet-gold: #a88945;
+            --wallet-gold-dark: #80652e;
+            --wallet-ink: #292720;
+            --wallet-muted: #827d72;
+            --wallet-cream: #f8f6f1;
+            --wallet-border: #e9e4d9;
+            --wallet-green: #397653;
+            --wallet-red: #a94c45;
+        }
+
+        /* WALLET HEADING */
+
+        .wallet-heading {
+            margin-bottom: 32px;
+        }
+
+        .wallet-heading .eyebrow {
+            color: var(--wallet-gold-dark);
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .wallet-heading h1 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 40px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: var(--wallet-ink);
+            margin: 0 0 12px;
+        }
+
+        .wallet-heading p:last-child {
+            color: var(--wallet-muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* BALANCE CARD */
+
+        .wallet-balance-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(125deg, #29271f 0%, #45402f 55%, #75603a 100%);
+            color: #fff;
+            padding: 38px 42px;
+            margin-bottom: 42px;
+            min-height: 225px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border: 1px solid rgba(215, 193, 142, 0.5);
+            box-shadow: 0 12px 30px rgba(43, 37, 25, 0.12);
+        }
+
+        .wallet-balance-card::before,
+        .wallet-balance-card::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(215, 193, 142, 0.2);
+            border-radius: 50%;
+        }
+
+        .wallet-balance-card::before {
+            width: 280px;
+            height: 280px;
+            right: -75px;
+            top: -115px;
+        }
+
+        .wallet-balance-card::after {
+            width: 210px;
+            height: 210px;
+            right: -38px;
+            top: -80px;
+        }
+
+        .wallet-card-top {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .wallet-balance-card .label {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #d8c79e;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .wallet-card-brand {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 17px;
+            letter-spacing: 3px;
+            color: #e6d8b7;
+        }
+
+        .wallet-balance-card .amount {
+            position: relative;
+            z-index: 1;
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: clamp(34px, 5vw, 48px);
+            font-weight: 500;
+            letter-spacing: 1px;
+            color: #fff;
+            margin: 0;
+        }
+
+        .wallet-balance-card .note {
+            position: relative;
+            z-index: 1;
+            margin: 17px 0 0;
+            color: #d0c8b5;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* TRANSACTION HEADING */
+
+        .wallet-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .wallet-section-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 23px;
+            font-weight: 500;
+            color: var(--wallet-ink);
+            margin: 0;
+        }
+
+        .transaction-caption {
+            font-size: 11px;
+            color: var(--wallet-muted);
+        }
+
+        /* TRANSACTION TABLE */
+
+        .wallet-table-wrap {
+            background: #fff;
+            border: 1px solid var(--wallet-border);
+            overflow-x: auto;
+            box-shadow: 0 4px 16px rgba(45, 39, 28, 0.025);
+        }
+
+        .wallet-table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .wallet-table th {
+            padding: 17px 20px;
+            text-align: left;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: #81796c;
+            background: #faf9f6;
+            border-bottom: 1px solid var(--wallet-border);
+            white-space: nowrap;
+        }
+
+        .wallet-table td {
+            padding: 19px 20px;
+            border-bottom: 1px solid #f0ede7;
+            color: #514d44;
+            vertical-align: middle;
+        }
+
+        .wallet-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .wallet-table tbody tr:hover {
+            background: #fcfbf8;
+        }
+
+        .wallet-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .transaction-date {
+            color: #777165;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* ORDER DESCRIPTION: TEXT STYLE, NOT LINK STYLE */
+
+        .transaction-description {
+            color: #39362f;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            line-height: 1.6;
+            transition: color 0.2s ease;
+        }
+
+        .transaction-description:hover {
+            color: var(--wallet-gold-dark);
+        }
+
+        .transaction-description:focus-visible {
+            outline: 2px solid var(--wallet-gold);
+            outline-offset: 4px;
+        }
+
+        /* CREDIT AND DEBIT */
+
+        .txn-credit {
+            color: var(--wallet-green) !important;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .txn-debit {
+            color: var(--wallet-red) !important;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .balance-amount {
+            color: #514d44;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* EMPTY STATE */
+
+        .wallet-empty {
+            background: #fff;
+            border: 1px solid var(--wallet-border);
+            padding: 65px 25px;
+            text-align: center;
+        }
+
+        .wallet-empty-icon {
+            width: 54px;
+            height: 54px;
+            border: 1px solid #e5dbc4;
+            color: var(--wallet-gold-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 23px;
+        }
+
+        .wallet-empty h3 {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 22px;
+            font-weight: 500;
+            margin: 0 0 9px;
+            color: var(--wallet-ink);
+        }
+
+        .wallet-empty p {
+            color: var(--wallet-muted);
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        /* PAGINATION */
+
+        .wallet-pagination {
+            display: flex;
+            gap: 7px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .wallet-pagination a,
+        .wallet-pagination span {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--wallet-border);
+            background: #fff;
+            color: #625d53;
+            text-decoration: none;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .wallet-pagination a:hover {
+            border-color: var(--wallet-gold);
+            color: var(--wallet-gold-dark);
+        }
+
+        .wallet-pagination .current {
+            background: var(--wallet-gold-dark);
+            color: #fff;
+            border-color: var(--wallet-gold-dark);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .wallet-heading h1 {
+                font-size: 32px;
+            }
+
+            .wallet-balance-card {
+                padding: 30px 25px;
+                min-height: 195px;
+            }
+
+            .wallet-section-header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wallet-balance-card {
+                padding: 26px 20px;
+            }
+
+            .wallet-card-brand {
+                font-size: 13px;
+            }
+
+            .wallet-balance-card .amount {
+                font-size: 33px;
+            }
+
+            .wallet-empty {
+                padding: 48px 18px;
+            }
+
+            .wallet-pagination {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<%
+    const money = (value) =>
+        Number(value || 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    const formatDate = (value) =>
+        new Date(value).toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+%>
+
+<header class="header">
+
+    <a href="/" class="logo">ZEITELLE</a>
+
+    <nav class="nav">
+        <a href="/">COLLECTIONS</a>
+        <a href="/">HERITAGE</a>
+        <a href="/">BOUTIQUE</a>
+    </nav>
+
+    <div class="header-icons">
+        <a href="/wishlist">♡</a>
+        <a href="/profile">♙</a>
+        <a href="/cart">🛍</a>
+    </div>
+
+</header>
+
+<div class="page">
+
+    <!-- SAME SIDEBAR AS MY ORDERS -->
+
+    <aside class="sidebar">
+
+        <h2>My Account</h2>
+
+        <ul>
+            <li><a href="/profile">Account Overview</a></li>
+            <li><a href="/orders/my-orders">My Orders</a></li>
+            <li><a href="/wishlist">My Wishlist</a></li>
+            <li><a href="/profile#addresses">Addresses</a></li>
+            <li><a href="/profile/edit">Account Settings</a></li>
+            <li><a href="/logout" class="logout">Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <!-- WALLET CONTENT -->
+
+    <main class="main-content">
+
+        <div class="page-heading wallet-heading">
+
+            <p class="eyebrow">YOUR ZEITELLE ACCOUNT</p>
+
+            <h1>MY WALLET</h1>
+
+            <p>
+                A secure place for your ZEITELLE wallet balance,
+                refunds and payment transactions.
+            </p>
+
+        </div>
+
+        <!-- BALANCE CARD -->
+
+        <section class="wallet-balance-card">
+
+            <div class="wallet-card-top">
+
+                <p class="label">AVAILABLE BALANCE</p>
+
+                <span class="wallet-card-brand">ZEITELLE</span>
+
+            </div>
+
+            <p class="amount">
+                ₹<%= money(balance) %>
+            </p>
+
+            <p class="note">
+                Your wallet balance is available for eligible purchases
+                and wallet payments.
+            </p>
+
+        </section>
+
+        <!-- TRANSACTION HISTORY -->
+
+        <div class="wallet-section-header">
+
+            <h2 class="wallet-section-title">
+                Transaction History
+            </h2>
+
+            <span class="transaction-caption">
+                Your wallet activity and payment records
+            </span>
+
+        </div>
+
+        <% if (transactions.length === 0) { %>
+
+            <div class="wallet-empty">
+
+                <div class="wallet-empty-icon">₹</div>
+
+                <h3>No Transactions Yet</h3>
+
+                <p>
+                    Your wallet activity will appear here once
+                    you receive a refund or make a wallet payment.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="wallet-table-wrap">
+
+                <table class="wallet-table">
+
+                    <thead>
+                        <tr>
+                            <th>DATE & TIME</th>
+                            <th>DESCRIPTION</th>
+                            <th>AMOUNT</th>
+                            <th>AVAILABLE BALANCE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <% transactions.forEach(txn => { %>
+
+                            <tr>
+
+                                <td class="transaction-date">
+                                    <%= formatDate(txn.createdAt) %>
+                                </td>
+
+                                <td>
+
+                                    <% if (txn.order) { %>
+
+                                        <a
+                                            href="/orders/<%= txn.order %>"
+                                            class="transaction-description"
+                                        >
+                                            <%= txn.description %>
+                                        </a>
+
+                                    <% } else { %>
+
+                                        <span class="transaction-description">
+                                            <%= txn.description %>
+                                        </span>
+
+                                    <% } %>
+
+                                </td>
+
+                                <td class="<%= txn.type === 'CREDIT' ? 'txn-credit' : 'txn-debit' %>">
+
+                                    <%= txn.type === "CREDIT" ? "+" : "-" %>₹<%= money(txn.amount) %>
+
+                                </td>
+
+                                <td class="balance-amount">
+                                    ₹<%= money(txn.balanceAfter) %>
+                                </td>
+
+                            </tr>
+
+                        <% }) %>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINATION -->
+
+            <% if (totalPages > 1) { %>
+
+                <div class="wallet-pagination">
+
+                    <% for (let p = 1; p <= totalPages; p++) { %>
+
+                        <% if (p === currentPage) { %>
+
+                            <span class="current">
+                                <%= p %>
+                            </span>
+
+                        <% } else { %>
+
+                            <a href="/wallet?page=<%= p %>">
+                                <%= p %>
+                            </a>
+
+                        <% } %>
+
+                    <% } %>
+
+                </div>
+
+            <% } %>
+
+        <% } %>
+
+    </main>
+
+</div>
+
+</body>
+</html>

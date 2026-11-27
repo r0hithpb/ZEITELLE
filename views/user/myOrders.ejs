@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | ZEITELLE</title>
+
+    <link rel="stylesheet" href="/css/myOrders.css">
+</head>
+
+<body>
+
+
+    <%
+    const formatOrderStatus = (status) => {
+        const labels = {
+            PENDING: "Pending",
+            PLACED: "Placed",
+            CONFIRMED: "Confirmed",
+            PROCESSING: "Processing",
+            SHIPPED: "Shipped",
+            OUT_FOR_DELIVERY: "Out for Delivery",
+            DELIVERED: "Delivered",
+            CANCELLED: "Cancelled"
+        };
+
+        return labels[status] || "Processing";
+    };
+
+
+        const formatReturnStatus = (status) => {
+        const labels = {
+            NONE: "Not Requested",
+            REQUESTED: "Return Requested",
+            APPROVED: "Return Approved",
+            REJECTED: "Return Rejected"
+        };
+
+        return labels[status] || "Not Requested";
+    };
+    
+%>
+
+
+<header class="header">
+    <a href="/" class="logo">ZEITELLE</a>
+
+    <nav class="nav">
+        <a href="/">COLLECTIONS</a>
+        <a href="/">HERITAGE</a>
+        <a href="/">BOUTIQUE</a>
+    </nav>
+
+    <div class="header-icons">
+        <a href="/wishlist">♡</a>
+        <a href="/profile">♙</a>
+        <a href="/cart">🛍</a>
+    </div>
+</header>
+
+<div class="page">
+
+    <aside class="sidebar">
+        <h2>My Account</h2>
+
+        <ul>
+            <li><a href="/profile">Account Overview</a></li>
+            <li><a href="/orders/my-orders" class="active">My Orders</a></li>
+            <li><a href="/wishlist">My Wishlist</a></li>
+            <li><a href="/profile#addresses">Addresses</a></li>
+            <li><a href="/profile/edit">Account Settings</a></li>
+            <li><a href="/logout" class="logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-heading">
+            <p class="eyebrow">YOUR ZEITELLE ACCOUNT</p>
+            <h1>MY ORDERS</h1>
+            <p>View and keep track of your purchases.</p>
+        </div>
+
+
+        <!-- SEARCH ORDERS -->
+
+        <form action="/orders/my-orders" method="GET" class="order-search-form">
+
+            <div class="search-input-wrapper">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search by Order ID or Product Name..."
+                    value="<%= search || '' %>"
+                    maxlength="50"
+                    aria-label="Search orders by Order ID"
+                >
+
+                <button type="submit" class="search-button">
+                    SEARCH
+                </button>
+            </div>
+
+            <% if (search) { %>
+                <a href="/orders/my-orders" class="clear-search">
+                    CLEAR SEARCH ×
+                </a>
+            <% } %>
+
+        </form>
+
+
+
+
+        <% if (orders && orders.length > 0) { %>
+
+            <div class="orders-list">
+
+                <% orders.forEach(order => { %>
+
+                    <section class="order-card">
+
+                        <div class="order-header">
+
+                            <div>
+                                <span class="detail-label">ORDER ID</span>
+                                <h3>
+                                    <%= order.orderId || "Order ID pending" %>
+                                </h3>
+                            </div>
+
+                            <div class="order-status">
+                                <span class="detail-label">ORDER STATUS</span>
+                            <span class="status">
+                                <%= formatOrderStatus(order.orderStatus || "PLACED") %>
+                            </span>
+                            </div>
+
+                        </div>
+
+                        <div class="order-info">
+
+                            <div>
+                                <span class="detail-label">ORDER DATE</span>
+                                <p>
+                                    <%= order.createdAt
+                                        ? new Date(order.createdAt).toLocaleDateString("en-IN", {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        })
+                                        : "Not available"
+                                    %>
+                                </p>
+                            </div>
+
+                            <div>
+                                <span class="detail-label">PAYMENT METHOD</span>
+                                <p><%= order.paymentMethod || "Not available" %></p>
+                            </div>
+
+                            <div>
+                                <span class="detail-label">PAYMENT STATUS</span>
+                                <p><%= order.paymentStatus || "Not available" %></p>
+                            </div>
+
+                            <div>
+                                <span class="detail-label">TOTAL AMOUNT</span>
+                                <p class="total">
+                                    ₹<%= Number(order.totalAmount || 0).toLocaleString("en-IN") %>
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="products">
+
+                            <% (order.items || []).forEach(item => { %>
+
+                                <div class="product-item <%= item.status === 'CANCELLED' ? 'cancelled-item' : '' %>">
+
+                                    <% if (item.status === "CANCELLED") { %>
+                                        <div class="cancelled-banner">
+                                            <strong>ITEM CANCELLED</strong>
+                                            <span>This product has been cancelled.</span>
+                                        </div>
+                                    <% } %>
+
+                                    <div class="product-image">
+                                        <% if (item.image) { %>
+                                            <img
+                                                src="<%= item.image %>"
+                                                alt="<%= item.productName || 'Product' %>"
+                                            >
+                                        <% } else { %>
+                                            <span>ZEITELLE</span>
+                                        <% } %>
+                                    </div>
+
+                                    <div class="product-info">
+                                        <h4>
+                                            <%= item.productName || "Product" %>
+                                        </h4>
+
+                                        <p>
+                                            Quantity: <%= item.quantity || 1 %>
+                                        </p>
+
+                                        <% if (item.size) { %>
+                                            <p>Case diameter: <%= item.size %> mm</p>
+                                        <% } %>
+
+
+
+
+
+                                        <p>
+                                            Price: ₹<%= Number(item.price || 0).toLocaleString("en-IN") %>
+                                        </p>
+
+                                        <% if (item.status === "CANCELLED") { %>
+                                            <p class="cancelled-status">Status: CANCELLED</p>
+                                        <% } %>
+
+                                        <% if (item.returnStatus && item.returnStatus !== "NONE") { %>
+                                            <p class="return-status-label">
+                                                Return: <%= formatReturnStatus(item.returnStatus) %>
+                                            </p>
+                                        <% } %>
+
+
+
+                                    </div>
+
+                                </div>
+
+                            <% }) %>
+
+                        </div>
+
+
+                        <div class="order-footer">
+                            <span>
+                                <%= (order.items || []).length %>
+                                product(s) in this order
+                            </span>
+
+                            <a href="/orders/<%= order._id %>">
+                                VIEW ORDER DETAILS →
+                            </a>
+                        </div>
+
+                    </section>
+
+                <% }) %>
+
+            </div>
+
+        <% } else if (search && totalOrders > 0) { %>
+
+            <div class="empty-orders">
+
+                <div class="empty-icon">⌕</div>
+
+                <h2>No Matching Orders</h2>
+
+                <p>
+                    We couldn't find an order matching
+                    "<%= search %>".
+                    Please check the Order ID and try again.
+                </p>
+
+                <a href="/orders/my-orders" class="shop-button">
+                    VIEW ALL ORDERS
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-orders">
+
+                <div class="empty-icon">⌚</div>
+
+                <h2>No Orders Yet</h2>
+
+                <p>
+                    You haven't purchased any timepieces yet.
+                    Explore our collection and discover your next masterpiece.
+                </p>
+
+                <a href="/" class="shop-button">
+                    EXPLORE COLLECTION
+                </a>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+</div>
+
+
+
+
+</body>
+</html>

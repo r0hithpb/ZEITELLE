@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Shopping Bag | ZEITELLE</title>
+
+    <link rel="stylesheet" href="/css/cart.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">ZEITELLE</a>
+
+    <nav>
+        <a href="/products">Collections</a>
+        <a href="/products">Heritage</a>
+        <a href="/products">Boutiques</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="/profile" aria-label="Account">♙</a>
+        <a href="/wishlist" aria-label="Wishlist">♡</a>
+        <a href="/cart" class="active" aria-label="Shopping bag">♧</a>
+    </div>
+</header>
+
+<main class="cart-page">
+
+    <div class="breadcrumb">
+        <a href="/">HOME</a>
+        <span>›</span>
+        <span>SHOPPING BAG</span>
+    </div>
+
+    <section class="cart-heading">
+        <p class="eyebrow">YOUR ZEITELLE SELECTION</p>
+        <h1>Shopping Bag</h1>
+        <p>Exceptional timepieces, thoughtfully selected.</p>
+    </section>
+
+
+
+
+    <% if (typeof unavailableItems !== "undefined" &&
+           unavailableItems.length > 0) { %>
+
+        <div class="cart-warning" role="alert">
+            <strong>Product unavailable</strong>
+
+            <p>
+                One or more products in your shopping bag have been
+                unlisted and are no longer available. Please remove
+                them to keep your selection up to date.
+            </p>
+
+            <% unavailableItems.forEach(item => { %>
+                <div class="unavailable-product-row">
+                    <div>
+                        <p class="unavailable-product-name">
+                            <%= item.product
+                                ? item.product.productName
+                                : "Unavailable product" %>
+                        </p>
+
+                        <span>This item can no longer be purchased.</span>
+                    </div>
+
+                    <form
+                        action="/cart/remove/<%= item._id %>"
+                        method="POST"
+                    >
+                        <button
+                            type="submit"
+                            class="unavailable-remove-button"
+                        >
+                            REMOVE
+                        </button>
+                    </form>
+                </div>
+            <% }) %>
+        </div>
+
+    <% } %>
+
+
+    <% if (!items || items.length === 0) { %>
+
+        <section class="empty-cart">
+            <div class="empty-icon">♧</div>
+
+            <h2>Your shopping bag is empty</h2>
+
+            <p>
+                Discover a timepiece that reflects your personal style.
+            </p>
+
+            <a href="/products" class="continue-button">
+                EXPLORE COLLECTIONS
+            </a>
+        </section>
+
+    <% } else { %>
+
+        <div class="cart-layout">
+
+            <section class="cart-items">
+
+                <div class="items-heading">
+                    <h2>Your Selection</h2>
+                    <span><%= items.length %> item(s)</span>
+                </div>
+
+                <% const totalQuantity = items.reduce(
+    (total, item) => total + (Number(item.quantity) || 0),
+    0
+); %>
+
+
+                <% let cartTotal = 0; %>
+                <% let cartOriginalTotal = 0; %>
+
+
+                <% items.forEach(item => { %>
+
+<% const product = item.product; %>
+<% const quantity = Number(item.quantity) || 1; %>
+
+<%
+    const price = Number(product.price) || 0;
+
+    const offerPricing = item.offerPricing || null;
+
+    const finalUnitPrice = offerPricing
+        ? Number(offerPricing.finalUnitPrice)
+        : price;
+
+    const subtotal = offerPricing
+        ? Number(offerPricing.lineTotal)
+        : price * quantity;
+
+    const originalPrice =
+        Number(product.orginalPrice) > price
+            ? Number(product.orginalPrice)
+            : price;
+
+    const originalSubtotal = originalPrice * quantity;
+%>
+
+<%
+    const selectedDiameter = Number(
+        String(item.size || "")
+            .trim()
+            .replace(/\s*mm$/i, "")
+            .trim()
+    );
+
+    const selectedVariant = (product.variants || []).find(
+        variant =>
+            Number(variant.caseDiameter) === selectedDiameter
+    );
+
+    const variantStock = selectedVariant
+        ? Math.max(0, Number(selectedVariant.stock) || 0)
+        : 0;
+%>
+
+
+                    <%
+                        cartTotal += subtotal;
+                        cartOriginalTotal += originalSubtotal;
+                    %>
+
+                    <article class="cart-item">
+
+                        <a
+                            class="cart-image"
+                            href="/products/<%= product._id %>"
+                        >
+                            <% if (product.image && product.image.length > 0) { %>
+                                <img
+                                    src="<%= product.image[0] %>"
+                                    alt="<%= product.productName %>"
+                                >
+                            <% } else { %>
+                                <div class="image-placeholder">
+                                    ZEITELLE
+                                </div>
+                            <% } %>
+                        </a>
+
+                        <div class="item-information">
+
+                            <p class="item-brand">
+                                <%= product.brand || "ZEITELLE" %>
+                            </p>
+
+                            <h3>
+                                <a href="/products/<%= product._id %>">
+                                    <%= product.productName %>
+                                </a>
+                            </h3>
+
+                            <p class="item-category">
+                                <%= product.category || "Masterpiece Collection" %>
+                            </p>
+
+                            <p class="item-size">
+                                Case size:
+                                <strong><%= item.size %></strong>
+                            </p>
+
+                            <div class="item-bottom">
+
+
+
+<form
+    action="/cart/update/<%= item._id %>"
+    method="POST"
+    class="quantity-form"
+>
+    <label for="quantity-<%= item._id %>">Quantity</label>
+
+    <div class="quantity-control">
+        <button
+            type="button"
+            class="quantity-btn"
+            data-action="decrease"
+            aria-label="Decrease quantity"
+        >−</button>
+
+        <input
+            type="number"
+            id="quantity-<%= item._id %>"
+            name="quantity"
+            value="<%= quantity %>"
+            min="1"
+            max="<%= variantStock %>"
+            required
+            <%= variantStock <= 0 ? "disabled" : "" %>
+        >
+
+        <button
+            type="button"
+            class="quantity-btn"
+            data-action="increase"
+            aria-label="Increase quantity"
+        >+</button>
+    </div>
+
+    <p class="quantity-error" role="alert" hidden></p>
+
+    <button
+        type="submit"
+        class="update-quantity-btn"
+        <%= variantStock <= 0 ? "disabled" : "" %>
+    >
+        UPDATE QUANTITY
+    </button>
+</form>
+
+
+<div class="item-price">
+
+    <strong>
+        <%= finalUnitPrice.toLocaleString("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0
+        }) %>
+    </strong>
+
+    <% if (offerPricing && offerPricing.appliedOffer) { %>
+
+        <div class="cart-offer-details">
+
+            <span class="cart-original-price">
+                <%= price.toLocaleString("en-IN", {
+                    style: "currency",
+                    currency: "INR",
+                    maximumFractionDigits: 0
+                }) %>
+            </span>
+
+            <span class="cart-offer-badge">
+                <%= offerPricing.appliedOffer.discountPercentage %>% OFFER
+            </span>
+
+        </div>
+
+    <% } %>
+
+</div>
+                                
+                                    <form
+                                        action="/cart/remove/<%= item._id %>"
+                                        method="POST"
+                                        class="remove-form"
+                                    >
+                                        <button
+                                            type="button"
+                                            class="remove-button"
+                                            data-product-name="<%= product.productName %>"
+                                            data-remove-url="/cart/remove/<%= item._id %>"
+                                        >
+                                            REMOVE
+                                        </button>
+                                    </form>
+
+
+                            </div>
+
+                        </div>
+
+                        <div class="item-subtotal">
+                            <span>SUBTOTAL</span>
+
+                            <strong>
+                                <%= subtotal.toLocaleString("en-IN", {
+                                    style: "currency",
+                                    currency: "INR",
+                                    maximumFractionDigits: 0
+                                }) %>
+                            </strong>
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+
+
+                <%
+                    const cartDiscount = pricing.discount;
+                    const cartTax = pricing.taxAmount;
+                    const cartShipping = pricing.shippingCharge;
+                    const cartGrandTotal = pricing.totalAmount;
+                %>
+
+
+
+                <a href="/products" class="continue-shopping">
+                    ← Continue shopping
+                </a>
+
+            </section>
+
+
+            <aside class="order-summary">
+
+            <p class="eyebrow">ORDER OVERVIEW</p>
+
+            <h2>Summary</h2>
+
+            <div class="summary-row">
+                <span>Items</span>
+                <span><%= items.length %></span>
+            </div>
+
+            <div class="summary-row">
+                <span>Original subtotal</span>
+                <span class="original-price">
+                    <%= cartOriginalTotal.toLocaleString("en-IN", {
+                        style: "currency",
+                        currency: "INR",
+                        maximumFractionDigits: 0
+                    }) %>
+                </span>
+            </div>
+
+            <% if (cartDiscount > 0) { %>
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <span class="discount-price">
+                        −<%= cartDiscount.toLocaleString("en-IN", {
+                            style: "currency",
+                            currency: "INR",
+                            maximumFractionDigits: 0
+                        }) %>
+                    </span>
+                </div>
+            <% } %>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>
+                    <%= cartTotal.toLocaleString("en-IN", {
+                        style: "currency",
+                        currency: "INR",
+                        maximumFractionDigits: 0
+                    }) %>
+                </span>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (18%)</span>
+                <span>
+                    <%= cartTax.toLocaleString("en-IN", {
+                        style: "currency",
+                        currency: "INR",
+                        maximumFractionDigits: 0
+                    }) %>
+                </span>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+
+                <span class="<%= cartShipping === 0 ? 'discount-price' : '' %>">
+                    <%= cartShipping === 0
+                        ? "FREE"
+                        : "₹" + cartShipping.toLocaleString("en-IN") %>
+                </span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+                <span>Estimated total</span>
+
+                <strong>
+                    <%= cartGrandTotal.toLocaleString("en-IN", {
+                        style: "currency",
+                        currency: "INR",
+                        maximumFractionDigits: 0
+                    }) %>
+                </strong>
+            </div>
+
+            <% if (cartDiscount > 0) { %>
+                <div class="savings-banner">
+                    <span class="savings-icon">✓</span>
+                    <span>
+                        You save ₹<%= cartDiscount.toLocaleString("en-IN") %>
+                        on this order
+                    </span>
+                </div>
+            <% } %>
+
+            <a href="/cart/checkout" class="checkout-button">
+                PROCEED TO CHECKOUT
+            </a>
+
+            <p class="checkout-note">
+                Final delivery charges and order details will be confirmed
+                before your purchase.
+            </p>
+
+            <div class="trust-note">
+                <span>◇</span>
+                <p>Considered design. Timeless craftsmanship. ZEITELLE.</p>
+            </div>
+
+        </aside>
+
+        </div>
+
+    <% } %>
+
+</main>
+
+<footer class="footer">
+    <a href="/" class="logo">ZEITELLE</a>
+    <p>Defining the intersection of timeless elegance and contemporary design.</p>
+    <span>© <%= new Date().getFullYear() %> ZEITELLE. All rights reserved.</span>
+</footer>
+
+
+
+
+<script>
+document.querySelectorAll(".quantity-form").forEach(form => {
+    const input = form.querySelector('input[name="quantity"]');
+    const decreaseButton = form.querySelector('[data-action="decrease"]');
+    const increaseButton = form.querySelector('[data-action="increase"]');
+    const errorMessage = form.querySelector(".quantity-error");
+
+    const min = Number(input.min) || 1;
+    const max = Math.max(0, Number(input.max) || 0);
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.hidden = false;
+    }
+
+    function clearError() {
+        errorMessage.textContent = "";
+        errorMessage.hidden = true;
+    }
+
+    function refreshButtons() {
+        const quantity = Number(input.value) || min;
+
+        decreaseButton.disabled = max <= 0 || quantity <= min;
+        increaseButton.disabled = max <= 0 || quantity >= max;
+    }
+
+    decreaseButton.addEventListener("click", () => {
+        input.value = Math.max(min, (Number(input.value) || min) - 1);
+        clearError();
+        refreshButtons();
+    });
+
+    increaseButton.addEventListener("click", () => {
+        const quantity = Number(input.value) || min;
+
+        if (quantity >= max) {
+            showError(
+                `Only ${max} unit(s) are available for this case diameter.`
+            );
+            return;
+        }
+
+        input.value = quantity + 1;
+        clearError();
+        refreshButtons();
+    });
+
+    input.addEventListener("input", clearError);
+
+    input.addEventListener("change", () => {
+        const quantity = Number(input.value);
+
+        if (
+            input.value.trim() === "" ||
+            !Number.isSafeInteger(quantity) ||
+            quantity < min
+        ) {
+            input.value = min;
+            showError("Please enter a valid whole-number quantity.");
+        } else if (quantity > max) {
+            input.value = max;
+            showError(`Only ${max} unit(s) are available for this case diameter.`);
+        } else {
+            input.value = quantity;
+            clearError();
+        }
+
+        refreshButtons();
+    });
+
+    form.addEventListener("submit", event => {
+        const quantity = Number(input.value);
+
+        if (
+            max < min ||
+            !Number.isSafeInteger(quantity) ||
+            quantity < min ||
+            quantity > max
+        ) {
+            event.preventDefault();
+            showError(`Please choose a quantity between ${min} and ${max}.`);
+        }
+    });
+
+    refreshButtons();
+});
+</script>
+
+
+
+<div class="remove-modal-overlay" id="removeModal" aria-hidden="true">
+    <div
+        class="remove-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="removeModalTitle"
+        aria-describedby="removeModalDescription"
+    >
+        <div class="remove-modal-icon">×</div>
+
+        <p class="remove-modal-eyebrow">YOUR ZEITELLE SELECTION</p>
+
+        <h2 id="removeModalTitle">Remove this timepiece?</h2>
+
+        <p id="removeModalDescription">
+            Are you sure you want to remove this item from your shopping bag?
+        </p>
+
+        <p class="remove-product-name" id="removeProductName"></p>
+
+        <div class="remove-modal-actions">
+            <button type="button" class="keep-item-btn" id="cancelRemove">
+                KEEP ITEM
+            </button>
+
+            <button type="button" class="confirm-remove-btn" id="confirmRemove">
+                REMOVE ITEM
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+    const modal = document.getElementById("removeModal");
+    const productName = document.getElementById("removeProductName");
+    const cancelButton = document.getElementById("cancelRemove");
+    const confirmButton = document.getElementById("confirmRemove");
+
+    let selectedRemoveUrl = null;
+    let previousFocus = null;
+
+    function openModal(button) {
+        selectedRemoveUrl = button.dataset.removeUrl;
+        productName.textContent = button.dataset.productName || "Selected timepiece";
+        previousFocus = button;
+
+        modal.classList.add("is-visible");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+
+        cancelButton.focus();
+    }
+
+    function closeModal() {
+        modal.classList.remove("is-visible");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+
+        selectedRemoveUrl = null;
+
+        if (previousFocus) {
+            previousFocus.focus();
+        }
+    }
+
+    document.querySelectorAll(".remove-button").forEach(button => {
+        button.addEventListener("click", () => openModal(button));
+    });
+
+    cancelButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", event => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && modal.classList.contains("is-visible")) {
+            closeModal();
+        }
+    });
+
+    confirmButton.addEventListener("click", () => {
+        if (!selectedRemoveUrl) return;
+
+        confirmButton.disabled = true;
+        confirmButton.textContent = "REMOVING...";
+
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = selectedRemoveUrl;
+
+        document.body.appendChild(form);
+        form.submit();
+    });
+})();
+</script>
+
+
+
+
+
+</body>
+</html>

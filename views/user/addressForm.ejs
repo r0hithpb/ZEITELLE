@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        <%= isEdit ? "Edit Address" : "Add Address" %> | Zeitelle
+    </title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+
+            background: #f8f6f1;
+
+            color: #2c2925;
+
+            min-height: 100vh;
+        }
+
+        /* =========================================
+   FIELD VALIDATION
+========================================= */
+
+.validation-error {
+    color: #b42318;
+    font-size: 11px;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.input-error {
+    border-color: #b42318 !important;
+}
+
+.input-error:focus {
+    border-color: #b42318 !important;
+}
+
+
+        /* =========================================
+           HEADER
+        ========================================= */
+
+        .header {
+            height: 82px;
+
+            background: #ffffff;
+
+            border-bottom: 1px solid #e7e2d9;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 55px;
+        }
+
+
+        .logo {
+            font-family: Georgia, serif;
+
+            text-decoration: none;
+            font-size: 27px;
+
+            letter-spacing: 7px;
+
+            color: #806400;
+        }
+
+
+        .back-link {
+            text-decoration: none;
+
+            color: #806400;
+
+            font-size: 11px;
+
+            letter-spacing: 1.3px;
+
+            transition: 0.3s;
+        }
+
+
+        .back-link:hover {
+            color: #4d4841;
+        }
+
+
+        /* =========================================
+           PAGE
+        ========================================= */
+
+        .page {
+            max-width: 850px;
+
+            margin: 0 auto;
+
+            padding: 65px 25px;
+        }
+
+
+        .page-title {
+            font-family: Georgia, serif;
+
+            font-size: 36px;
+
+            font-weight: normal;
+
+            margin-bottom: 10px;
+        }
+
+
+        .page-subtitle {
+            color: #817a71;
+
+            font-size: 13px;
+
+            margin-bottom: 35px;
+        }
+
+
+        /* =========================================
+           FORM CARD
+        ========================================= */
+
+        .form-card {
+            background: #ffffff;
+
+            border: 1px solid #e4ded5;
+
+            padding: 40px;
+        }
+
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+
+        .form-group {
+            display: flex;
+
+            flex-direction: column;
+        }
+
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+
+        label {
+            font-size: 10px;
+
+            color: #817a71;
+
+            letter-spacing: 1.3px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 8px;
+        }
+
+
+        input,
+        select {
+            width: 100%;
+
+            border: 1px solid #ddd6cb;
+
+            background: #ffffff;
+
+            padding: 13px 14px;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            color: #39342e;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+
+        input:focus,
+        select:focus {
+            border-color: #a98a5c;
+        }
+
+
+        /* =========================================
+           DEFAULT CHECKBOX
+        ========================================= */
+
+        .default-option {
+            grid-column: 1 / -1;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-top: 5px;
+        }
+
+
+        .default-option input {
+            width: auto;
+
+            accent-color: #8b683b;
+        }
+
+
+        .default-option label {
+            margin: 0;
+
+            text-transform: none;
+
+            letter-spacing: 0;
+
+            font-size: 13px;
+
+            color: #5e5850;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================
+           BUTTONS
+        ========================================= */
+
+        .form-actions {
+            display: flex;
+
+            justify-content: flex-end;
+
+            gap: 12px;
+
+            margin-top: 35px;
+
+            padding-top: 25px;
+
+            border-top: 1px solid #e8e3db;
+        }
+
+
+        .cancel-button {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-decoration: none;
+
+            border: 1px solid #d4cec4;
+
+            color: #69635c;
+
+            padding: 12px 22px;
+
+            font-size: 10px;
+
+            letter-spacing: 1.2px;
+        }
+
+
+        .save-button {
+            border: 1px solid #8b683b;
+
+            background: #8b683b;
+
+            color: #ffffff;
+
+            padding: 12px 25px;
+
+            font-family: inherit;
+
+            font-size: 10px;
+
+            letter-spacing: 1.2px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .save-button:hover {
+            background: #6f522f;
+
+            border-color: #6f522f;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            .header {
+                height: 70px;
+
+                padding: 0 20px;
+            }
+
+
+            .logo {
+                font-size: 20px;
+
+                letter-spacing: 5px;
+            }
+
+
+            .page {
+                padding: 35px 18px;
+            }
+
+
+            .page-title {
+                font-size: 30px;
+            }
+
+
+            .form-card {
+                padding: 25px;
+            }
+
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+
+            .default-option {
+                grid-column: auto;
+            }
+
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+
+            .cancel-button,
+            .save-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+
+
+    <%
+    const buyNowReturnUrl = `/orders/buy-now?${new URLSearchParams({
+        productId: productId || "",
+        size: size || "",
+        quantity: String(quantity || "")
+    }).toString()}`;
+
+    const addressReturnUrl = returnTo === "buy-now"
+        ? buyNowReturnUrl
+        : returnTo === "checkout"
+            ? "/cart/checkout"
+            : "/profile";
+%>
+
+
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
+    <header class="header">
+
+    <a href="/" class="logo">
+        ZEITELLE
+    </a>
+
+
+                <a
+                    href="<%= addressReturnUrl %>"
+                    class="cancel-button"
+                >
+                    CANCEL
+                </a>
+
+    </header>
+
+
+
+    <!-- =========================================
+         PAGE
+    ========================================= -->
+
+    <main class="page">
+
+
+        <h1 class="page-title">
+
+            <%= isEdit ? "Edit Address" : "Add New Address" %>
+
+        </h1>
+
+
+        <p class="page-subtitle">
+
+            <%= isEdit
+                ? "Update your delivery address details."
+                : "Add a new delivery address to your account."
+            %>
+
+        </p>
+
+
+
+        <!-- =====================================
+             FORM
+        ===================================== -->
+
+        <section class="form-card">
+
+                <form
+                    action="<%= isEdit
+                        ? `/profile/addresses/edit/${address._id}`
+                        : '/profile/addresses/add'
+                    %>"
+                    method="POST"
+                    id="addressForm"
+                    novalidate
+                >
+
+                    <input
+                        type="hidden"
+                        name="returnTo"
+                        value="<%= returnTo || '' %>"
+                    >
+
+
+                    <input
+                        type="hidden"
+                        name="productId"
+                        value="<%= productId || '' %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="size"
+                        value="<%= size || '' %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="quantity"
+                        value="<%= quantity || '' %>"
+>
+
+
+                <div class="form-grid">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            value="<%= address ? address.fullName : '' %>"
+                            required
+                        >
+
+                        <p class="validation-error" id="fullNameError"></p>
+
+                    </div>
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="<%= address ? address.phone : '' %>"
+                            maxlength="10"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            required
+                        >
+
+
+
+                        <p class="validation-error" id="phoneError"></p>
+
+                    </div>
+
+
+
+                    <!-- STREET -->
+
+                    <div class="form-group full">
+
+                        <label for="street">
+                            Street Address
+                        </label>
+
+                        <input
+                            type="text"
+                            id="street"
+                            name="street"
+                            value="<%= address ? address.street : '' %>"
+                            required
+                        >
+
+                        <p class="validation-error" id="streetError"></p>
+
+                    </div>
+
+
+
+                    <!-- CITY -->
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            name="city"
+                            value="<%= address ? address.city : '' %>"
+                            required
+                        >
+
+                        <p class="validation-error" id="cityError"></p>
+
+                    </div>
+
+
+
+                    <!-- STATE -->
+
+                    <div class="form-group">
+
+                        <label for="state">
+                            State
+                        </label>
+
+                        <select
+                            id="state"
+                            name="state"
+                            required
+                        >
+
+                            <option value="">Select your state</option>
+
+                            <option value="Andhra Pradesh" <%= address?.state === "Andhra Pradesh" ? "selected" : "" %>>Andhra Pradesh</option>
+
+                            <option value="Arunachal Pradesh" <%= address?.state === "Arunachal Pradesh" ? "selected" : "" %>>Arunachal Pradesh</option>
+
+                            <option value="Assam" <%= address?.state === "Assam" ? "selected" : "" %>>Assam</option>
+
+                            <option value="Bihar" <%= address?.state === "Bihar" ? "selected" : "" %>>Bihar</option>
+
+                            <option value="Chhattisgarh" <%= address?.state === "Chhattisgarh" ? "selected" : "" %>>Chhattisgarh</option>
+
+                            <option value="Goa" <%= address?.state === "Goa" ? "selected" : "" %>>Goa</option>
+
+                            <option value="Gujarat" <%= address?.state === "Gujarat" ? "selected" : "" %>>Gujarat</option>
+
+                            <option value="Haryana" <%= address?.state === "Haryana" ? "selected" : "" %>>Haryana</option>
+
+                            <option value="Himachal Pradesh" <%= address?.state === "Himachal Pradesh" ? "selected" : "" %>>Himachal Pradesh</option>
+
+                            <option value="Jharkhand" <%= address?.state === "Jharkhand" ? "selected" : "" %>>Jharkhand</option>
+
+                            <option value="Karnataka" <%= address?.state === "Karnataka" ? "selected" : "" %>>Karnataka</option>
+
+                            <option value="Kerala" <%= address?.state === "Kerala" ? "selected" : "" %>>Kerala</option>
+
+                            <option value="Madhya Pradesh" <%= address?.state === "Madhya Pradesh" ? "selected" : "" %>>Madhya Pradesh</option>
+
+                            <option value="Maharashtra" <%= address?.state === "Maharashtra" ? "selected" : "" %>>Maharashtra</option>
+
+                            <option value="Manipur" <%= address?.state === "Manipur" ? "selected" : "" %>>Manipur</option>
+
+                            <option value="Meghalaya" <%= address?.state === "Meghalaya" ? "selected" : "" %>>Meghalaya</option>
+
+                            <option value="Mizoram" <%= address?.state === "Mizoram" ? "selected" : "" %>>Mizoram</option>
+
+                            <option value="Nagaland" <%= address?.state === "Nagaland" ? "selected" : "" %>>Nagaland</option>
+
+                            <option value="Odisha" <%= address?.state === "Odisha" ? "selected" : "" %>>Odisha</option>
+
+                            <option value="Punjab" <%= address?.state === "Punjab" ? "selected" : "" %>>Punjab</option>
+
+                            <option value="Rajasthan" <%= address?.state === "Rajasthan" ? "selected" : "" %>>Rajasthan</option>
+
+                            <option value="Sikkim" <%= address?.state === "Sikkim" ? "selected" : "" %>>Sikkim</option>
+
+                            <option value="Tamil Nadu" <%= address?.state === "Tamil Nadu" ? "selected" : "" %>>Tamil Nadu</option>
+
+                            <option value="Telangana" <%= address?.state === "Telangana" ? "selected" : "" %>>Telangana</option>
+
+                            <option value="Tripura" <%= address?.state === "Tripura" ? "selected" : "" %>>Tripura</option>
+
+                            <option value="Uttar Pradesh" <%= address?.state === "Uttar Pradesh" ? "selected" : "" %>>Uttar Pradesh</option>
+
+                            <option value="Uttarakhand" <%= address?.state === "Uttarakhand" ? "selected" : "" %>>Uttarakhand</option>
+
+                            <option value="West Bengal" <%= address?.state === "West Bengal" ? "selected" : "" %>>West Bengal</option>
+
+                            <option value="Andaman and Nicobar Islands" <%= address?.state === "Andaman and Nicobar Islands" ? "selected" : "" %>>Andaman and Nicobar Islands</option>
+
+                            <option value="Chandigarh" <%= address?.state === "Chandigarh" ? "selected" : "" %>>Chandigarh</option>
+
+                            <option value="Dadra and Nagar Haveli and Daman and Diu" <%= address?.state === "Dadra and Nagar Haveli and Daman and Diu" ? "selected" : "" %>>Dadra and Nagar Haveli and Daman and Diu</option>
+
+                            <option value="Delhi" <%= address?.state === "Delhi" ? "selected" : "" %>>Delhi</option>
+
+                            <option value="Jammu and Kashmir" <%= address?.state === "Jammu and Kashmir" ? "selected" : "" %>>Jammu and Kashmir</option>
+
+                            <option value="Ladakh" <%= address?.state === "Ladakh" ? "selected" : "" %>>Ladakh</option>
+
+                            <option value="Lakshadweep" <%= address?.state === "Lakshadweep" ? "selected" : "" %>>Lakshadweep</option>
+
+                            <option value="Puducherry" <%= address?.state === "Puducherry" ? "selected" : "" %>>Puducherry</option>
+
+                        </select>
+
+                        <p class="validation-error" id="stateError"></p>
+
+                    </div>
+
+
+                    <!-- PINCODE -->
+
+                    <div class="form-group">
+
+                        <label for="pincode">
+                            Pincode
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            name="pincode"
+                            value="<%= address ? address.pincode : '' %>"
+                            maxlength="6"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
+                            required
+                        >
+
+
+                        <p class="validation-error" id="pincodeError"></p>
+
+                    </div>
+
+
+
+                    <!-- DEFAULT -->
+
+                    <div class="default-option">
+
+                        <input
+                            type="checkbox"
+                            id="isDefault"
+                            name="isDefault"
+                            <%= address && address.isDefault ? "checked" : "" %>
+                        >
+
+                        <label for="isDefault">
+                            Make this my default address
+                        </label>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ACTIONS -->
+
+                <div class="form-actions">
+
+                <a
+                    href="<%= addressReturnUrl %>"
+                    class="cancel-button"
+                >
+                    CANCEL
+                </a>
+
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        <%= isEdit ? "UPDATE ADDRESS" : "SAVE ADDRESS" %>
+                    </button>
+
+                </div>
+
+
+            </form>
+
+
+        </section>
+
+
+    </main>
+
+
+ <script>
+
+    /* =========================================
+       SHOW FIELD ERROR
+    ========================================= */
+
+    function showFieldError(
+        inputId,
+        errorId,
+        message
+    ) {
+
+        const input =
+            document.getElementById(inputId);
+
+        const error =
+            document.getElementById(errorId);
+
+
+        input.classList.add("input-error");
+
+        error.textContent = message;
+
+    }
+
+
+    /* =========================================
+       CLEAR FIELD ERROR
+    ========================================= */
+
+    function clearFieldError(
+        inputId,
+        errorId
+    ) {
+
+        const input =
+            document.getElementById(inputId);
+
+        const error =
+            document.getElementById(errorId);
+
+
+        input.classList.remove("input-error");
+
+        error.textContent = "";
+
+    }
+
+
+    /* =========================================
+       ADDRESS FORM
+    ========================================= */
+
+    const addressForm =
+        document.getElementById("addressForm");
+
+
+    if (addressForm) {
+
+        addressForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                /* =====================================
+                   GET VALUES
+                ===================================== */
+
+                const fullName =
+                    document
+                        .getElementById("fullName")
+                        .value
+                        .trim();
+
+
+                const phone =
+                    document
+                        .getElementById("phone")
+                        .value
+                        .trim();
+
+
+                const street =
+                    document
+                        .getElementById("street")
+                        .value
+                        .trim();
+
+
+                const city =
+                    document
+                        .getElementById("city")
+                        .value
+                        .trim();
+
+
+                const state =
+                    document
+                        .getElementById("state")
+                        .value
+                        .trim();
+
+
+                const pincode =
+                    document
+                        .getElementById("pincode")
+                        .value
+                        .trim();
+
+
+                /* =====================================
+                   REGEX
+                ===================================== */
+
+                const nameRegex =
+                    /^[A-Za-z]+(?:[\s'-][A-Za-z]+)*$/;
+
+
+                const phoneRegex =
+                    /^[6-9][0-9]{9}$/;
+
+
+                const cityStateRegex =
+                    /^[A-Za-z]+(?:[\s'-][A-Za-z]+)*$/;
+
+
+                const pincodeRegex =
+                    /^[1-9][0-9]{5}$/;
+
+
+                /* =====================================
+                   CLEAR PREVIOUS ERRORS
+                ===================================== */
+
+                clearFieldError(
+                    "fullName",
+                    "fullNameError"
+                );
+
+                clearFieldError(
+                    "phone",
+                    "phoneError"
+                );
+
+                clearFieldError(
+                    "street",
+                    "streetError"
+                );
+
+                clearFieldError(
+                    "city",
+                    "cityError"
+                );
+
+                clearFieldError(
+                    "state",
+                    "stateError"
+                );
+
+                clearFieldError(
+                    "pincode",
+                    "pincodeError"
+                );
+
+
+                /* =====================================
+                   FULL NAME
+                ===================================== */
+
+                if (!fullName) {
+
+                    showFieldError(
+                        "fullName",
+                        "fullNameError",
+                        "Full name is required."
+                    );
+
+                    document
+                        .getElementById("fullName")
+                        .focus();
+
+                    return;
+                }
+
+
+                if (fullName.length < 2) {
+
+                    showFieldError(
+                        "fullName",
+                        "fullNameError",
+                        "Invalid full name. Please enter at least 2 characters."
+                    );
+
+                    document
+                        .getElementById("fullName")
+                        .focus();
+
+                    return;
+                }
+
+
+                if (!nameRegex.test(fullName)) {
+
+                    showFieldError(
+                        "fullName",
+                        "fullNameError",
+                        "Invalid name. Please use letters, spaces, hyphens or apostrophes only."
+                    );
+
+                    document
+                        .getElementById("fullName")
+                        .focus();
+
+                    return;
+                }
+
+
+                /* =====================================
+                   PHONE
+                ===================================== */
+
+                if (!phone) {
+
+                    showFieldError(
+                        "phone",
+                        "phoneError",
+                        "Phone number is required."
+                    );
+
+                    document
+                        .getElementById("phone")
+                        .focus();
+
+                    return;
+                }
+
+                if (
+                    !phoneRegex.test(phone) ||
+                    /^(\d)\1{9}$/.test(phone)
+                ) {
+
+                    showFieldError(
+                        "phone",
+                        "phoneError",
+                        "Invalid phone number. Enter a valid 10-digit Indian mobile number."
+                    );
+
+                    document
+                        .getElementById("phone")
+                        .focus();
+
+                    return;
+                }
+
+
+                /* =====================================
+                   STREET
+                ===================================== */
+
+                if (!street) {
+
+                    showFieldError(
+                        "street",
+                        "streetError",
+                        "Street address is required."
+                    );
+
+                    document
+                        .getElementById("street")
+                        .focus();
+
+                    return;
+                }
+
+
+                if (street.length < 5) {
+
+                    showFieldError(
+                        "street",
+                        "streetError",
+                        "Invalid street address. Please enter at least 5 characters."
+                    );
+
+                    document
+                        .getElementById("street")
+                        .focus();
+
+                    return;
+                }
+
+
+                /* =====================================
+                   CITY
+                ===================================== */
+
+                if (!city) {
+
+                    showFieldError(
+                        "city",
+                        "cityError",
+                        "City is required."
+                    );
+
+                    document
+                        .getElementById("city")
+                        .focus();
+
+                    return;
+                }
+
+
+                if (!cityStateRegex.test(city)) {
+
+                    showFieldError(
+                        "city",
+                        "cityError",
+                        "Invalid city. Please enter a valid city name."
+                    );
+
+                    document
+                        .getElementById("city")
+                        .focus();
+
+                    return;
+                }
+
+
+                /* =====================================
+                   STATE
+                ===================================== */
+
+                if (!state) {
+
+                    showFieldError(
+                        "state",
+                        "stateError",
+                        "Please select your state."
+                    );
+
+                    document
+                        .getElementById("state")
+                        .focus();
+
+                    return;
+                }
+
+
+                if (!cityStateRegex.test(state)) {
+
+                    showFieldError(
+                        "state",
+                        "stateError",
+                        "Invalid state. Please enter a valid state name."
+                    );
+
+                    document
+                        .getElementById("state")
+                        .focus();
+
+                    return;
+                }
+
+
+                /* =====================================
+                   PINCODE
+                ===================================== */
+
+                if (!pincode) {
+
+                    showFieldError(
+                        "pincode",
+                        "pincodeError",
+                        "Pincode is required."
+                    );
+
+                    document
+                        .getElementById("pincode")
+                        .focus();
+
+                    return;
+                }
+
+
+
+                if (!pincodeRegex.test(pincode)) {
+
+                    showFieldError(
+                        "pincode",
+                        "pincodeError",
+                        "Invalid Indian PIN code. Enter 6 digits, and the first digit cannot be 0."
+                    );
+
+                    document
+                        .getElementById("pincode")
+                        .focus();
+
+                    return;
+                }
+
+
+
+                /* =====================================
+                   ALL VALID
+                ===================================== */
+
+                addressForm.submit();
+
+            }
+        );
+
+    }
+
+
+    /* =========================================
+       CLEAR ERROR WHEN USER STARTS CORRECTING
+    ========================================= */
+
+    const fields = [
+        ["fullName", "fullNameError"],
+        ["phone", "phoneError"],
+        ["street", "streetError"],
+        ["city", "cityError"],
+        ["state", "stateError"],
+        ["pincode", "pincodeError"]
+    ];
+
+
+    fields.forEach(([inputId, errorId]) => {
+
+        const input =
+            document.getElementById(inputId);
+
+
+        input.addEventListener("input", function () {
+
+            clearFieldError(
+                inputId,
+                errorId
+            );
+
+        });
+
+    });
+
+</script>
+
+
+
+</body>
+
+
+
+</html>

@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Coupon | ZEITELLE Admin</title>
+
+    <link rel="stylesheet" href="/css/adminCoupons.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="/admin/dashboard" class="brand">
+            <span class="brand-name">ZEITELLE</span>
+            <span class="brand-caption">ADMINISTRATION</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/admin/dashboard" class="nav-link">
+                <span class="nav-icon">⌂</span> Dashboard
+            </a>
+
+            <a href="/admin/orders" class="nav-link">
+                <span class="nav-icon">▤</span> Orders
+            </a>
+
+            <a href="/admin/users" class="nav-link">
+                <span class="nav-icon">♙</span> Customers
+            </a>
+
+            <a href="/admin/products" class="nav-link">
+                <span class="nav-icon">◷</span> Inventory
+            </a>
+
+            <a href="/admin/categories" class="nav-link">
+                <span class="nav-icon">▦</span> Categories
+            </a>
+
+            <a href="/admin/coupons" class="nav-link active">
+                <span class="nav-icon">◇</span> Coupons
+            </a>
+
+            <a href="/admin/offers" class="nav-link">
+                <span class="nav-icon">✧</span> Offers
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                TIMELESS DESIGN.<br>
+                EXCEPTIONAL DETAIL.
+            </div>
+
+            <button type="button" class="logout-link" id="logoutButton">
+                ↗ &nbsp; Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Administration / Marketing / Coupons / Create
+                </div>
+
+                <div class="topbar-title">
+                    Create Coupon
+                </div>
+            </div>
+
+            <div class="admin-chip">
+                <span class="admin-dot"></span>
+                Administrator
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <!-- PAGE HEADING -->
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">CUSTOMER REWARDS</p>
+
+                    <h1>Create a coupon</h1>
+
+                    <p class="page-description">
+                        Configure a new discount code for your ZEITELLE customers.
+                    </p>
+                </div>
+
+                <a href="/admin/coupons" class="secondary-button">
+                    ← Back to coupons
+                </a>
+
+            </div>
+
+            <!-- SERVER MESSAGE -->
+            <% if (typeof message !== "undefined" && message) { %>
+
+                <div class="notice <%= messageType === "error" ? "notice-error" : "notice-success" %>">
+                    <%= message %>
+                </div>
+
+            <% } %>
+
+            <!-- COUPON FORM PANEL -->
+            <section class="panel coupon-form-panel">
+
+                <div class="coupon-form-heading">
+
+                    <div>
+                        <p class="eyebrow">DISCOUNT CONFIGURATION</p>
+                        <h2>Coupon details</h2>
+                    </div>
+
+                    <div class="heading-symbol">◇</div>
+
+                </div>
+
+                <form
+                    action="/admin/coupons/add"
+                    method="POST"
+                    id="addCouponForm"
+                    novalidate
+                >
+
+                    <!-- BASIC INFORMATION -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+                            <span class="section-number">01</span>
+
+                            <div>
+                                <h3>Basic information</h3>
+                                <p>Set the coupon code and its description.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="code">
+                                    Coupon code <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="code"
+                                    name="code"
+                                    placeholder="Example: ZEITELLE20"
+                                    maxlength="30"
+                                    autocomplete="off"
+                                >
+
+                                <small class="field-error" id="codeError"></small>
+
+                                <small>
+                                    Customers will enter this code during checkout.
+                                    Letters will be converted to uppercase.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description">
+                                    Description
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="description"
+                                    name="description"
+                                    placeholder="Example: Exclusive 20% customer discount"
+                                    maxlength="300"
+                                >
+
+                                <small class="field-error" id="descriptionError"></small>
+
+                                <small>
+                                    A short internal description of this coupon.
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- DISCOUNT CONFIGURATION -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+                            <span class="section-number">02</span>
+
+                            <div>
+                                <h3>Discount configuration</h3>
+                                <p>Choose the discount type and amount.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="discountType">
+                                    Discount type <span>*</span>
+                                </label>
+
+                                <select
+                                    id="discountType"
+                                    name="discountType"
+                                >
+                                    <option value="PERCENTAGE">
+                                        Percentage discount
+                                    </option>
+
+                                    <option value="FIXED">
+                                        Fixed amount discount
+                                    </option>
+                                </select>
+
+                                <small class="field-error" id="discountTypeError"></small>
+
+                                <small>
+                                    Choose whether the discount is a percentage
+                                    or a fixed rupee amount.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="discountValue">
+                                    Discount value <span>*</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="discountValue"
+                                    name="discountValue"
+                                    placeholder="Example: 20"
+                                >
+                                <small class="field-error" id="discountValueError"></small>
+
+                                <small id="discountHelp">
+                                    Enter a percentage between 0.01 and 100.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="minOrderAmount">
+                                    Minimum order amount (₹)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="minOrderAmount"
+                                    name="minOrderAmount"
+                                    placeholder="Example: 2000"
+                                    min="0"
+                                    step="0.01"
+                                    value="0"
+                                >
+
+                                <small class="field-error" id="minOrderAmountError"></small>
+
+                                <small>
+                                    Minimum cart subtotal required to apply
+                                    this coupon. Enter 0 for no minimum.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="maxDiscountAmount">
+                                    Maximum discount amount (₹)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="maxDiscountAmount"
+                                    name="maxDiscountAmount"
+                                    placeholder="Leave empty for no cap"
+                                    min="0"
+                                    step="0.01"
+                                >
+
+                                <small class="field-error" id="maxDiscountAmountError"></small>
+
+                                <small>
+                                    Optional maximum discount cap. Mainly useful
+                                    for percentage coupons.
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- USAGE LIMITS -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h3>Usage restrictions</h3>
+                                <p>Control how many times customers can use the coupon.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="usageLimit">
+                                    Total usage limit
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="usageLimit"
+                                    name="usageLimit"
+                                    placeholder="Leave empty for unlimited"
+                                    min="1"
+                                    step="1"
+                                >
+
+                                <small class="field-error" id="usageLimitError"></small>
+
+                                <small>
+                                    Maximum successful uses across all customers.
+                                    Leave empty for unlimited usage.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="perUserLimit">
+                                    Usage limit per customer
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="perUserLimit"
+                                    name="perUserLimit"
+                                    value="1"
+                                    readonly
+                                >
+
+                                <small>
+                                    Each customer can successfully use this coupon only once.
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- VALIDITY -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+                            <span class="section-number">04</span>
+
+                            <div>
+                                <h3>Coupon validity</h3>
+                                <p>Set when customers can use this coupon.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="startsAt">
+                                    Start date and time <span>*</span>
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="startsAt"
+                                    name="startsAt"
+                                >
+
+                                <small class="field-error" id="startsAtError"></small>
+
+                                <small>
+                                    The coupon becomes available from this time.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiresAt">
+                                    Expiry date and time <span>*</span>
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="expiresAt"
+                                    name="expiresAt"
+                                >
+
+                                <small class="field-error" id="expiresAtError"></small>
+
+                                <small>
+                                    The coupon will no longer be valid after this time.
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-divider"></div>
+
+                    <!-- STATUS -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+                            <span class="section-number">05</span>
+
+                            <div>
+                                <h3>Coupon status</h3>
+                                <p>Choose whether the coupon should be enabled.</p>
+                            </div>
+                        </div>
+
+                        <label class="coupon-toggle">
+
+                            <input
+                                type="checkbox"
+                                name="isActive"
+                                id="isActive"
+                                checked
+                            >
+
+                            <span class="toggle-track"></span>
+
+                            <span class="toggle-content">
+                                <strong>Activate coupon immediately</strong>
+
+                                <small>
+                                    The coupon will be available during its
+                                    configured validity period.
+                                </small>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- FORM ACTIONS -->
+                    <div class="coupon-form-actions">
+
+                        <a href="/admin/coupons" class="secondary-button">
+                            Cancel
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="submitCouponButton"
+                        >
+                            Create coupon <span>→</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- PAGE FOOTER -->
+            <footer class="page-footer">
+                <span>© <%= new Date().getFullYear() %> ZEITELLE</span>
+                <span>CRAFTED FOR TIMELESS LIVING</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="modal-overlay" id="logoutModal" aria-hidden="true">
+
+    <div class="modal-card logout-card" role="dialog" aria-modal="true">
+
+        <div class="logout-symbol">↗</div>
+
+        <p class="eyebrow">ADMINISTRATION</p>
+
+        <h2>Sign out?</h2>
+
+        <p class="modal-description">
+            Are you sure you want to leave your admin session?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="secondary-button" id="cancelLogout">
+                Stay here
+            </button>
+
+            <form action="/admin/logout" method="POST">
+                <button type="submit" class="primary-button">
+                    Sign out
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ==========================================
+    // ELEMENTS
+    // ==========================================
+
+    const form = document.getElementById("addCouponForm");
+
+    const code = document.getElementById("code");
+    const description = document.getElementById("description");
+    const discountType = document.getElementById("discountType");
+    const discountValue = document.getElementById("discountValue");
+    const minOrderAmount = document.getElementById("minOrderAmount");
+    const maxDiscountAmount = document.getElementById("maxDiscountAmount");
+    const usageLimit = document.getElementById("usageLimit");
+    const startsAt = document.getElementById("startsAt");
+    const expiresAt = document.getElementById("expiresAt");
+
+    const discountHelp = document.getElementById("discountHelp");
+
+    // ==========================================
+    // LOGOUT MODAL
+    // ==========================================
+
+    const logoutModal = document.getElementById("logoutModal");
+    const openLogoutButton = document.getElementById("logoutButton");
+    const cancelLogoutButton = document.getElementById("cancelLogout");
+
+    function openModal(modal) {
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+    }
+
+    function closeModal(modal) {
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+
+        if (!document.querySelector(".modal-overlay.show")) {
+            document.body.classList.remove("modal-open");
+        }
+    }
+
+    openLogoutButton.addEventListener("click", () => {
+        openModal(logoutModal);
+    });
+
+    cancelLogoutButton.addEventListener("click", () => {
+        closeModal(logoutModal);
+    });
+
+    logoutModal.addEventListener("click", (event) => {
+        if (event.target === logoutModal) {
+            closeModal(logoutModal);
+        }
+    });
+
+    // ==========================================
+    // INLINE ERROR FUNCTIONS
+    // ==========================================
+
+    function showError(input, message) {
+
+        input.classList.add("input-error");
+        input.classList.remove("input-success");
+
+        const errorElement = document.getElementById(input.id + "Error");
+
+        if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.classList.add("show");
+        }
+
+    }
+
+    function clearError(input) {
+
+        input.classList.remove("input-error");
+
+        const errorElement = document.getElementById(input.id + "Error");
+
+        if (errorElement) {
+            errorElement.textContent = "";
+            errorElement.classList.remove("show");
+        }
+
+        if (input.value.trim() !== "") {
+            input.classList.add("input-success");
+        } else {
+            input.classList.remove("input-success");
+        }
+
+    }
+
+    // ==========================================
+    // COUPON CODE VALIDATION
+    // ==========================================
+
+    function validateCode() {
+
+        const value = code.value.trim();
+
+        if (!value) {
+            showError(code, "Please enter a coupon code.");
+            return false;
+        }
+
+        if (value.length > 30) {
+            showError(code, "Coupon code cannot exceed 30 characters.");
+            return false;
+        }
+
+        if (!/^[A-Za-z0-9_-]+$/.test(value)) {
+            showError(
+                code,
+                "Only letters, numbers, hyphens and underscores are allowed."
+            );
+            return false;
+        }
+
+        clearError(code);
+        return true;
+
+    }
+
+    // ==========================================
+    // DESCRIPTION VALIDATION
+    // ==========================================
+
+    function validateDescription() {
+
+        const value = description.value.trim();
+
+        if (value.length > 300) {
+            showError(description, "Description cannot exceed 300 characters.");
+            return false;
+        }
+
+        clearError(description);
+        return true;
+
+    }
+
+    // ==========================================
+    // DISCOUNT TYPE VALIDATION
+    // ==========================================
+
+    function validateDiscountType() {
+
+        if (
+            discountType.value !== "PERCENTAGE" &&
+            discountType.value !== "FIXED"
+        ) {
+            showError(discountType, "Please select a valid discount type.");
+            return false;
+        }
+
+        clearError(discountType);
+        return true;
+
+    }
+
+    // ==========================================
+    // DISCOUNT VALUE VALIDATION
+    // ==========================================
+
+    function validateDiscountValue() {
+
+        const value = discountValue.value.trim();
+        const number = Number(value);
+
+        if (value === "") {
+            showError(discountValue, "Please enter a discount value.");
+            return false;
+        }
+
+        if (!Number.isFinite(number) || number <= 0) {
+            showError(discountValue, "Discount value must be greater than 0.");
+            return false;
+        }
+
+        if (
+            discountType.value === "PERCENTAGE" &&
+            number > 90
+        ) {
+            showError(
+                discountValue,
+                "Percentage discount cannot exceed 90%."
+            );
+            return false;
+        }
+
+        clearError(discountValue);
+        return true;
+
+    }
+
+    // ==========================================
+    // MINIMUM ORDER AMOUNT VALIDATION
+    // ==========================================
+
+    function validateMinOrderAmount() {
+
+        const value = minOrderAmount.value.trim();
+
+        if (value === "") {
+            clearError(minOrderAmount);
+            return true;
+        }
+
+        const number = Number(value);
+
+        if (!Number.isFinite(number) || number < 0) {
+            showError(
+                minOrderAmount,
+                "Minimum order amount cannot be negative."
+            );
+            return false;
+        }
+
+        clearError(minOrderAmount);
+        return true;
+
+    }
+
+    // ==========================================
+    // MAXIMUM DISCOUNT AMOUNT VALIDATION
+    // ==========================================
+
+    function validateMaxDiscountAmount() {
+
+        const value = maxDiscountAmount.value.trim();
+
+        if (value === "") {
+            clearError(maxDiscountAmount);
+            return true;
+        }
+
+        const number = Number(value);
+
+        if (!Number.isFinite(number) || number < 0) {
+            showError(
+                maxDiscountAmount,
+                "Maximum discount amount must be 0 or greater."
+            );
+            return false;
+        }
+
+        clearError(maxDiscountAmount);
+        return true;
+
+    }
+
+    // ==========================================
+    // USAGE LIMIT VALIDATION
+    // ==========================================
+
+    function validateUsageLimit() {
+
+        const value = usageLimit.value.trim();
+
+        if (value === "") {
+            clearError(usageLimit);
+            return true;
+        }
+
+        const number = Number(value);
+
+        if (!Number.isSafeInteger(number) || number <= 0) {
+            showError(
+                usageLimit,
+                "Usage limit must be a positive whole number."
+            );
+            return false;
+        }
+
+        clearError(usageLimit);
+        return true;
+
+    }
+
+    // ==========================================
+    // START DATE VALIDATION
+    // ==========================================
+
+    function validateStartsAt() {
+
+        const value = startsAt.value;
+
+        if (!value) {
+            showError(startsAt, "Please select a start date and time.");
+            return false;
+        }
+
+        if (Number.isNaN(new Date(value).getTime())) {
+            showError(startsAt, "Please enter a valid start date and time.");
+            return false;
+        }
+
+        clearError(startsAt);
+        return true;
+
+    }
+
+    // ==========================================
+    // EXPIRY DATE VALIDATION
+    // ==========================================
+
+    function validateExpiresAt() {
+
+        const value = expiresAt.value;
+
+        if (!value) {
+            showError(expiresAt, "Please select an expiry date and time.");
+            return false;
+        }
+
+        if (Number.isNaN(new Date(value).getTime())) {
+            showError(expiresAt, "Please enter a valid expiry date and time.");
+            return false;
+        }
+
+        if (
+            startsAt.value &&
+            new Date(value).getTime() <= new Date(startsAt.value).getTime()
+        ) {
+            showError(
+                expiresAt,
+                "Expiry date and time must be later than the start date and time."
+            );
+            return false;
+        }
+
+        clearError(expiresAt);
+        return true;
+
+    }
+
+    // ==========================================
+    // DISCOUNT TYPE HELPER
+    // ==========================================
+
+    function updateDiscountHelp() {
+
+        if (discountType.value === "PERCENTAGE") {
+
+            discountValue.placeholder = "Example: 20";
+
+            discountHelp.textContent =
+                "Enter a percentage between 0.01 and 90.";
+
+        } else {
+
+            discountValue.placeholder = "Example: 500";
+
+            discountHelp.textContent =
+                "Enter the fixed discount amount in rupees.";
+
+        }
+
+        validateDiscountValue();
+
+    }
+
+    discountType.addEventListener("change", () => {
+        validateDiscountType();
+        updateDiscountHelp();
+    });
+
+    // ==========================================
+    // LIVE FIELD VALIDATION
+    // ==========================================
+
+    code.addEventListener("input", validateCode);
+    code.addEventListener("blur", validateCode);
+
+    description.addEventListener("input", validateDescription);
+    description.addEventListener("blur", validateDescription);
+
+    discountType.addEventListener("blur", validateDiscountType);
+
+    discountValue.addEventListener("input", validateDiscountValue);
+    discountValue.addEventListener("blur", validateDiscountValue);
+
+    minOrderAmount.addEventListener("input", validateMinOrderAmount);
+    minOrderAmount.addEventListener("blur", validateMinOrderAmount);
+
+    maxDiscountAmount.addEventListener("input", validateMaxDiscountAmount);
+    maxDiscountAmount.addEventListener("blur", validateMaxDiscountAmount);
+
+    usageLimit.addEventListener("input", validateUsageLimit);
+    usageLimit.addEventListener("blur", validateUsageLimit);
+
+    startsAt.addEventListener("change", () => {
+        validateStartsAt();
+        validateExpiresAt();
+    });
+
+    expiresAt.addEventListener("change", validateExpiresAt);
+
+    // ==========================================
+    // FORM SUBMISSION VALIDATION
+    // ==========================================
+
+    form.addEventListener("submit", (event) => {
+
+        const validations = [
+            validateCode(),
+            validateDescription(),
+            validateDiscountType(),
+            validateDiscountValue(),
+            validateMinOrderAmount(),
+            validateMaxDiscountAmount(),
+            validateUsageLimit(),
+            validateStartsAt(),
+            validateExpiresAt()
+        ];
+
+        const isFormValid = validations.every(Boolean);
+
+        if (!isFormValid) {
+
+            event.preventDefault();
+
+            const firstError = form.querySelector(".input-error");
+
+            if (firstError) {
+                firstError.focus();
+
+                firstError.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+
+            return;
+        }
+
+        // Convert coupon code to uppercase before submission.
+        code.value = code.value.trim().toUpperCase();
+
+    });
+
+    // Initial discount helper
+    updateDiscountHelp();
+
+    // ==========================================
+    // AUTO DISMISS SERVER NOTICES
+    // ==========================================
+
+    document.querySelectorAll(".notice").forEach((notice) => {
+
+        setTimeout(() => {
+
+            notice.style.transition =
+                "opacity 0.4s ease, transform 0.4s ease";
+
+            notice.style.opacity = "0";
+            notice.style.transform = "translateY(-10px)";
+
+            setTimeout(() => notice.remove(), 400);
+
+        }, 3000);
+
+    });
+
+    // ==========================================
+    // CLOSE MODAL WITH ESCAPE
+    // ==========================================
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+            closeModal(logoutModal);
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

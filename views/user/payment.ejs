@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Checkout | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ivory: #f8f6f1;
+            --white: #ffffff;
+            --ink: #201f1b;
+            --muted: #858176;
+            --gold: #ad8b51;
+            --gold-dark: #8d6d39;
+            --gold-light: #e9dfca;
+            --border: #eae6dd;
+            --green: #477c59;
+            --shadow: 0 12px 40px rgba(43, 37, 25, 0.045);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--ink);
+            font-family: "Manrope", sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* HEADER */
+
+        .navbar {
+            height: 88px;
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 39px;
+            font-weight: 600;
+            letter-spacing: 8px;
+            color: var(--gold-dark);
+        }
+
+        .header-secure {
+            position: absolute;
+            right: 6%;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+        }
+
+        .header-secure svg {
+            width: 15px;
+            height: 15px;
+            stroke: var(--gold-dark);
+        }
+
+        /* MAIN */
+
+        .page-container {
+            width: min(1320px, calc(100% - 60px));
+            margin: 65px auto 90px;
+        }
+
+        .page-intro {
+            text-align: center;
+            margin-bottom: 43px;
+        }
+
+        .eyebrow {
+            color: var(--gold-dark);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(42px, 5vw, 58px);
+            line-height: 1;
+            font-weight: 500;
+            letter-spacing: -1px;
+        }
+
+        .page-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 13px;
+            letter-spacing: 0.3px;
+        }
+
+        /* CHECKOUT PROGRESS */
+
+        .progress {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 45px;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #a49e91;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+        }
+
+        .progress-step.active {
+            color: var(--gold-dark);
+        }
+
+        .step-number {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: 1px solid #d6d0c3;
+            display: grid;
+            place-items: center;
+            font-size: 10px;
+        }
+
+        .progress-step.active .step-number {
+            background: var(--gold-dark);
+            color: white;
+            border-color: var(--gold-dark);
+        }
+
+        .progress-line {
+            width: 65px;
+            height: 1px;
+            background: #ded8cb;
+            margin: 0 15px;
+        }
+
+        /* MAIN GRID */
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(340px, 0.85fr);
+            gap: 30px;
+            align-items: start;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-card,
+        .summary-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .section-card {
+            padding: 32px 35px;
+        }
+
+        .section-topline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--gold-light);
+            color: var(--gold-dark);
+            background: #fcfaf6;
+        }
+
+        .section-icon svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+        }
+
+        .section-label {
+            color: var(--gold-dark);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .section-heading {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        /* ADDRESS */
+
+        .address-box {
+            background: #fcfbf8;
+            border: 1px solid #eee9df;
+            padding: 23px 25px;
+            position: relative;
+        }
+
+        .address-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .address-name {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .default-tag {
+            display: inline-block;
+            color: var(--green);
+            background: #eff5ef;
+            border: 1px solid #dce9dc;
+            padding: 5px 9px;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .address-details {
+            color: #777267;
+            font-size: 12px;
+            line-height: 2;
+            max-width: 540px;
+        }
+
+        .address-phone {
+            margin-top: 9px;
+            color: #5f5b52;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .address-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #eee9df;
+        }
+
+        .address-note {
+            color: #999387;
+            font-size: 10px;
+        }
+
+        .change-link {
+            color: var(--gold-dark);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--gold-light);
+            padding-bottom: 3px;
+        }
+
+        .change-link:hover {
+            color: var(--ink);
+            border-color: var(--gold-dark);
+        }
+
+        /* PAYMENT METHOD */
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 23px;
+            border: 1px solid #c5ae80;
+            background: #fcfaf5;
+            position: relative;
+            cursor: default;
+        }
+
+        .payment-radio {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold-dark);
+            flex-shrink: 0;
+        }
+
+        .payment-icon {
+            width: 47px;
+            height: 47px;
+            display: grid;
+            place-items: center;
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--gold-dark);
+            flex-shrink: 0;
+        }
+
+        .payment-icon svg {
+            width: 23px;
+            height: 23px;
+            stroke: currentColor;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-title {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .payment-description {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .payment-selected {
+            color: var(--green);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .payment-footnote {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            color: #999387;
+            font-size: 10px;
+        }
+
+        .payment-footnote svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--gold-dark);
+            flex-shrink: 0;
+        }
+
+        /* SUMMARY */
+
+        .summary-card {
+            position: sticky;
+            top: 25px;
+            padding: 30px;
+        }
+
+        .summary-top {
+            padding-bottom: 22px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 23px;
+        }
+
+        .summary-kicker {
+            font-size: 9px;
+            color: var(--gold-dark);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .summary-heading {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 31px;
+            font-weight: 600;
+        }
+
+        .summary-count {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .item-list {
+            margin-bottom: 20px;
+        }
+
+        .item-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #f0ede7;
+        }
+
+        .item-name {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.7;
+            color: #37342d;
+        }
+
+        .item-quantity {
+            display: block;
+            color: #999387;
+            font-size: 10px;
+            font-weight: 500;
+            margin-top: 3px;
+        }
+
+        .item-price {
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 11px;
+        }
+
+        .summary-row span {
+            color: #817b70;
+        }
+
+        .summary-row strong {
+            color: #343129;
+            font-size: 11px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .tax-note {
+            color: #aaa396;
+            font-size: 9px;
+            margin-top: -8px;
+            margin-bottom: 15px;
+        }
+
+        .free-delivery {
+            color: var(--green) !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.5px;
+        }
+
+        .total-block {
+            border-top: 1px solid var(--border);
+            margin-top: 22px;
+            padding-top: 22px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .total-label {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .total-amount {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 31px;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .total-caption {
+            color: #a19b90;
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        /* ORDER BUTTON */
+
+        .place-order-button {
+            width: 100%;
+            min-height: 56px;
+            border: 1px solid var(--gold-dark);
+            background: var(--ink);
+            color: #fff;
+            margin-top: 27px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .place-order-button:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+        }
+
+        .button-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .button-content svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+        }
+
+        .secure-message {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            color: #a19b90;
+            font-size: 9px;
+            margin-top: 18px;
+        }
+
+        .secure-message svg {
+            width: 13px;
+            height: 13px;
+            stroke: var(--gold-dark);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 23px;
+            color: var(--gold-dark);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .back-link:hover {
+            color: var(--ink);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            border-top: 1px solid var(--border);
+            background: #fff;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 22px;
+            letter-spacing: 5px;
+            color: var(--gold-dark);
+        }
+
+        .footer-text {
+            color: #aaa396;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 7px;
+        }
+
+
+
+        /* INLINE VALIDATION MESSAGE */
+
+        .validation-message {
+            display: none;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 14px 16px;
+            margin-top: 18px;
+            background: #fff8f5;
+            border: 1px solid #ead2c8;
+            color: #9b5141;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .validation-message.show {
+            display: flex;
+            animation: validationReveal 0.3s ease;
+        }
+
+        .validation-message svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            stroke: currentColor;
+            margin-top: 1px;
+        }
+
+        @keyframes validationReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CONFIRMATION MODAL */
+
+        .confirmation-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(20, 19, 15, 0.72);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .confirmation-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirmation-modal {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px 35px;
+            text-align: center;
+            background: #fff;
+            border: 1px solid var(--gold-light);
+            box-shadow: 0 25px 90px rgba(0, 0, 0, 0.25);
+
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.3s ease;
+        }
+
+        .confirmation-overlay.show .confirmation-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-emblem {
+            width: 57px;
+            height: 57px;
+            margin: 0 auto 22px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--gold-light);
+            border-radius: 50%;
+            color: var(--gold-dark);
+            background: #fcfaf5;
+        }
+
+        .modal-emblem svg {
+            width: 25px;
+            height: 25px;
+            stroke: currentColor;
+        }
+
+        .modal-eyebrow {
+            color: var(--gold-dark);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            color: var(--ink);
+            font-family: "Cormorant Garamond", serif;
+            font-size: 35px;
+            font-weight: 600;
+            line-height: 1.1;
+            margin-bottom: 13px;
+        }
+
+        .modal-description {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .modal-total {
+            padding: 17px;
+            margin-bottom: 25px;
+            background: #fbf9f4;
+            border: 1px solid var(--border);
+        }
+
+        .modal-total-label {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .modal-total-amount {
+            color: var(--gold-dark);
+            font-family: "Cormorant Garamond", serif;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 11px;
+        }
+
+        .modal-button {
+            flex: 1;
+            min-height: 48px;
+            padding: 12px;
+            font-family: "Manrope", sans-serif;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .modal-cancel {
+            color: var(--ink);
+            background: white;
+            border: 1px solid var(--border);
+        }
+
+        .modal-cancel:hover {
+            background: #f7f4ed;
+            border-color: var(--gold);
+        }
+
+        .modal-confirm {
+            color: white;
+            background: var(--ink);
+            border: 1px solid var(--ink);
+        }
+
+        .modal-confirm:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+        }
+
+        .modal-confirm:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 420px) {
+            .confirmation-modal {
+                padding: 35px 22px;
+            }
+
+            .modal-title {
+                font-size: 31px;
+            }
+
+            .modal-actions {
+                flex-direction: column-reverse;
+            }
+        }
+
+
+
+
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .checkout-layout {
+                grid-template-columns: minmax(0, 1fr) 340px;
+                gap: 18px;
+            }
+
+            .section-card {
+                padding: 25px;
+            }
+
+            .summary-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .header-secure {
+                display: none;
+            }
+
+            .page-container {
+                width: min(600px, calc(100% - 32px));
+                margin: 40px auto 60px;
+            }
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                position: static;
+            }
+
+            .progress-line {
+                width: 35px;
+                margin: 0 9px;
+            }
+
+            .progress-step {
+                font-size: 8px;
+                gap: 6px;
+            }
+
+            .section-card {
+                padding: 23px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .navbar {
+                height: 72px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .page-container {
+                width: calc(100% - 24px);
+                margin-top: 32px;
+            }
+
+            .progress-line {
+                width: 20px;
+                margin: 0 6px;
+            }
+
+            .progress-step {
+                font-size: 7px;
+                letter-spacing: 0.5px;
+            }
+
+            .step-number {
+                width: 22px;
+                height: 22px;
+            }
+
+            .section-card,
+            .summary-card {
+                padding: 19px;
+            }
+
+            .address-box {
+                padding: 17px;
+            }
+
+            .payment-option {
+                padding: 16px;
+                gap: 11px;
+            }
+
+            .payment-selected {
+                display: none;
+            }
+
+            .total-amount {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            ZEITELLE
+        </a>
+
+        <div class="header-secure">
+
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+
+            Secure Checkout
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <!-- PAGE INTRO -->
+
+        <div class="page-intro">
+
+            <div class="eyebrow">
+                The final step
+            </div>
+
+            <h1 class="page-title">
+                Complete Your Order
+            </h1>
+
+            <p class="page-subtitle">
+                A timeless choice deserves an exceptional experience.
+            </p>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress">
+
+            <div class="progress-step">
+
+                <span class="step-number">1</span>
+
+                <span>Bag</span>
+
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+
+                <span class="step-number">2</span>
+
+                <span>Delivery</span>
+
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step active">
+
+                <span class="step-number">3</span>
+
+                <span>Payment</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="checkout-layout">
+
+
+            <!-- LEFT COLUMN -->
+
+            <section class="left-column">
+
+
+                <!-- DELIVERY ADDRESS -->
+
+                <div class="section-card">
+
+                    <div class="section-topline">
+
+                        <div class="section-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <div class="section-label">
+                                Shipping information
+                            </div>
+
+                            <h2 class="section-heading">
+                                Delivery Address
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="address-box">
+
+                        <div class="address-header">
+
+                            <div class="address-name">
+                                <%= address.fullName %>
+                            </div>
+
+                            <span class="default-tag">
+                                Selected Address
+                            </span>
+
+                        </div>
+
+
+                        <div class="address-details">
+
+                            <%= address.street %><br>
+
+                            <%= address.city %>,
+                            <%= address.state %>
+                            - <%= address.pincode %>, India
+
+                        </div>
+
+
+                        <div class="address-phone">
+
+                            Phone: <%= address.phone %>
+
+                        </div>
+
+
+                        <div class="address-bottom">
+
+                            <span class="address-note">
+                                Your timepiece will be delivered to this address.
+                            </span>
+
+                            <a href="/cart/checkout" class="change-link">
+                                Change Address
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PAYMENT METHOD -->
+
+                <div class="section-card">
+
+                    <div class="section-topline">
+
+                        <div class="section-icon">
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <path d="M2 10h20"></path>
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <div class="section-label">
+                                How would you like to pay?
+                            </div>
+
+                            <h2 class="section-heading">
+                                Payment Method
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="payment-option" id="codOption">
+                        <input class="payment-radio" type="radio" name="paymentMethod" value="COD" checked>
+                        <div class="payment-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="6" width="18" height="13" rx="2"></rect>
+                                <path d="M7 10h.01M17 15h.01M10 12.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"></path>
+                            </svg>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-title">Cash on Delivery</div>
+                            <div class="payment-description">Pay when your ZEITELLE timepiece arrives.</div>
+                        </div>
+                    </label>
+
+                    <label class="payment-option" id="razorpayOption">
+                        <input class="payment-radio" type="radio" name="paymentMethod" value="RAZORPAY">
+                        <div class="payment-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <path d="M2 10h20M7 15h3"></path>
+                            </svg>
+                        </div>
+                        <div class="payment-info">
+                            <div class="payment-title">Pay Online</div>
+                            <div class="payment-description">UPI, debit card, credit card, net banking and more.</div>
+                        </div>
+                    </label>
+
+                    <!-- WALLET PAYMENT -->
+                    <label class="payment-option" id="walletOption">
+                        <input
+                            class="payment-radio"
+                            type="radio"
+                            name="paymentMethod"
+                            value="WALLET"
+                        >
+
+                        <div class="payment-icon">
+                            <svg viewBox="0 0 24 24"
+                                fill="none"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                <path d="M3 9h18"></path>
+                                <path d="M16 14h.01"></path>
+                            </svg>
+                        </div>
+
+                        <div class="payment-info">
+                            <div class="payment-title">Pay with Wallet</div>
+
+                            <div class="payment-description">
+                                Use your ZEITELLE wallet balance for instant payment.
+                            </div>
+
+                            <div class="payment-description">
+                                Available Balance:
+                                <strong>
+                                    ₹<%= Number(walletBalance || 0).toLocaleString("en-IN") %>
+                                </strong>
+                            </div>
+                        </div>
+                    </label>
+
+                    <% const walletPartial = Number(walletBalance) > 0 && Number(walletBalance) < Number(totalAmount); %>
+                    <% if (walletPartial) { %>
+                    <!-- WALLET + RAZORPAY (SPLIT PAYMENT) -->
+                    <label class="payment-option" id="walletRazorpayOption">
+                        <input
+                            class="payment-radio"
+                            type="radio"
+                            name="paymentMethod"
+                            value="WALLET_RAZORPAY"
+                        >
+
+                        <div class="payment-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <path d="M2 10h20M7 15h3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="payment-info">
+                            <div class="payment-title">Wallet + Pay Online</div>
+                            <div class="payment-description">
+                                Use <strong>₹<%= Number(walletBalance).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong>
+                                from your ZEITELLE Wallet and pay the remaining
+                                <strong>₹<%= (Number(totalAmount) - Number(walletBalance)).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %></strong>
+                                online through Razorpay.
+                            </div>
+                        </div>
+
+                        <div class="payment-selected">Split</div>
+                    </label>
+                    <% } %>
+
+                    <div class="payment-footnote">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 11v5M12 8h.01"></path>
+                        </svg>
+
+                        <span id="paymentFootnoteText">You can pay when your order is delivered.</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- RIGHT COLUMN: ORDER SUMMARY -->
+
+            <aside class="summary-card">
+
+
+                <div class="summary-top">
+
+                    <div class="summary-kicker">
+                        Your selection
+                    </div>
+
+                    <h2 class="summary-heading">
+                        Order Summary
+                    </h2>
+
+                    <p class="summary-count">
+                        <%= items.length %> item(s) in your order
+                    </p>
+
+                </div>
+
+
+
+                <!-- ORDER ITEMS -->
+
+                <div class="item-list">
+
+                    <% if (items && items.length > 0) { %>
+
+                        <% items.forEach(item => { %>
+
+                            <div class="item-row">
+
+                                <div>
+
+                                    <div class="item-name">
+                                        <%= item.product.productName %>
+                                    </div>
+
+                                    <span class="item-quantity">
+                                        Quantity: <%= item.quantity %>
+                                    </span>
+
+                                </div>
+
+                                <div class="item-price">
+
+                                    ₹<%= (
+                                        Number(item.product.price) *
+                                        Number(item.quantity)
+                                    ).toLocaleString("en-IN") %>
+
+                                </div>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } %>
+
+                </div>
+
+
+
+
+                <!-- ORIGINAL SUBTOTAL -->
+
+      <div class="summary-row">
+                    <span>Original Subtotal</span>
+
+                    <strong>
+                        ₹<%= Number(pricing.originalTotal).toLocaleString("en-IN") %>
+                    </strong>
+                </div>
+
+            <!-- DISCOUNT -->
+
+            <% if (pricing.discount > 0) { %>
+
+                <div class="summary-row">
+                    <span>Discount</span>
+
+                    <strong style="color: #477c59;">
+                        - ₹<%= Number(pricing.discount).toLocaleString("en-IN") %>
+                    </strong>
+                </div>
+
+            <% } %>
+
+            <!-- SUBTOTAL -->
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+
+                <strong>
+                    ₹<%= Number(pricing.subtotal).toLocaleString("en-IN") %>
+                </strong>
+            </div>
+
+
+            <!-- COUPON DISCOUNT -->
+
+            <% if (pricing.couponDiscount > 0 && appliedCoupon) { %>
+
+                <div class="summary-row">
+                    <span>
+                        Coupon (<%= appliedCoupon.code %>)
+                    </span>
+
+                    <strong style="color: var(--green);">
+                        - ₹<%= Number(pricing.couponDiscount).toLocaleString("en-IN") %>
+                    </strong>
+                </div>
+
+            <% } %>
+
+
+            <!-- TAX -->
+
+            <div class="summary-row">
+                <span>Tax (18%)</span>
+
+                <strong>
+                    ₹<%= Number(pricing.taxAmount).toLocaleString("en-IN") %>
+                </strong>
+            </div>
+
+            <p class="tax-note">
+                Displayed separately; not added to the payable total.
+            </p>
+
+
+
+                <!-- DELIVERY -->
+
+                <div class="summary-row">
+
+                    <span>Delivery</span>
+
+                    <strong class="<%= pricing.shippingCharge === 0 ? 'free-delivery' : '' %>">
+
+                        <% if (pricing.shippingCharge === 0) { %>
+
+                            FREE
+
+                        <% } else { %>
+
+                            ₹<%= Number(pricing.shippingCharge).toLocaleString("en-IN") %>
+
+                        <% } %>
+
+                    </strong>
+
+                </div>
+
+
+
+                <!-- TOTAL -->
+
+                <div class="total-block">
+
+                    <div class="total-row">
+
+                        <span class="total-label">
+                            Total Payable
+                        </span>
+
+                        <strong class="total-amount">
+                            ₹<%= Number(totalAmount).toLocaleString("en-IN") %>
+                        </strong>
+
+                    </div>
+
+                    <p class="total-caption">
+                        Final amount payable for this order.
+                    </p>
+
+                </div>
+
+
+
+                <!-- PLACE ORDER FORM -->
+
+                <form
+                    action="/cart/place-cod"
+                    method="POST"
+                    id="placeOrderForm"
+                >
+
+                    <input
+                        type="hidden"
+                        name="selectedAddress"
+                        value="<%= address._id %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="couponCode"
+                        value="<%= appliedCoupon ? appliedCoupon.code : '' %>"
+                    >
+
+
+                    <div
+                        class="validation-message"
+                        id="validationMessage"
+                        role="alert"
+                        aria-live="polite"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 8v5M12 16h.01"></path>
+                        </svg>
+
+                        <span id="validationText"></span>
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="place-order-button"
+                    >
+
+                        <span class="button-content">
+
+                            PLACE YOUR ORDER
+
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M13 6l6 6-6 6"></path>
+                            </svg>
+
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+
+                <!-- SECURE NOTE -->
+
+                <div class="secure-message">
+
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                        <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                    </svg>
+
+                    A refined and secure checkout experience.
+
+                </div>
+
+
+                <a href="/cart/checkout" class="back-link">
+                    ← Return to Checkout
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            ZEITELLE
+        </div>
+
+        <p class="footer-text">
+            CRAFTED FOR TIMELESS MOMENTS
+        </p>
+
+    </footer>
+
+
+
+    <!-- PREMIUM ORDER CONFIRMATION MODAL -->
+
+<div
+    class="confirmation-overlay"
+    id="confirmationOverlay"
+    aria-hidden="true"
+>
+
+    <div
+        class="confirmation-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        aria-describedby="modalDescription"
+    >
+
+        <div class="modal-emblem">
+
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke-width="1.5" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="13" rx="2"></rect>
+                <path d="M3 10h18"></path>
+                <path d="M7 15h4"></path>
+            </svg>
+
+        </div>
+
+        <div class="modal-eyebrow">
+            One final confirmation
+        </div>
+
+        <h2 class="modal-title" id="modalTitle">
+            Make It Yours.
+        </h2>
+
+        <p class="modal-description" id="modalDescription">
+            You are about to place your ZEITELLE order with Cash on Delivery.
+            Please confirm your order details before proceeding.
+        </p>
+
+        <div class="modal-total">
+
+            <span class="modal-total-label">
+                Total Payable
+            </span>
+
+            <strong class="modal-total-amount">
+                ₹<%= Number(totalAmount).toLocaleString("en-IN") %>
+            </strong>
+
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="modal-button modal-cancel"
+                id="cancelOrderButton"
+            >
+                GO BACK
+            </button>
+
+            <button
+                type="button"
+                class="modal-button modal-confirm"
+                id="confirmOrderButton"
+            >
+                CONFIRM ORDER
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div
+    id="walletBalanceData"
+    data-balance="<%= Number(walletBalance || 0) %>"
+    hidden>
+</div>
+
+<div
+    id="orderTotalData"
+    data-total="<%= Number(totalAmount || 0) %>"
+    hidden>
+</div>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <!-- ORDER CONFIRMATION -->
+
+<script>
+
+
+
+const placeOrderForm = document.getElementById("placeOrderForm");
+
+const validationMessage = document.getElementById("validationMessage");
+const validationText = document.getElementById("validationText");
+
+const confirmationOverlay = document.getElementById("confirmationOverlay");
+
+const cancelOrderButton = document.getElementById("cancelOrderButton");
+const confirmOrderButton = document.getElementById("confirmOrderButton");
+
+const placeOrderButton = placeOrderForm.querySelector(
+    'button[type="submit"]'
+);
+
+const modalDescription = document.getElementById("modalDescription");
+
+const walletBalance = Number(
+    document.getElementById("walletBalanceData")?.dataset.balance || 0
+);
+
+const orderTotal = Number(
+    document.getElementById("orderTotalData")?.dataset.total || 0
+);
+
+let isOrderConfirmed = false;
+let isSubmitting = false;
+
+
+// SHOW VALIDATION MESSAGE
+
+const showValidationMessage = (message) => {
+
+    validationText.textContent = message;
+
+    validationMessage.classList.add("show");
+
+    validationMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+};
+
+
+// HIDE VALIDATION MESSAGE
+
+const hideValidationMessage = () => {
+
+    validationMessage.classList.remove("show");
+
+    validationText.textContent = "";
+
+};
+
+
+// VALIDATE CHECKOUT DETAILS
+
+const validateOrderDetails = () => {
+
+    const selectedAddress = placeOrderForm
+        .querySelector('input[name="selectedAddress"]')
+        ?.value.trim();
+
+    if (!selectedAddress) {
+
+        showValidationMessage(
+            "Your delivery address is missing. Please return to checkout and select a valid delivery address."
+        );
+
+        return false;
+    }
+
+    hideValidationMessage();
+
+    return true;
+
+};
+
+
+// OPEN CONFIRMATION MODAL
+
+const openConfirmationModal = () => {
+
+    confirmationOverlay.classList.add("show");
+
+    confirmationOverlay.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    confirmOrderButton.focus();
+
+};
+
+
+// CLOSE CONFIRMATION MODAL
+
+const closeConfirmationModal = () => {
+
+    confirmationOverlay.classList.remove("show");
+
+    confirmationOverlay.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    placeOrderButton.focus();
+
+};
+
+
+document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+        const footnote = document.getElementById("paymentFootnoteText");
+
+        if (radio.value === "RAZORPAY") {
+            footnote.textContent =
+                "Secure online payment powered by Razorpay.";
+        } else if (radio.value === "WALLET_RAZORPAY") {
+            footnote.textContent =
+                "Your wallet balance is used first. The remaining amount is paid securely through Razorpay.";
+        } else if (radio.value === "WALLET") {
+            footnote.textContent =
+                "Your ZEITELLE wallet balance will be used for this payment.";
+        } else {
+            footnote.textContent =
+                "You can pay when your order is delivered.";
+        }
+    });
+});
+
+
+// FORM SUBMISSION
+
+
+const getSelectedPaymentMethod = () =>
+    document.querySelector('input[name="paymentMethod"]:checked')?.value || "COD";
+
+const startRazorpayPayment = async () => {
+    if (isSubmitting) return;
+
+    if (typeof Razorpay === "undefined") {
+        showValidationMessage("Unable to load the payment window. Please refresh and try again.");
+        return;
+    }
+
+    isSubmitting = true;
+    const originalText = placeOrderButton.innerHTML;
+    placeOrderButton.disabled = true;
+    placeOrderButton.textContent = "CONNECTING TO PAYMENT...";
+
+    const resetButton = () => {
+        isSubmitting = false;
+        placeOrderButton.disabled = false;
+        placeOrderButton.innerHTML = originalText;
+    };
+
+    try {
+        const response = await fetch("/cart/create-razorpay-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+                selectedAddress: placeOrderForm.querySelector(
+                    'input[name="selectedAddress"]'
+                ).value,
+
+                couponCode: placeOrderForm.querySelector(
+                    'input[name="couponCode"]'
+                ).value,
+
+                // Wallet + Razorpay split payment
+                useWallet: getSelectedPaymentMethod() === "WALLET_RAZORPAY"
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to start payment.");
+        }
+
+        const razorpayInstance = new Razorpay({
+            key: data.key,
+            amount: data.amount,
+            currency: data.currency,
+            name: "ZEITELLE",
+            description: "Purchase of your ZEITELLE order",
+            order_id: data.razorpayOrderId,
+            prefill: data.customer,
+            theme: { color: "#8d6d39" },
+
+            modal: {
+                ondismiss: () => {
+                    resetButton();
+                    showValidationMessage("Payment was not completed. You can try again whenever you're ready.");
+                }
+            },
+
+            handler: async function (paymentResponse) {
+                placeOrderButton.textContent = "VERIFYING PAYMENT...";
+
+                try {
+                    const verifyResponse = await fetch("/cart/verify-razorpay-payment", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            razorpay_order_id: paymentResponse.razorpay_order_id,
+                            razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                            razorpay_signature: paymentResponse.razorpay_signature,
+                            applicationOrderId: data.applicationOrderId
+                        })
+                    });
+
+                    const verifyData = await verifyResponse.json();
+
+                    if (!verifyResponse.ok || !verifyData.success) {
+                        throw new Error(verifyData.message || "Payment verification failed.");
+                    }
+
+                    window.location.href = verifyData.redirectUrl;
+
+                } catch (error) {
+                    resetButton();
+                    showValidationMessage(error.message || "Payment verification failed.");
+                }
+            }
+        });
+
+        razorpayInstance.on("payment.failed", (failure) => {
+            const reason = encodeURIComponent(failure.error?.description || "");
+
+            window.location.href =
+                `/orders/${data.applicationOrderId}/payment-failed?reason=${reason}`;
+        });
+
+        razorpayInstance.open();
+
+    } catch (error) {
+        resetButton();
+        showValidationMessage(error.message || "Unable to start payment. Please try again.");
+    }
+};
+
+placeOrderForm.addEventListener("submit", function (event) {
+    if (isOrderConfirmed) return;
+
+    event.preventDefault();
+
+    if (isSubmitting) return;
+    if (!validateOrderDetails()) return;
+
+    const paymentMethod = getSelectedPaymentMethod();
+
+    // Razorpay payment
+    if (paymentMethod === "RAZORPAY" || paymentMethod === "WALLET_RAZORPAY") {
+        startRazorpayPayment();
+        return;
+    }
+
+    // Wallet payment
+    if (paymentMethod === "WALLET") {
+
+        if (walletBalance < orderTotal) {
+            showValidationMessage(
+                `Insufficient wallet balance. Available: ₹${walletBalance.toLocaleString("en-IN")}. Required: ₹${orderTotal.toLocaleString("en-IN")}.`
+            );
+
+            return;
+        }
+
+        placeOrderForm.action = "/cart/place-wallet";
+
+        modalDescription.textContent =
+            "Your ZEITELLE wallet will be charged for this order. Please confirm to complete your payment.";
+
+    } else {
+
+        // Cash on Delivery
+        placeOrderForm.action = "/cart/place-cod";
+
+        modalDescription.textContent =
+            "You are about to place your ZEITELLE order with Cash on Delivery. Please confirm your order details before proceeding.";
+    }
+
+    openConfirmationModal();
+});
+
+// CANCEL ORDER
+
+cancelOrderButton.addEventListener("click", function() {
+
+    closeConfirmationModal();
+
+});
+
+
+// CONFIRM ORDER
+
+confirmOrderButton.addEventListener("click", function() {
+
+    if (isSubmitting) {
+        return;
+    }
+
+    isSubmitting = true;
+
+    isOrderConfirmed = true;
+
+    confirmOrderButton.disabled = true;
+
+    confirmOrderButton.textContent = "PLACING ORDER...";
+
+    placeOrderButton.disabled = true;
+
+    placeOrderButton.textContent = "PLACING YOUR ORDER...";
+
+    // Submit the original form after confirmation.
+    placeOrderForm.submit();
+
+});
+
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+
+confirmationOverlay.addEventListener("click", function(event) {
+
+    if (event.target === confirmationOverlay) {
+
+        closeConfirmationModal();
+
+    }
+
+});
+
+
+// CLOSE MODAL USING ESCAPE KEY
+
+document.addEventListener("keydown", function(event) {
+
+    if (
+        event.key === "Escape" &&
+        confirmationOverlay.classList.contains("show")
+    ) {
+
+        closeConfirmationModal();
+
+    }
+
+});
+
+
+
+</script>
+
+</body>
+
+</html>

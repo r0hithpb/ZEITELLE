@@ -1,0 +1,358 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    background: #faf9f7;
+    color: #171717;
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+    position: absolute;
+    top: 54px;
+    left: 74px;
+
+    font-size: 35px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    color: #806b18;
+}
+
+
+/* =========================================
+   LOGIN SECTION
+========================================= */
+
+.login-section {
+    width: 480px;
+
+    margin: 0 auto;
+
+    padding-top: 220px;
+
+    text-align: left;
+}
+
+
+/* =========================================
+   HEADING
+========================================= */
+
+.login-section h1 {
+    text-align: center;
+
+    font-size: 52px;
+    font-weight: 500;
+
+    margin-bottom: 62px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-group {
+    margin-bottom: 39px;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.form-group label {
+    display: block;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    margin-bottom: 11px;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.form-group input {
+    width: 100%;
+    height: 60px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+
+    background: #fff;
+
+    padding: 0 15px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+
+    outline: none;
+}
+
+
+.form-group input:focus {
+    border-color: #999;
+}
+
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
+button {
+    width: 100%;
+    height: 61px;
+
+    margin-top: 3px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #151515;
+    color: #fff;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 17px;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+
+button:hover {
+    background: #242424;
+}
+
+
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+.forgot-password {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 86px;
+
+    color: #8a8a8a;
+
+    font-size: 16px;
+
+    text-decoration: underline;
+}
+
+
+.forgot-password:hover {
+    color: #444;
+}
+
+
+/* =========================================
+   FLASH MESSAGES
+========================================= */
+
+.message {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+
+    border-radius: 5px;
+}
+
+
+.message.error {
+    background: #f7e7e7;
+    color: #9b3333;
+}
+
+
+.message.success {
+    background: #e7f4e8;
+    color: #2f6d36;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .brand {
+        top: 30px;
+        left: 30px;
+
+        font-size: 27px;
+    }
+
+    .login-section {
+        width: calc(100% - 50px);
+
+        padding-top: 220px;
+    }
+
+    .login-section h1 {
+        font-size: 38px;
+
+        margin-bottom: 45px;
+    }
+
+    .forgot-password {
+        margin-top: 60px;
+    }
+
+}
+
+
+
+
+/* =========================================
+   PASSWORD SHOW / HIDE BUTTON
+========================================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 70px;
+}
+
+.show-password {
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: auto;
+    height: auto;
+
+    margin: 0;
+    padding: 5px;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent !important;
+
+    color: #8a6b08;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.show-password:hover {
+    background: transparent !important;
+    color: #554b3d;
+}
+
+.show-password:focus {
+    outline: none;
+    background: transparent !important;
+}
+
+
+
+
+
+
+
+/* =========================================
+   PASSWORD SHOW / HIDE BUTTON
+========================================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 70px;
+}
+
+.show-password {
+    position: absolute;
+
+    right: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: auto;
+    height: auto;
+
+    margin: 0;
+    padding: 5px;
+
+    border: none;
+    border-radius: 0;
+
+    background: transparent !important;
+
+    color: #8a6b08;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+.show-password:hover {
+    background: transparent !important;
+    color: #554b3d;
+}
+
+.show-password:focus {
+    outline: none;
+    background: transparent !important;
+}
+
+
+
+
+
+
+

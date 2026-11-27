@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Customer Management | Zeitelle</title>
+
+
+    <link
+        rel="stylesheet"
+        href="/css/adminUsers.css"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- ==========================================
+         SIDEBAR
+    =========================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-name">
+                ZEITELLE
+            </div>
+
+            <div class="brand-subtitle">
+                ADMIN HUB
+            </div>
+
+        </div>
+
+
+
+        <!-- MAIN NAVIGATION -->
+
+        <nav class="navigation">
+
+
+            <a
+                href="/admin/dashboard"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-table-cells-large"></i>
+
+                <span>
+                    DASHBOARD
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="/"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+                <span>
+                    ORDERS
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="/admin/users"
+                class="nav-item active"
+            >
+
+                <i class="fa-solid fa-user-group"></i>
+
+                <span>
+                    CUSTOMERS
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="/admin/products"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-box"></i>
+
+                <span>
+                    INVENTORY
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="/admin/categories"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-layer-group"></i>
+
+                <span>
+                    CATEGORIES
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-ticket"></i>
+
+                <span>
+                    COUPONS
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-tag"></i>
+
+                <span>
+                    OFFERS
+                </span>
+
+            </a>
+
+
+
+            <!-- ADMIN HUB -->
+
+            <div class="nav-section-title">
+
+                ADMIN HUB
+
+            </div>
+
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <i class="fa-regular fa-envelope"></i>
+
+                <span>
+                    Inbox
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+                    SETTINGS
+                </span>
+
+            </a>
+
+
+        </nav>
+
+
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <a
+                href="#"
+                class="nav-item"
+            >
+
+                <i class="fa-regular fa-circle-question"></i>
+
+                <span>
+                    SUPPORT
+                </span>
+
+            </a>
+
+
+
+            <a
+                href="/admin/logout"
+                class="nav-item logout"
+            >
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+                <span>
+                    LOGOUT
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- PAGE HEADER -->
+
+        <section class="page-header">
+
+
+            <div>
+
+                <h1>
+                    Customer Management
+                </h1>
+
+                <p>
+                    Review and manage your global clientele.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ======================================
+             FLASH MESSAGE
+        ======================================= -->
+
+        <% if (
+            typeof errorMessage !== "undefined" &&
+            errorMessage.length > 0
+        ) { %>
+
+
+            <div class="message error">
+
+                <%= errorMessage[0] %>
+
+            </div>
+
+
+        <% } %>
+
+
+
+        <% if (
+            typeof successMessage !== "undefined" &&
+            successMessage.length > 0
+        ) { %>
+
+
+            <div class="message success">
+
+                <%= successMessage[0] %>
+
+            </div>
+
+
+        <% } %>
+
+
+
+        <!-- ======================================
+             STATISTICS
+        ======================================= -->
+
+        <section class="statistics">
+
+
+            <!-- TOTAL -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-top">
+
+                    <span>
+                        TOTAL CUSTOMERS
+                    </span>
+
+                    <i class="fa-solid fa-user-group"></i>
+
+                </div>
+
+
+                <div class="stat-value">
+
+                    <%= totalUsers %>
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    Registered customer accounts
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ACTIVE -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-top">
+
+                    <span>
+                        ACTIVE CUSTOMERS
+                    </span>
+
+                    <i class="fa-solid fa-user-check"></i>
+
+                </div>
+
+
+                <div class="stat-value">
+
+                    <%= activeCustomers %>
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    Customers with active accounts
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- VERIFIED -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-top">
+
+                    <span>
+                        VERIFIED CUSTOMERS
+                    </span>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+
+                <div class="stat-value">
+
+                    <%= verifiedCustomers %>
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    Verified email accounts
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BLOCKED -->
+
+            <div class="stat-card">
+
+
+                <div class="stat-top">
+
+                    <span>
+                        BLOCKED CUSTOMERS
+                    </span>
+
+                    <i class="fa-solid fa-user-lock"></i>
+
+                </div>
+
+
+                <div class="stat-value">
+
+                    <%= blockedCustomers %>
+
+                </div>
+
+
+                <div class="stat-description">
+
+                    Accounts currently restricted
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ======================================
+             ACQUISITION TRENDS
+        ======================================= -->
+
+        <section class="trend-section">
+
+
+            <div class="section-heading">
+
+
+                <div>
+
+                    <h2>
+                        Acquisition Trends
+                    </h2>
+
+                    <p>
+                        New customer registrations this week
+                    </p>
+
+                </div>
+
+
+                <div class="legend">
+
+                    <span class="legend-dot"></span>
+
+                    Customer Registrations
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CHART -->
+
+            <div class="chart-container">
+
+
+                <div class="chart-y-labels">
+
+                    <span>10</span>
+
+                    <span>8</span>
+
+                    <span>6</span>
+
+                    <span>4</span>
+
+                    <span>2</span>
+
+                    <span>0</span>
+
+                </div>
+
+
+                <svg
+                    class="chart"
+                    viewBox="0 0 900 280"
+                    preserveAspectRatio="none"
+                >
+
+
+                    <!-- GRID -->
+
+                    <line
+                        x1="0"
+                        y1="20"
+                        x2="900"
+                        y2="20"
+                        class="grid-line"
+                    />
+
+                    <line
+                        x1="0"
+                        y1="68"
+                        x2="900"
+                        y2="68"
+                        class="grid-line"
+                    />
+
+                    <line
+                        x1="0"
+                        y1="116"
+                        x2="900"
+                        y2="116"
+                        class="grid-line"
+                    />
+
+                    <line
+                        x1="0"
+                        y1="164"
+                        x2="900"
+                        y2="164"
+                        class="grid-line"
+                    />
+
+                    <line
+                        x1="0"
+                        y1="212"
+                        x2="900"
+                        y2="212"
+                        class="grid-line"
+                    />
+
+                    <line
+                        x1="0"
+                        y1="260"
+                        x2="900"
+                        y2="260"
+                        class="grid-line"
+                    />
+
+
+
+                    <!-- AREA -->
+
+                    <polygon
+                        points="
+                        0,220
+                        150,185
+                        300,205
+                        450,105
+                        600,140
+                        750,185
+                        900,65
+                        900,260
+                        0,260
+                        "
+                        class="chart-area"
+                    />
+
+
+
+                    <!-- LINE -->
+
+                    <polyline
+                        points="
+                        0,220
+                        150,185
+                        300,205
+                        450,105
+                        600,140
+                        750,185
+                        900,65
+                        "
+                        class="chart-line"
+                    />
+
+
+                    <!-- POINTS -->
+
+                    <circle
+                        cx="450"
+                        cy="105"
+                        r="5"
+                        class="chart-point"
+                    />
+
+
+                </svg>
+
+
+                <div class="chart-labels">
+
+                    <span>SUN</span>
+
+                    <span>MON</span>
+
+                    <span>TUE</span>
+
+                    <span>WED</span>
+
+                    <span>THU</span>
+
+                    <span>FRI</span>
+
+                    <span>SAT</span>
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ======================================
+             CLIENT DOSSIER
+        ======================================= -->
+
+        <section class="dossier-section">
+
+
+            <div class="dossier-header">
+
+
+                <div>
+
+                    <h2>
+                        Client Dossier
+                    </h2>
+
+                </div>
+
+
+
+                <!-- SEARCH -->
+
+                <form
+                    action="/admin/users"
+                    method="GET"
+                    class="search-form"
+                >
+
+
+                    <div class="search-box">
+
+                        <i
+                            class="fa-solid fa-magnifying-glass"
+                        ></i>
+
+
+                        <input
+                            type="text"
+                            name="search"
+                            placeholder="Filter by name or ID..."
+                            value="<%= search %>"
+                        >
+
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="tool-button"
+                        title="Search"
+                    >
+
+                        <i
+                            class="fa-solid fa-magnifying-glass"
+                        ></i>
+
+                    </button>
+
+
+
+                    <% if (search) { %>
+
+                        <a
+                            href="/admin/users"
+                            class="tool-button"
+                            title="Clear search"
+                        >
+
+                            <i
+                                class="fa-solid fa-xmark"
+                            ></i>
+
+                        </a>
+
+                    <% } %>
+
+
+                </form>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 TABLE
+            =================================== -->
+
+            <div class="table-wrapper">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                CLIENT ID
+                            </th>
+
+                            <th>
+                                NAME
+                            </th>
+
+                            <th>
+                                CONTACT
+                            </th>
+
+                            <th>
+                                STATUS
+                            </th>
+
+                            <th>
+                                JOINED
+                            </th>
+
+                            <th>
+                                ACTION
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        <% if (users.length === 0) { %>
+
+
+                            <tr>
+
+                                <td
+                                    colspan="6"
+                                    class="empty-state"
+                                >
+
+                                    <i
+                                        class="fa-regular fa-user"
+                                    ></i>
+
+                                    <p>
+                                        No customers found.
+                                    </p>
+
+                                </td>
+
+                            </tr>
+
+
+                        <% } %>
+
+
+
+                        <% users.forEach((user, index) => { %>
+
+
+                            <tr>
+
+
+                                <!-- CLIENT ID -->
+
+                                <td>
+
+                                    <span class="client-id">
+
+                                        #ZTC<%= String(
+                                            ((currentPage - 1) * 10) +
+                                            index + 1
+                                        ).padStart(3, "0") %>
+
+                                    </span>
+
+                                </td>
+
+
+
+                                <!-- NAME -->
+
+                                <td>
+
+
+                                    <div class="customer-cell">
+
+
+                                        <div class="customer-avatar">
+
+
+                                            <% if (user.profileImage) { %>
+
+                                                <img
+                                                    src="<%= user.profileImage %>"
+                                                    alt="Customer"
+                                                >
+
+                                            <% } else { %>
+
+                                                <%= user.firstName
+                                                    ? user.firstName
+                                                        .charAt(0)
+                                                        .toUpperCase()
+                                                    : "U"
+                                                %>
+
+                                            <% } %>
+
+
+                                        </div>
+
+
+
+                                        <div class="customer-details">
+
+
+                                            <span class="customer-name">
+
+                                                <%= user.firstName %>
+                                                <%= user.lastName %>
+
+                                            </span>
+
+
+                                            <span class="customer-email">
+
+                                                <%= user.email %>
+
+                                            </span>
+
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </td>
+
+
+
+                                <!-- CONTACT -->
+
+                                <td>
+
+                                    <span class="contact">
+
+                                        <%= user.phone || "Not provided" %>
+
+                                    </span>
+
+                                </td>
+
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+
+                                    <% if (user.isBlocked) { %>
+
+
+                                        <span class="status blocked">
+
+                                            <span class="status-dot"></span>
+
+                                            BLOCKED
+
+                                        </span>
+
+
+                                    <% } else if (user.isVerified) { %>
+
+
+                                        <span class="status active">
+
+                                            <span class="status-dot"></span>
+
+                                            ACTIVE
+
+                                        </span>
+
+
+                                    <% } else { %>
+
+
+                                        <span class="status inactive">
+
+                                            <span class="status-dot"></span>
+
+                                            UNVERIFIED
+
+                                        </span>
+
+
+                                    <% } %>
+
+
+                                </td>
+
+
+
+                                <!-- JOINED -->
+
+                                <td>
+
+
+                                    <span class="joined">
+
+                                        <%= user.createdAt.toLocaleDateString(
+                                            "en-IN",
+                                            {
+                                                day: "2-digit",
+                                                month: "short",
+                                                year: "numeric"
+                                            }
+                                        ) %>
+
+                                    </span>
+
+
+                                </td>
+
+
+
+                                <!-- ACTION -->
+
+                                <td>
+
+
+                                    <div class="action-wrapper">
+
+
+                                        <button
+                                            type="button"
+                                            class="more-button"
+                                            onclick="toggleMenu('<%= user._id %>')"
+                                        >
+
+                                            <i
+                                                class="fa-solid fa-ellipsis"
+                                            ></i>
+
+                                        </button>
+
+
+
+                                        <div
+                                            class="action-menu"
+                                            id="menu-<%= user._id %>"
+                                        >
+
+
+                                            <!-- EDIT -->
+
+                                            <a
+                                                href="/admin/users/edit/<%= user._id %>"
+                                            >
+
+                                                <i
+                                                    class="fa-solid fa-pen"
+                                                ></i>
+
+                                                Edit
+
+                                            </a>
+
+
+
+                                            <!-- BLOCK -->
+
+                                            <% if (!user.isBlocked) { %>
+
+
+                                                <form
+                                                    action="/admin/users/block/<%= user._id %>"
+                                                    method="POST"
+                                                    class="action-form"
+                                                    data-action="block"
+                                                >
+
+                                                    <button type="submit">
+
+                                                        <i
+                                                            class="fa-solid fa-ban"
+                                                        ></i>
+
+                                                        Block
+
+                                                    </button>
+
+                                                </form>
+
+
+                                            <% } else { %>
+
+
+                                                <form
+                                                    action="/admin/users/unblock/<%= user._id %>"
+                                                    method="POST"
+                                                    class="action-form"
+                                                    data-action="unblock"
+                                                >
+
+                                                    <button type="submit">
+
+                                                        <i
+                                                            class="fa-solid fa-lock-open"
+                                                        ></i>
+
+                                                        Unblock
+
+                                                    </button>
+
+                                                </form>
+
+
+                                            <% } %>
+
+
+
+                                            <!-- DELETE -->
+
+                                            <form
+                                                action="/admin/users/delete/<%= user._id %>"
+                                                method="POST"
+                                                class="action-form"
+                                                data-action="delete"
+                                            >
+
+                                                <!-- <button
+                                                    type="submit"
+                                                    class="delete-action"
+                                                >
+
+                                                    <i
+                                                        class="fa-solid fa-trash"
+                                                    ></i>
+
+                                                    Delete
+
+                                                </button> -->
+
+                                            </form>
+
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                </td>
+
+
+                            </tr>
+
+
+                        <% }) %>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+
+            <!-- ==================================
+                 TABLE FOOTER
+            =================================== -->
+
+            <div class="table-footer">
+
+
+                <div class="result-count">
+
+                    Showing
+
+                    <strong>
+                        <%= users.length %>
+                    </strong>
+
+                    of
+
+                    <strong>
+                        <%= totalUsers.toLocaleString() %>
+                    </strong>
+
+                    results
+
+                </div>
+
+
+
+                <!-- PAGINATION -->
+
+                <% if (totalPages > 1) { %>
+
+
+                    <div class="pagination">
+
+
+                        <% if (currentPage > 1) { %>
+
+                            <a
+                                href="/admin/users?page=<%= currentPage - 1 %>&search=<%= encodeURIComponent(search) %>"
+                                class="page-button previous"
+                            >
+
+                                Previous
+
+                            </a>
+
+                        <% } else { %>
+
+                            <span
+                                class="page-button previous disabled"
+                            >
+
+                                Previous
+
+                            </span>
+
+                        <% } %>
+
+
+
+                        <% for (
+                            let i = 1;
+                            i <= totalPages;
+                            i++
+                        ) { %>
+
+
+                            <% if (
+                                i <= 3 ||
+                                i === totalPages
+                            ) { %>
+
+
+                                <a
+                                    href="/admin/users?page=<%= i %>&search=<%= encodeURIComponent(search) %>"
+                                    class="page-button <%= currentPage === i ? 'active' : '' %>"
+                                >
+
+                                    <%= i %>
+
+                                </a>
+
+
+                            <% } else if (i === 4) { %>
+
+
+                                <span class="dots">
+                                    ...
+                                </span>
+
+
+                            <% } %>
+
+
+                        <% } %>
+
+
+
+                        <% if (currentPage < totalPages) { %>
+
+                            <a
+                                href="/admin/users?page=<%= currentPage + 1 %>&search=<%= encodeURIComponent(search) %>"
+                                class="page-button next"
+                            >
+
+                                Next
+
+                            </a>
+
+                        <% } else { %>
+
+                            <span
+                                class="page-button next disabled"
+                            >
+
+                                Next
+
+                            </span>
+
+                        <% } %>
+
+
+                    </div>
+
+
+                <% } %>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     ACTION MENU JAVASCRIPT
+=========================================== -->
+
+<script>
+
+    function toggleMenu(id) {
+
+        const menu =
+            document.getElementById(
+                "menu-" + id
+            )
+
+
+        document
+            .querySelectorAll(".action-menu")
+            .forEach(item => {
+
+                if (item !== menu) {
+
+                    item.classList.remove("show")
+
+                }
+
+            })
+
+
+        menu.classList.toggle("show")
+
+    }
+
+
+
+    document.addEventListener(
+        "click",
+        function(event) {
+
+            if (
+                !event.target.closest(
+                    ".action-wrapper"
+                )
+            ) {
+
+                document
+                    .querySelectorAll(
+                        ".action-menu"
+                    )
+                    .forEach(menu => {
+
+                        menu.classList.remove(
+                            "show"
+                        )
+
+                    })
+
+            }
+
+        }
+    )
+
+</script>
+
+<!-- Block / Unblock Confirmation Modal -->
+
+<div class="confirmation-overlay" id="confirmationModal">
+
+    <div class="confirmation-modal">
+
+        <button type="button" class="modal-close" id="closeModal">
+            &times;
+        </button>
+
+        <div class="modal-icon" id="modalIcon">
+            !
+        </div>
+
+        <h2 id="modalTitle">Block Customer?</h2>
+
+        <p id="modalMessage">
+            Are you sure you want to block this customer?
+        </p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="modal-cancel"
+                id="cancelModal"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="modal-confirm"
+                id="confirmAction"
+            >
+                Block Customer
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const modal = document.getElementById("confirmationModal");
+    const closeModal = document.getElementById("closeModal");
+    const cancelModal = document.getElementById("cancelModal");
+    const confirmAction = document.getElementById("confirmAction");
+
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMessage = document.getElementById("modalMessage");
+    const modalIcon = document.getElementById("modalIcon");
+
+    let selectedForm = null;
+
+
+    // Open modal
+    document.querySelectorAll(".action-form").forEach(form => {
+
+        form.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            selectedForm = this;
+
+            const action = this.dataset.action;
+
+            if (action === "block") {
+
+                modalTitle.textContent = "Block Customer?";
+
+                modalMessage.textContent =
+                    "Are you sure you want to block this customer? They will no longer be able to access their account.";
+
+                confirmAction.textContent = "Block Customer";
+
+                modalIcon.textContent = "!";
+
+                confirmAction.classList.remove("unblock-button");
+
+            }
+
+            if (action === "unblock") {
+
+                modalTitle.textContent = "Unblock Customer?";
+
+                modalMessage.textContent =
+                    "Are you sure you want to unblock this customer? This will restore their account access.";
+
+                confirmAction.textContent = "Unblock Customer";
+
+                modalIcon.textContent = "✓";
+
+                confirmAction.classList.add("unblock-button");
+
+            }
+
+            if (action === "delete") {
+
+            modalTitle.textContent = "Delete Customer?";
+
+            modalMessage.textContent =
+                "Are you sure you want to permanently delete this customer? This action cannot be undone.";
+
+            confirmAction.textContent = "Delete Customer";
+
+            modalIcon.textContent = "×";
+
+            confirmAction.classList.remove("unblock-button");
+
+            confirmAction.classList.add("delete-button");
+        }
+
+            modal.classList.add("show");
+
+        });
+
+    });
+
+
+    // Confirm action
+    confirmAction.addEventListener("click", function() {
+
+        if (selectedForm) {
+
+            selectedForm.submit();
+
+        }
+
+    });
+
+
+    // Close modal
+    function hideModal() {
+
+        modal.classList.remove("show");
+
+        selectedForm = null;
+
+    }
+
+
+    closeModal.addEventListener("click", hideModal);
+
+    cancelModal.addEventListener("click", hideModal);
+
+
+    // Close when clicking outside modal
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+
+            hideModal();
+
+        }
+
+    });
+
+
+    // Close using Escape key
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+
+            hideModal();
+
+        }
+
+    });
+
+</script>
+
+
+
+
+</body>
+
+</html>

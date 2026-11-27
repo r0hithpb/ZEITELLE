@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Zeitelle</title>
+
+    <style>
+
+/* =========================================
+   ADDRESS MANAGEMENT
+========================================= */
+
+.address-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.address-section-header .section-title {
+    margin-bottom: 6px;
+}
+
+.address-subtitle {
+    color: #817a71;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.add-address-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    text-decoration: none;
+
+    border: 1px solid #b59668;
+
+    color: #8b683b;
+
+    background: transparent;
+
+    padding: 11px 20px;
+
+    font-size: 10px;
+
+    letter-spacing: 1.4px;
+
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+.add-address-button:hover {
+    background: #8b683b;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   ADDRESS GRID
+========================================= */
+
+.profile-address-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   INDIVIDUAL ADDRESS
+========================================= */
+
+.profile-address-box {
+    position: relative;
+
+    background: #f8f6f1;
+
+    border: 1px solid #e4ded5;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.profile-address-box:hover {
+    border-color: #c9b18d;
+}
+
+
+/* =========================================
+   DEFAULT ADDRESS
+========================================= */
+
+.profile-address-box:has(.default-badge) {
+    border-color: #b59668;
+}
+
+
+/* =========================================
+   ADDRESS TOP
+========================================= */
+
+.address-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+}
+
+.address-name {
+    font-family: Georgia, serif;
+
+    font-size: 17px;
+
+    color: #302b26;
+
+    margin-bottom: 0;
+}
+
+.default-badge {
+    display: inline-block;
+
+    padding: 5px 9px;
+
+    background: #8b683b;
+
+    color: #ffffff;
+
+    font-size: 9px;
+
+    letter-spacing: 1.2px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   PHONE
+========================================= */
+
+.address-phone {
+    font-size: 12px;
+
+    color: #817a71;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   ADDRESS DETAILS
+========================================= */
+
+.profile-address-box .address-details {
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    color: #5e5850;
+
+    min-height: 55px;
+
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   ADDRESS ACTIONS
+========================================= */
+
+.address-actions {
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #e4ded5;
+}
+
+.address-actions form {
+    margin: 0;
+}
+
+
+/* =========================================
+   EDIT
+========================================= */
+
+.address-edit {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+
+    border: 1px solid #b59668;
+
+    color: #8b683b;
+
+    background: transparent;
+
+    padding: 8px 13px;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.address-edit:hover {
+    background: #8b683b;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   SET DEFAULT
+========================================= */
+
+.address-default {
+    border: 1px solid #d1c2ac;
+
+    background: transparent;
+
+    color: #806d55;
+
+    padding: 8px 13px;
+
+    font-family: inherit;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.address-default:hover {
+    background: #eee8de;
+
+    border-color: #b59668;
+}
+
+
+/* =========================================
+   DELETE
+========================================= */
+
+.address-delete {
+    border: 1px solid #d6b8b3;
+
+    background: transparent;
+
+    color: #9b4d45;
+
+    padding: 8px 13px;
+
+    font-family: inherit;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.address-delete:hover {
+    background: #9b4d45;
+
+    color: #ffffff;
+
+    border-color: #9b4d45;
+}
+
+
+/* =========================================
+   NO ADDRESS
+========================================= */
+
+.no-address {
+    text-align: center;
+
+    padding: 45px 20px;
+
+    background: #f8f6f1;
+
+    border: 1px dashed #d8d0c4;
+}
+
+.no-address p {
+    color: #817a71;
+
+    font-size: 13px;
+
+    margin-bottom: 20px;
+}
+
+.no-address .add-address-button {
+    display: inline-flex;
+}
+
+
+/* =========================================
+   ADDRESS RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .profile-address-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .address-section-header {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .add-address-button {
+        width: 100%;
+    }
+
+    .profile-address-box {
+        padding: 20px;
+    }
+
+    .address-top {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 8px;
+    }
+
+    .address-actions {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .address-actions form,
+    .address-actions a,
+    .address-actions button {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   SUCCESS / ERROR ALERT
+========================================= */
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 14px 18px;
+
+    margin-bottom: 25px;
+
+    border: 1px solid;
+
+    font-size: 13px;
+
+    letter-spacing: 0.2px;
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.alert span {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: #f1f8f3;
+
+    border-color: #b9d8c1;
+
+    color: #356b45;
+}
+
+.alert-success span {
+    background: #356b45;
+
+    color: #ffffff;
+}
+
+.alert-error {
+    background: #faf1f0;
+
+    border-color: #dfc0bc;
+
+    color: #91483f;
+}
+
+.alert-error span {
+    background: #91483f;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    height: 82px;
+    background: #ffffff;
+    border-bottom: 1px solid #e7e2d9;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 55px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    text-decoration: none;
+    letter-spacing: 7px;
+    color: #806400;
+}
+
+.nav {
+    display: flex;
+    gap: 42px;
+    margin-left: 100px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #4d4841;
+
+    font-size: 12px;
+    letter-spacing: 1.5px;
+
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #a27b43;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-icons a {
+    text-decoration: none;
+    color: #332f2a;
+    font-size: 20px;
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.page {
+    display: flex;
+    min-height: calc(100vh - 82px);
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 165px;
+
+    background: #f1eee7;
+
+    padding: 55px 35px;
+
+    border-right: 1px solid #e4ded4;
+}
+
+.sidebar-title {
+    font-family: Georgia, serif;
+
+    font-size: 18px;
+
+    margin-bottom: 38px;
+
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 24px;
+}
+
+.sidebar-menu a {
+    text-decoration: none;
+
+    color: #69635c;
+
+    font-size: 13px;
+
+    letter-spacing: 0.5px;
+
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover {
+    color: #9b7440;
+}
+
+.sidebar-menu .active {
+    color: #9b7440;
+
+    font-weight: 600;
+}
+
+.logout-link {
+    color: #9b4d45 !important;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+
+    padding: 65px 80px;
+
+    max-width: 1100px;
+}
+
+.page-title {
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+
+    font-weight: normal;
+
+    margin-bottom: 12px;
+}
+
+.page-subtitle {
+    color: #817a71;
+
+    font-size: 14px;
+
+    margin-bottom: 48px;
+}
+
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.profile-card {
+    background: #ffffff;
+
+    border: 1px solid #e4ded5;
+
+    padding: 40px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   PROFILE TOP
+========================================= */
+
+.profile-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid #e8e3db;
+
+    padding-bottom: 30px;
+
+    margin-bottom: 35px;
+}
+
+.profile-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+/* =========================================
+   PROFILE IMAGE
+========================================= */
+
+.profile-image {
+    width: 95px;
+    height: 95px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 1px solid #d8c5a5;
+}
+
+.profile-placeholder {
+    width: 95px;
+    height: 95px;
+
+    border-radius: 50%;
+
+    background: #eee9df;
+
+    border: 1px solid #d8c5a5;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-family: Georgia, serif;
+
+    font-size: 30px;
+
+    color: #927143;
+}
+
+.profile-image-wrapper {
+    position: relative;
+    width: 95px;
+    height: 95px;
+    flex-shrink: 0;
+}
+
+.profile-image-wrapper .profile-image,
+.profile-image-wrapper .profile-placeholder {
+    width: 95px;
+    height: 95px;
+}
+
+.profile-image-upload {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: #8b683b;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 13px;
+
+    transition: 0.3s;
+}
+
+.profile-image-upload:hover {
+    background: #6f522f;
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   FULL NAME
+========================================= */
+
+.profile-name {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+
+    font-weight: normal;
+
+    margin-bottom: 7px;
+}
+
+.profile-email {
+    color: #827b72;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   EDIT BUTTON
+========================================= */
+
+.edit-button {
+    text-decoration: none;
+
+    border: 1px solid #b59668;
+
+    color: #8b683b;
+
+    padding: 11px 23px;
+
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+
+    transition: 0.3s;
+}
+
+.edit-button:hover {
+    background: #8b683b;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   SECTION TITLE
+========================================= */
+
+.section-title {
+    font-family: Georgia, serif;
+
+    font-size: 20px;
+
+    font-weight: normal;
+
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   DETAILS GRID
+========================================= */
+
+.details-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 55px;
+
+    row-gap: 28px;
+}
+
+.detail-item {
+    border-bottom: 1px solid #e8e3db;
+
+    padding-bottom: 15px;
+}
+
+.detail-label {
+    display: block;
+
+    font-size: 10px;
+
+    color: #999188;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 8px;
+}
+
+.detail-value {
+    font-size: 14px;
+
+    color: #39342e;
+
+    min-height: 18px;
+}
+
+
+/* =========================================
+   ADDRESS CARD
+========================================= */
+
+.address-card {
+    background: #ffffff;
+
+    border: 1px solid #e4ded5;
+
+    padding: 40px;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   SECURITY CARD
+========================================= */
+
+.security-card {
+    background: #ffffff;
+
+    border: 1px solid #e4ded5;
+
+    padding: 40px;
+
+    margin-bottom: 30px;
+}
+
+.security-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    border-bottom: 1px solid #e8e3db;
+
+    padding: 18px 0;
+}
+
+.security-row:last-child {
+    border-bottom: none;
+}
+
+.security-label {
+    font-size: 13px;
+
+    color: #69635b;
+}
+
+.security-value {
+    font-size: 13px;
+
+    color: #35302b;
+}
+
+.change-link {
+    text-decoration: none;
+
+    color: #9a7442;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   CONCIERGE
+========================================= */
+
+.concierge {
+    text-align: center;
+
+    padding: 40px 20px;
+
+    border-top: 1px solid #ded8ce;
+
+    margin-top: 15px;
+}
+
+.concierge h3 {
+    font-family: Georgia, serif;
+
+    font-size: 21px;
+
+    font-weight: normal;
+
+    margin-bottom: 10px;
+}
+
+.concierge p {
+    font-size: 13px;
+
+    color: #827b72;
+
+    margin-bottom: 18px;
+}
+
+.concierge a {
+    color: #947143;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        padding: 0 25px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+
+        padding: 25px;
+    }
+
+    .sidebar-menu {
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 20px;
+    }
+
+    .sidebar-menu li {
+        margin-bottom: 0;
+    }
+
+    .main-content {
+        padding: 40px 25px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-top {
+        align-items: flex-start;
+
+        gap: 20px;
+
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .header {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 20px;
+
+        letter-spacing: 5px;
+    }
+
+    .header-icons {
+        gap: 12px;
+    }
+
+    .main-content {
+        padding: 30px 18px;
+    }
+
+    .profile-card,
+    .address-card,
+    .security-card {
+        padding: 25px;
+    }
+
+    .page-title {
+        font-size: 30px;
+    }
+
+    .profile-info {
+        align-items: flex-start;
+    }
+
+    .profile-image,
+    .profile-placeholder {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-name {
+        font-size: 20px;
+    }
+}
+
+
+/* =========================================
+   LOGOUT CONFIRMATION MODAL
+========================================= */
+
+.logout-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(30, 27, 23, 0.55);
+
+    backdrop-filter: blur(4px);
+
+    z-index: 9999;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.logout-modal.active {
+    display: flex;
+}
+
+.logout-modal-content {
+    position: relative;
+
+    width: 420px;
+    max-width: 100%;
+
+    background: #ffffff;
+
+    padding: 42px 35px 35px;
+
+    text-align: center;
+
+    border: 1px solid #e4ded5;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+
+    animation: logoutModalAnimation 0.25s ease;
+}
+
+@keyframes logoutModalAnimation {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.logout-close {
+    position: absolute;
+
+    top: 12px;
+    right: 17px;
+
+    border: none;
+    background: transparent;
+
+    color: #817a71;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.logout-close:hover {
+    color: #302b26;
+}
+
+.logout-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: #f1eee7;
+    color: #8b683b;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.logout-modal-content h2 {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    font-weight: normal;
+
+    color: #302b26;
+
+    margin: 0 0 12px;
+}
+
+.logout-modal-content p {
+    color: #817a71;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin: 0 auto 28px;
+
+    max-width: 320px;
+}
+
+.logout-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.cancel-btn {
+    min-width: 115px;
+
+    padding: 11px 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8d0c4;
+
+    color: #5e5850;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.cancel-btn:hover {
+    background: #f5f2ed;
+
+    border-color: #b59668;
+}
+
+.confirm-logout-btn {
+    min-width: 115px;
+
+    padding: 11px 20px;
+
+    background: #8b683b;
+
+    border: 1px solid #8b683b;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.confirm-logout-btn:hover {
+    background: #6f522f;
+
+    border-color: #6f522f;
+}
+
+
+/* =========================================
+   DELETE ADDRESS CONFIRMATION MODAL
+========================================= */
+
+.delete-modal {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(30, 27, 23, 0.55);
+
+    backdrop-filter: blur(4px);
+
+    z-index: 10000;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.delete-modal.active {
+    display: flex;
+}
+
+.delete-modal-content {
+    position: relative;
+
+    width: 420px;
+    max-width: 100%;
+
+    background: #ffffff;
+
+    padding: 42px 35px 35px;
+
+    text-align: center;
+
+    border: 1px solid #e4ded5;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+
+    animation: deleteModalAnimation 0.25s ease;
+}
+
+@keyframes deleteModalAnimation {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.delete-modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 17px;
+
+    border: none;
+    background: transparent;
+
+    color: #817a71;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.delete-modal-close:hover {
+    color: #302b26;
+}
+
+.delete-modal-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    background: #faf1f0;
+    color: #9b4d45;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.delete-modal-content h2 {
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    font-weight: normal;
+
+    color: #302b26;
+
+    margin: 0 0 12px;
+}
+
+.delete-modal-content p {
+    color: #817a71;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin: 0 auto 28px;
+
+    max-width: 320px;
+}
+
+.delete-modal-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.delete-cancel-btn {
+    min-width: 115px;
+
+    padding: 11px 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #d8d0c4;
+
+    color: #5e5850;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.delete-cancel-btn:hover {
+    background: #f5f2ed;
+
+    border-color: #b59668;
+}
+
+.delete-confirm-btn {
+    min-width: 135px;
+
+    padding: 11px 20px;
+
+    background: #9b4d45;
+
+    border: 1px solid #9b4d45;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    letter-spacing: 1.2px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.delete-confirm-btn:hover {
+    background: #7f3d37;
+
+    border-color: #7f3d37;
+}
+
+@media (max-width: 550px) {
+
+    .logout-modal-content,
+    .delete-modal-content {
+        width: 100%;
+    }
+
+    .delete-modal-content {
+        padding: 35px 22px 28px;
+    }
+
+    .delete-modal-actions {
+        flex-direction: column;
+    }
+
+    .delete-cancel-btn,
+    .delete-confirm-btn {
+        width: 100%;
+    }
+
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
+    <header class="header">
+
+        <a href="/" class="logo">
+            ZEITELLE
+        </a>
+
+
+        <nav class="nav">
+
+            <a href="/">
+                COLLECTIONS
+            </a>
+
+            <a href="/">
+                HERITAGE
+            </a>
+
+            <a href="/">
+                BOUTIQUE
+            </a>
+
+        </nav>
+
+
+        <div class="header-icons">
+
+            <a href="/" title="Search">
+                ⌕
+            </a>
+
+            <a href="/wishlist" title="Wishlist">
+                ♡
+            </a>
+
+            <a href="/profile" title="Profile">
+                ♙
+            </a>
+
+<a href="/cart" class="header-icon">
+
+    <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+    >
+
+        <path d="M5 8h14l-1 13H6L5 8z"></path>
+
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+
+    </svg>
+
+</a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         PAGE
+    ========================================= -->
+
+    <div class="page">
+
+
+        <!-- =====================================
+             SIDEBAR
+        ===================================== -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                My Account
+            </div>
+
+
+            <ul class="sidebar-menu">
+
+
+                <li>
+
+                    <a
+                        href="/profile"
+                        class="active"
+                    >
+                        Account Overview
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/orders/my-orders">
+                        My Orders
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/wishlist">
+                        My Wishlist
+                    </a>
+
+                </li>
+
+
+                <li>
+                    <a href="/profile#addresses">
+                        Addresses
+                    </a>
+                </li>
+
+
+                <li>
+
+                    <a href="/wallet">
+                        Wallet
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/coupons">
+                        My Coupons
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="/profile/edit">
+                        Account Settings
+                    </a>
+
+                </li>
+
+
+                <li>
+                    <a
+                        href="/logout"
+                        onclick="openLogoutModal(event)"
+                        class="logout-link"
+                    >
+                        Logout
+                    </a>
+                </li>
+
+
+            </ul>
+
+        </aside>
+
+
+        <!-- =================================
+             MAIN CONTENT
+        ================================= -->
+
+        <main class="main-content">
+
+
+            <!-- =================================
+                 SUCCESS / ERROR MESSAGE
+            ================================= -->
+
+            <% if (successMessage && successMessage.length > 0) { %>
+
+                <div class="alert alert-success">
+
+                    <span>✓</span>
+
+                    <%= successMessage[0] %>
+
+                </div>
+
+            <% } %>
+
+
+            <% if (errorMessage && errorMessage.length > 0) { %>
+
+                <div class="alert alert-error">
+
+                    <span>!</span>
+
+                    <%= errorMessage[0] %>
+
+                </div>
+
+            <% } %>
+
+
+            <h1 class="page-title">
+                MY PROFILE
+            </h1>
+
+
+            <!-- =================================
+                 PROFILE CARD
+            ================================= -->
+
+            <section class="profile-card">
+
+
+                <div class="profile-top">
+
+
+                    <div class="profile-info">
+
+
+                        <!-- PROFILE IMAGE -->
+
+                        <div class="profile-image-wrapper">
+
+                            <% if (user.profileImage) { %>
+
+                                <img
+                                    src="<%= user.profileImage %>"
+                                    alt="Profile Image"
+                                    class="profile-image"
+                                    id="profileImagePreview"
+                                >
+
+                            <% } else { %>
+
+                                <div
+                                    class="profile-placeholder"
+                                    id="profileImagePreview"
+                                >
+                                    <%= (user.firstName || "U")
+                                        .charAt(0)
+                                        .toUpperCase()
+                                    %>
+                                </div>
+
+                            <% } %>
+
+
+                            <!-- CAMERA / UPLOAD BUTTON -->
+
+                            <label
+                                for="profileImageInput"
+                                class="profile-image-upload"
+                                title="Change profile photo"
+                            >
+                                📷
+                            </label>
+
+                        </div>
+
+
+                        <!-- HIDDEN FILE INPUT -->
+
+                        <form
+                            action="/profile/image"
+                            method="POST"
+                            enctype="multipart/form-data"
+                            id="profileImageForm"
+                        >
+
+                            <input
+                                type="file"
+                                name="profileImage"
+                                id="profileImageInput"
+                                accept="image/jpeg,image/png,image/jpg,image/webp"
+                                hidden
+                            >
+
+                        </form>
+
+
+                        <!-- NAME + EMAIL -->
+
+                        <div>
+
+                            <h2 class="profile-name">
+
+                                <%= `${user.firstName || ""} ${user.lastName || ""}`.trim() %>
+
+                            </h2>
+
+
+                            <p class="profile-email">
+
+                                <%= user.email || "No email available" %>
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- EDIT PROFILE -->
+
+                    <a
+                        href="/profile/edit"
+                        class="edit-button"
+                    >
+                        EDIT PROFILE
+                    </a>
+
+
+                </div>
+
+
+                <!-- =================================
+                     PERSONAL DETAILS
+                ================================= -->
+
+                <h3 class="section-title">
+                    Personal Details
+                </h3>
+
+
+                <div class="details-grid">
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Full Name
+                        </span>
+
+                        <span class="detail-value">
+
+                            <%= `${user.firstName || ""} ${user.lastName || ""}`.trim() || "Not provided" %>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Email Address
+                        </span>
+
+                        <span class="detail-value">
+
+                            <%= user.email || "Not provided" %>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="detail-item">
+
+                        <span class="detail-label">
+                            Phone Number
+                        </span>
+
+                        <span class="detail-value">
+
+                            <%= user.phone || "Not provided" %>
+
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 ADDRESSES
+            ================================= -->
+
+            <section class="address-card" id="addresses">
+
+
+                <div class="address-section-header">
+
+                    <div>
+
+                        <h3 class="section-title">
+                            My Addresses
+                        </h3>
+
+                        <p class="address-subtitle">
+                            Manage your saved delivery addresses.
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="/profile/addresses/add"
+                        class="add-address-button"
+                    >
+                        + ADD ADDRESS
+                    </a>
+
+                </div>
+
+
+                <% if (user.address && user.address.length > 0) { %>
+
+
+                    <div class="profile-address-grid">
+
+
+                        <% user.address.forEach(address => { %>
+
+
+                            <div class="profile-address-box">
+
+
+                                <div class="address-top">
+
+                                    <div class="address-name">
+
+                                        <%= address.fullName || "No name" %>
+
+                                    </div>
+
+
+                                    <% if (address.isDefault) { %>
+
+                                        <span class="default-badge">
+                                            DEFAULT
+                                        </span>
+
+                                    <% } %>
+
+                                </div>
+
+
+                                <% if (address.phone) { %>
+
+                                    <div class="address-phone">
+
+                                        <%= address.phone %>
+
+                                    </div>
+
+                                <% } %>
+
+
+                                <div class="address-details">
+
+
+                                    <% if (address.street) { %>
+
+                                        <%= address.street %><br>
+
+                                    <% } %>
+
+
+                                    <% if (address.city) { %>
+
+                                        <%= address.city %>
+
+                                    <% } %>
+
+
+                                    <% if (address.state) { %>
+
+                                        , <%= address.state %>
+
+                                    <% } %>
+
+
+                                    <% if (address.pincode) { %>
+
+                                        - <%= address.pincode %>
+
+                                    <% } %>
+
+
+                                </div>
+
+
+                                <div class="address-actions">
+
+
+                                    <!-- EDIT -->
+
+                                    <a
+                                        href="/profile/addresses/edit/<%= address._id %>"
+                                        class="address-edit"
+                                    >
+                                        EDIT
+                                    </a>
+
+
+                                    <!-- SET DEFAULT -->
+
+                                    <% if (!address.isDefault) { %>
+
+                                        <form
+                                            action="/profile/addresses/default/<%= address._id %>"
+                                            method="POST"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="address-default"
+                                            >
+                                                SET DEFAULT
+                                            </button>
+
+                                        </form>
+
+                                    <% } %>
+
+
+                                    <!-- DELETE -->
+
+                                    <form
+                                        action="/profile/addresses/delete/<%= address._id %>"
+                                        method="POST"
+                                        class="delete-address-form"
+                                    >
+
+                                        <button
+                                            type="button"
+                                            class="address-delete"
+                                            onclick="openDeleteModal(this)"
+                                        >
+                                            DELETE
+                                        </button>
+
+                                    </form>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        <% }) %>
+
+
+                    </div>
+
+
+                <% } else { %>
+
+
+                    <div class="no-address">
+
+                        <p>
+                            No address added yet.
+                        </p>
+
+                        <a
+                            href="/profile/addresses/add"
+                            class="add-address-button"
+                        >
+                            + ADD YOUR FIRST ADDRESS
+                        </a>
+
+                    </div>
+
+
+                <% } %>
+
+
+            </section>
+
+
+
+            <!-- =================================
+                 SECURITY
+            ================================= -->
+
+<!-- =================================
+     SECURITY
+================================= -->
+
+<section class="security-card">
+
+    <h3 class="section-title">
+        Security
+    </h3>
+
+    <!-- EMAIL -->
+
+    <div class="security-row">
+
+        <span class="security-label">
+            Email Address
+        </span>
+
+        <span class="security-value">
+            <%= user.email %>
+        </span>
+
+        <% if (!user.googleId) { %>
+
+            <a
+                href="/profile/change-email"
+                class="change-link"
+            >
+                CHANGE EMAIL
+            </a>
+
+        <% } %>
+
+    </div>
+
+
+    <!-- PASSWORD -->
+
+    <% if (!user.googleId) { %>
+
+        <div class="security-row">
+
+            <span class="security-label">
+                Password
+            </span>
+
+            <span class="security-value">
+                ••••••••••••
+            </span>
+
+            <a
+                href="/profile/change-password"
+                class="change-link"
+            >
+                CHANGE PASSWORD
+            </a>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+
+
+            <!-- =================================
+                 CONCIERGE
+            ================================= -->
+
+            <section class="concierge">
+
+                <h3>
+                    Need assistance?
+                </h3>
+
+                <p>
+                    Our Concierge Service is here to assist you.
+                </p>
+
+                <a href="/">
+                    CONTACT OUR CONCIERGE →
+                </a>
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =========================================
+         LOGOUT CONFIRMATION MODAL
+    ========================================= -->
+
+    <div
+        id="logoutModal"
+        class="logout-modal"
+    >
+
+        <div class="logout-modal-content">
+
+
+            <button
+                type="button"
+                class="logout-close"
+                onclick="closeLogoutModal()"
+            >
+                &times;
+            </button>
+
+
+            <div class="logout-icon">
+                ↪
+            </div>
+
+
+            <h2>
+                Logout?
+            </h2>
+
+
+            <p>
+                Are you sure you want to logout from your ZEITELLE account?
+            </p>
+
+
+            <div class="logout-actions">
+
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeLogoutModal()"
+                >
+                    Cancel
+                </button>
+
+
+                <a
+                    href="/logout"
+                    class="confirm-logout-btn"
+                >
+                    Logout
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         DELETE ADDRESS CONFIRMATION MODAL
+    ========================================= -->
+
+    <div
+        id="deleteAddressModal"
+        class="delete-modal"
+    >
+
+        <div class="delete-modal-content">
+
+
+            <button
+                type="button"
+                class="delete-modal-close"
+                onclick="closeDeleteModal()"
+            >
+                &times;
+            </button>
+
+
+            <div class="delete-modal-icon">
+                !
+            </div>
+
+
+            <h2>
+                Delete Address?
+            </h2>
+
+
+            <p>
+                Are you sure you want to delete this address?
+                This action cannot be undone.
+            </p>
+
+
+            <div class="delete-modal-actions">
+
+
+                <button
+                    type="button"
+                    class="delete-cancel-btn"
+                    onclick="closeDeleteModal()"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    type="button"
+                    class="delete-confirm-btn"
+                    onclick="confirmDeleteAddress()"
+                >
+                    Delete Address
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+
+        /* =========================================
+           AUTO SUBMIT PROFILE IMAGE
+        ========================================= */
+
+        const profileImageInput =
+            document.getElementById("profileImageInput");
+
+        const profileImageForm =
+            document.getElementById("profileImageForm");
+
+
+        if (profileImageInput && profileImageForm) {
+
+            profileImageInput.addEventListener("change", function () {
+
+                if (this.files && this.files.length > 0) {
+
+                    profileImageForm.submit();
+
+                }
+
+            });
+
+        }
+
+
+
+        /* =========================================
+           AUTO HIDE ALERTS
+        ========================================= */
+
+        setTimeout(() => {
+
+            const alerts =
+                document.querySelectorAll(".alert");
+
+            alerts.forEach(alert => {
+
+                alert.style.opacity = "0";
+
+                alert.style.transform =
+                    "translateY(-10px)";
+
+                setTimeout(() => {
+
+                    alert.remove();
+
+                }, 300);
+
+            });
+
+        }, 3000);
+
+
+
+        /* =========================================
+           LOGOUT CONFIRMATION MODAL
+        ========================================= */
+
+        function openLogoutModal(event) {
+
+            event.preventDefault();
+
+            const modal =
+                document.getElementById("logoutModal");
+
+            if (modal) {
+
+                modal.classList.add("active");
+
+            }
+
+        }
+
+
+        function closeLogoutModal() {
+
+            const modal =
+                document.getElementById("logoutModal");
+
+            if (modal) {
+
+                modal.classList.remove("active");
+
+            }
+
+        }
+
+
+
+        /* =========================================
+           LOGOUT MODAL - CLICK OUTSIDE
+        ========================================= */
+
+        const logoutModal =
+            document.getElementById("logoutModal");
+
+
+        if (logoutModal) {
+
+            logoutModal.addEventListener(
+                "click",
+                function(event) {
+
+                    if (event.target === logoutModal) {
+
+                        closeLogoutModal();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+
+        /* =========================================
+           DELETE ADDRESS MODAL
+        ========================================= */
+
+        let selectedDeleteForm = null;
+
+
+        function openDeleteModal(button) {
+
+            selectedDeleteForm =
+                button.closest(".delete-address-form");
+
+
+            const modal =
+                document.getElementById("deleteAddressModal");
+
+
+            if (modal) {
+
+                modal.classList.add("active");
+
+            }
+
+        }
+
+
+        function closeDeleteModal() {
+
+            const modal =
+                document.getElementById("deleteAddressModal");
+
+
+            if (modal) {
+
+                modal.classList.remove("active");
+
+            }
+
+
+            selectedDeleteForm = null;
+
+        }
+
+
+        function confirmDeleteAddress() {
+
+            if (!selectedDeleteForm) {
+
+                console.error(
+                    "Delete address form was not found."
+                );
+
+                return;
+
+            }
+
+
+            selectedDeleteForm.submit();
+
+        }
+
+
+
+        /* =========================================
+           DELETE MODAL - CLICK OUTSIDE
+        ========================================= */
+
+        const deleteAddressModal =
+            document.getElementById("deleteAddressModal");
+
+
+        if (deleteAddressModal) {
+
+            deleteAddressModal.addEventListener(
+                "click",
+                function(event) {
+
+                    if (event.target === deleteAddressModal) {
+
+                        closeDeleteModal();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+
+        /* =========================================
+           ESCAPE KEY
+        ========================================= */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (event.key === "Escape") {
+
+                    closeLogoutModal();
+
+                    closeDeleteModal();
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+</body>
+
+</html>

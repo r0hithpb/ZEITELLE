@@ -1,0 +1,717 @@
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: #f8f6f1;
+    color: #373432;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.main-header {
+    height: 78px;
+    padding: 0 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e5dfd3;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    text-decoration: none;
+    letter-spacing: 6px;
+    color: #806400;
+    white-space: nowrap;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 42px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #625d55;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    transition: 0.25s ease;
+}
+
+.main-nav a:hover {
+    color: #806500;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icon {
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #49443d;
+    text-decoration: none;
+
+    font-size: 21px;
+
+    transition: 0.25s ease;
+}
+
+.header-icon:hover {
+    color: #806500;
+}
+
+
+/* =========================================
+   ACCOUNT LAYOUT
+========================================= */
+
+.account-layout {
+    display: flex;
+    min-height: calc(100vh - 78px);
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 255px;
+    flex-shrink: 0;
+
+    background: #f1eee7;
+
+    border-right: 1px solid #ded7ca;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 42px 25px 30px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-item {
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 0 17px;
+
+    text-decoration: none;
+
+    color: #69635a;
+
+    font-size: 12px;
+    letter-spacing: 0.6px;
+
+    transition: all 0.25s ease;
+}
+
+.menu-item:hover {
+    color: #806500;
+    background: #ebe6dc;
+}
+
+.menu-item.active {
+    color: #806500;
+    background: #e8e2d7;
+
+    font-weight: 600;
+}
+
+.menu-icon {
+    width: 20px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 16px;
+}
+
+.logout-section {
+    border-top: 1px solid #d8d0c3;
+
+    padding-top: 18px;
+}
+
+.logout {
+    color: #716b62;
+    text-decoration: none;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.content {
+    flex: 1;
+
+    max-width: 1100px;
+
+    padding: 65px 75px 55px;
+}
+
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.page-heading {
+    margin-bottom: 42px;
+}
+
+.heading-small {
+    display: block;
+
+    margin-bottom: 13px;
+
+    color: #927b45;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2.2px;
+}
+
+.page-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 38px;
+    font-weight: 400;
+
+    color: #302d29;
+
+    margin-bottom: 13px;
+}
+
+.page-heading p {
+    color: #817a70;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    max-width: 600px;
+}
+
+
+/* =========================================
+   CHANGE EMAIL CARD
+========================================= */
+
+.change-email-card {
+    width: 100%;
+    max-width: 760px;
+
+    background: #ffffff;
+
+    border: 1px solid #e1dbd0;
+
+    padding: 40px 45px 45px;
+}
+
+
+/* =========================================
+   CARD HEADER
+========================================= */
+
+.card-header {
+    padding-bottom: 30px;
+
+    border-bottom: 1px solid #e3ddd2;
+}
+
+.card-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 24px;
+    font-weight: 400;
+
+    color: #35312c;
+
+    margin-bottom: 12px;
+}
+
+.card-header p {
+    max-width: 570px;
+
+    color: #827b71;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   CURRENT EMAIL
+========================================= */
+
+.current-email {
+    padding: 27px 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    border-bottom: 1px solid #e3ddd2;
+}
+
+.field-label {
+    color: #8a806e;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.7px;
+}
+
+.current-email-value {
+    color: #403c37;
+
+    font-size: 15px;
+
+    word-break: break-word;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.change-email-form {
+    padding-top: 30px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    margin-bottom: 10px;
+
+    color: #665f56;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 48px;
+
+    padding: 0 15px;
+
+    border: 1px solid #d7d0c4;
+
+    background: #fcfbf8;
+
+    color: #35312d;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: border-color 0.25s ease,
+                background 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: #aaa399;
+}
+
+.form-group input:focus {
+    border-color: #9a824a;
+    background: #ffffff;
+}
+
+
+/* =========================================
+   SECURITY NOTE
+========================================= */
+
+.security-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-top: 8px;
+    margin-bottom: 32px;
+
+    padding: 15px 17px;
+
+    background: #f7f4ed;
+
+    border-left: 2px solid #ad9560;
+}
+
+.security-icon {
+    color: #8e7745;
+
+    font-size: 16px;
+
+    line-height: 1.4;
+}
+
+.security-note p {
+    color: #777067;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 25px;
+
+    padding-top: 5px;
+}
+
+.cancel-btn {
+    text-decoration: none;
+
+    color: #70695f;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    padding: 14px 10px;
+
+    transition: 0.25s ease;
+}
+
+.cancel-btn:hover {
+    color: #806500;
+}
+
+.send-otp-btn {
+    min-height: 46px;
+
+    padding: 0 25px;
+
+    border: 1px solid #806500;
+
+    background: #806500;
+
+    color: #ffffff;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.send-otp-btn:hover {
+    background: #665200;
+    border-color: #665200;
+}
+
+
+/* =========================================
+   BACK SECTION
+========================================= */
+
+.back-section {
+    margin-top: 28px;
+}
+
+.back-link {
+    color: #806500;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+    transition: 0.25s ease;
+}
+
+.back-link:hover {
+    color: #5f4b00;
+}
+
+
+/* =========================================
+   CONCIERGE
+========================================= */
+
+.bottom-section {
+    max-width: 760px;
+
+    margin-top: 70px;
+    padding-top: 30px;
+
+    border-top: 1px solid #dcd5c9;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.concierge-title {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #8d7a51;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+}
+
+.bottom-section p {
+    color: #827b71;
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.concierge-link {
+    flex-shrink: 0;
+
+    color: #806500;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+}
+
+.concierge-link:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .main-header {
+        padding: 0 30px;
+    }
+
+    .main-nav {
+        gap: 20px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .content {
+        padding: 50px 40px;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .main-nav {
+        display: none;
+    }
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .content {
+        padding: 45px 30px;
+    }
+
+    .change-email-card {
+        padding: 32px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .main-header {
+        height: 68px;
+        padding: 0 20px;
+    }
+
+    .logo {
+        font-size: 17px;
+        text-decoration: none;
+        letter-spacing: 4px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .account-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+
+        padding: 15px;
+
+        border-right: none;
+        border-bottom: 1px solid #ded7ca;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .logout-section {
+        margin-top: 12px;
+        text-decoration: none;
+    }
+
+    .content {
+        width: 100%;
+        padding: 35px 20px;
+    }
+
+    .page-heading h1 {
+        font-size: 30px;
+    }
+
+    .change-email-card {
+        padding: 28px 22px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+
+        gap: 8px;
+    }
+
+    .cancel-btn {
+        text-align: center;
+    }
+
+    .send-otp-btn {
+        width: 100%;
+    }
+
+    .bottom-section {
+        flex-direction: column;
+        align-items: flex-start;
+
+        margin-top: 50px;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .sidebar-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 27px;
+    }
+
+    .header-icon {
+        font-size: 18px;
+    }
+
+    .change-email-card {
+        padding: 24px 18px;
+    }
+
+    .card-header h2 {
+        font-size: 21px;
+    }
+}
+
+
+
+
+.alert {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 25px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: opacity 0.5s ease;
+}
+
+.error-alert {
+    background: #fdf0f0;
+    border: 1px solid #e5bcbc;
+    color: #a33a3a;
+}
+
+.success-alert {
+    background: #eef8f0;
+    border: 1px solid #b9d9bf;
+    color: #347044;
+}

@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cancel Order | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #302c25;
+            --muted: #898276;
+            --gold: #a88b58;
+            --ivory: #f8f6f1;
+            --line: #eae5dc;
+            --red: #a44e46;
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 31px;
+            letter-spacing: 5px;
+            font-weight: 600;
+            color: #806400;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ivory);
+            color: var(--ink);
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            max-width: 850px;
+            margin: auto;
+            padding: 45px 25px 80px;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 23px;
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 31px;
+            letter-spacing: 5px;
+            font-weight: 600;
+        }
+
+        .brand-caption {
+            display: block;
+            text-align: center;
+            font-size: 8px;
+            letter-spacing: 4px;
+            color: var(--gold);
+        }
+
+        .back-link {
+            font-size: 9px;
+            letter-spacing: 1px;
+            font-weight: 800;
+            color: var(--muted);
+        }
+
+        .content {
+            max-width: 650px;
+            margin: 75px auto 0;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(43px, 7vw, 65px);
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .intro {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 2;
+            margin-top: 17px;
+        }
+
+        .order-card {
+            margin-top: 35px;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 105px;
+            background: #f7f5f0;
+            border: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            flex-shrink: 0;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .product-image.placeholder {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+        }
+
+        .order-label {
+            font-size: 8px;
+            color: var(--gold);
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 500;
+        }
+
+        .product-meta {
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 2;
+            margin-top: 7px;
+        }
+
+        .form-card {
+            margin-top: 23px;
+            padding: 32px;
+            background: #fff;
+            border: 1px solid var(--line);
+        }
+
+        .form-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.9;
+            margin-bottom: 28px;
+        }
+
+        .field {
+            margin-bottom: 24px;
+        }
+
+        .field label {
+            display: block;
+            color: var(--gold);
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            font-family: 'Manrope', sans-serif;
+            font-size: 10px;
+            outline: none;
+        }
+
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold);
+        }
+
+        textarea {
+            min-height: 125px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        textarea::placeholder {
+            color: #aaa397;
+        }
+
+        .field-hint {
+            margin-top: 8px;
+            color: #aaa397;
+            font-size: 8px;
+        }
+
+        .notice {
+            padding: 14px 16px;
+            background: #faf6ed;
+            border-left: 3px solid var(--gold);
+            color: #84775f;
+            font-size: 9px;
+            line-height: 1.9;
+            margin-bottom: 26px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .back-button,
+        .confirm-button {
+            flex: 1;
+            min-height: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px;
+            font-family: 'Manrope', sans-serif;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .back-button {
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        .back-button:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .confirm-button {
+            background: var(--red);
+            border: 1px solid var(--red);
+            color: #fff;
+        }
+
+        .confirm-button:hover {
+            background: #803a34;
+            border-color: #803a34;
+        }
+
+        .footer {
+            margin-top: 45px;
+            padding-top: 20px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            color: #a29b8f;
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+
+
+
+        .field-error {
+            display: none;
+            color: var(--red);
+            font-size: 9px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .field-error.show {
+            display: block;
+        }
+
+        .input-invalid {
+            border-color: var(--red) !important;
+        }
+
+        .confirmation-panel {
+            display: none;
+            padding: 18px;
+            margin-bottom: 22px;
+            background: #faf6f1;
+            border: 1px solid var(--line);
+        }
+
+        .confirmation-panel.show {
+            display: block;
+        }
+
+        .confirmation-panel p {
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .confirmation-actions button {
+            padding: 12px 16px;
+            border: 1px solid var(--line);
+            font-family: 'Manrope', sans-serif;
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .confirmation-actions .final-cancel {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+        }
+
+
+
+        @media (max-width: 540px) {
+            .page {
+                padding: 25px 15px 50px;
+            }
+
+            .content {
+                margin-top: 50px;
+            }
+
+            .form-card {
+                padding: 23px 18px;
+            }
+
+            .order-card {
+                padding: 16px;
+                gap: 13px;
+            }
+
+            .product-image {
+                width: 78px;
+                height: 90px;
+            }
+
+            .product-name {
+                font-size: 21px;
+            }
+
+            .actions {
+                flex-direction: column-reverse;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+
+        .refund-choice {
+            border: 1px solid #e7e2d9;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .refund-choice legend {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            padding: 0 8px;
+        }
+
+        .refund-option {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 0;
+            cursor: pointer;
+        }
+
+        .refund-option small {
+            display: block;
+            margin-top: 3px;
+            color: #7b746a;
+            font-size: 12px;
+}
+
+
+    </style>
+
+
+
+
+
+
+
+
+            </head>
+
+            <body>
+
+            <main class="page">
+
+                <nav class="navigation">
+                    <a href="/">
+                        <div class="brand">ZEITELLE</div>
+                        <span class="brand-caption">TIMELESS BY DESIGN</span>
+                    </a>
+
+                    <a href="/orders/<%= order._id %>" class="back-link">
+                        ← BACK TO ORDER
+                    </a>
+                </nav>
+
+                <section class="content">
+
+                    <p class="eyebrow">ORDER MANAGEMENT</p>
+
+                    <h1>
+                        We're sorry to<br>
+                        <span>see you go.</span>
+                    </h1>
+
+                    <p class="intro">
+                        Before you proceed, please tell us why you have decided
+                        to cancel. Your feedback helps us improve your experience.
+                    </p>
+
+                    <div class="order-card">
+
+                        <div class="product-image <%= !item ? 'placeholder' : '' %>">
+
+                            <% if (item && item.image) { %>
+                                <img src="<%= item.image %>" alt="<%= item.productName %>">
+                            <% } else if (item) { %>
+                                <span>ZEITELLE</span>
+                            <% } else { %>
+                                <span>ORDER</span>
+                            <% } %>
+
+                        </div>
+
+                        <div>
+                            <p class="order-label">ORDER REFERENCE</p>
+
+                            <h2 class="product-name">
+                                <%= item ? item.productName : "Entire Order" %>
+                            </h2>
+
+                            <p class="product-meta">
+                                <%= order.orderId %>
+                                <% if (item) { %>
+                                    <br>Case diameter: <%= item.size %>
+                                    <br>Quantity: <%= item.quantity %>
+                                <% } else { %>
+                                    <br><%= order.items.filter(product => product.status !== "CANCELLED").length %> active item(s)
+                                <% } %>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="form-card">
+
+                        <h2 class="form-heading">Cancellation details</h2>
+
+                        <p class="form-description">
+                            Please select a reason for cancellation. You can also
+                            share additional details below.
+                        </p>
+
+                        <form
+                            id="cancellationForm"
+                            action="<%= itemIndex !== null
+                                ? `/orders/${order._id}/items/${itemIndex}/cancel`
+                                : `/orders/${order._id}/cancel` %>"
+                            method="POST"
+                            novalidate
+                        >
+
+
+            <div class="field">
+                <label for="reason">WHY ARE YOU CANCELLING?</label>
+
+                <select id="reason" name="reason">
+                    <option value="" selected disabled>
+                        Select your cancellation reason
+                    </option>
+
+                    <% cancellationReasons.forEach(reason => { %>
+                        <option value="<%= reason %>"><%= reason %></option>
+                    <% }) %>
+                </select>
+
+                <span class="field-error" id="reasonError">
+                    Please select a cancellation reason.
+                </span>
+            </div>
+
+            <div class="field" id="otherReasonField" hidden>
+                <label for="otherReason">PLEASE SPECIFY YOUR REASON *</label>
+
+                <textarea
+                    id="otherReason"
+                    name="otherReason"
+                    maxlength="500"
+                    placeholder="Please explain your specific reason..."
+                ></textarea>
+
+                <span class="field-error" id="otherReasonError">
+                    Please specify your reason for cancellation.
+                </span>
+            </div>
+
+
+
+
+
+                <div class="field">
+
+                    <label for="description">
+                        TELL US MORE ABOUT YOUR EXPERIENCE
+                    </label>
+
+
+
+                <textarea
+                    id="description"
+                    name="description"
+                    maxlength="500"
+                    placeholder="Please share any additional details about your cancellation..."
+                ></textarea>
+
+                <span class="field-error" id="descriptionError">
+                    Description cannot exceed 500 characters.
+                </span>
+
+                <p class="field-hint">
+                    Optional · Maximum 500 characters
+                </p>
+
+
+                </div>
+
+                <% const refundMoney = (v) => Number(v || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); %>
+
+                <div class="notice" style="margin-bottom:14px;">
+                    <% if (refundInfo && refundInfo.isPrepaid) { %>
+                        <strong>Refund:</strong>
+                        The applicable refund of <strong>₹<%= refundMoney(refundInfo.amount) %></strong>
+                        will be credited to your ZEITELLE Wallet once you confirm.
+                        <% if (itemIndex !== null && order.items.filter(p => p.status !== "CANCELLED").length > 1) { %>
+                            <br>Your coupon discount is adjusted in proportion, and your other products stay active.
+                        <% } %>
+                    <% } else if (order.paymentMethod === "RAZORPAY") { %>
+                        <strong>No refund needed:</strong>
+                        payment for this order was not completed, so nothing was charged.
+                    <% } else { %>
+                        <strong>No refund needed:</strong>
+                        this order is Cash on Delivery and no payment has been taken.
+                    <% } %>
+                </div>
+
+
+
+
+
+                <div class="notice">
+                    Please review your decision before confirming.
+                    Once cancellation is processed, this action cannot
+                    be undone.
+                </div>
+
+                <!-- Custom confirmation panel -->
+                <div class="confirmation-panel" id="confirmationPanel">
+
+                    <p>
+                        Are you sure you want to cancel?
+                        This action cannot be undone.
+                        <% if (refundInfo && refundInfo.isPrepaid) { %>
+                            ₹<%= refundMoney(refundInfo.amount) %> will be credited to your ZEITELLE Wallet.
+                        <% } %>
+                    </p>
+
+                    <div class="confirmation-actions">
+
+                        <button
+                            type="button"
+                            id="goBackButton"
+                        >
+                            GO BACK
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="final-cancel"
+                            id="finalCancelButton"
+                        >
+                            YES, CONFIRM CANCELLATION
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Main action buttons -->
+                <div class="actions">
+
+                    <a
+                        href="/orders/<%= order._id %>"
+                        class="back-button"
+                    >
+                        KEEP MY ORDER
+                    </a>
+
+                    <button
+                        type="button"
+                        class="confirm-button"
+                        id="reviewCancellationButton"
+                    >
+                        CONFIRM CANCELLATION
+                    </button>
+
+                </div>
+
+                <!-- <div class="actions">
+
+                    <a
+                        href="/orders/<%= order._id %>"
+                        class="back-button"
+                    >
+                        KEEP MY ORDER
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="confirm-button"
+                        onclick="return confirm('Are you sure you want to confirm this cancellation?');"
+                    >
+                        CONFIRM CANCELLATION
+                    </button>
+
+                </div> -->
+
+            </form>
+
+        </div>
+
+    </section>
+    
+
+
+    <footer class="footer">
+        <span>ZEITELLE</span>
+        <span>CRAFTED FOR THOSE WHO VALUE TIME.</span>
+    </footer>
+
+</main>
+
+
+<script>
+
+
+
+const cancellationForm = document.getElementById("cancellationForm");
+
+const reasonSelect = document.getElementById("reason");
+
+const otherReasonField = document.getElementById("otherReasonField");
+const otherReasonInput = document.getElementById("otherReason");
+
+const descriptionInput = document.getElementById("description");
+
+const reasonError = document.getElementById("reasonError");
+const otherReasonError = document.getElementById("otherReasonError");
+const descriptionError = document.getElementById("descriptionError");
+
+const confirmationPanel = document.getElementById("confirmationPanel");
+
+const reviewButton = document.getElementById("reviewCancellationButton");
+const goBackButton = document.getElementById("goBackButton");
+
+
+// ========================================
+// SHOW / HIDE OTHER REASON FIELD
+// ========================================
+
+function toggleOtherReason() {
+
+    const isOther = reasonSelect.value === "Other";
+
+    otherReasonField.hidden = !isOther;
+
+    otherReasonInput.required = isOther;
+
+    if (!isOther) {
+
+        otherReasonInput.value = "";
+
+        clearError(otherReasonInput, otherReasonError);
+    }
+}
+
+
+// ========================================
+// SHOW VALIDATION ERROR
+// ========================================
+
+function showError(input, errorElement, message) {
+
+    errorElement.textContent = message;
+
+    errorElement.classList.add("show");
+
+    input.classList.add("input-invalid");
+}
+
+
+// ========================================
+// CLEAR VALIDATION ERROR
+// ========================================
+
+function clearError(input, errorElement) {
+
+    errorElement.classList.remove("show");
+
+    input.classList.remove("input-invalid");
+}
+
+
+// ========================================
+// VALIDATE CANCELLATION FORM
+// ========================================
+
+function validateCancellationForm() {
+
+    let isValid = true;
+
+
+    // Validate cancellation reason
+
+    if (!reasonSelect.value) {
+
+        showError(
+            reasonSelect,
+            reasonError,
+            "Please select a cancellation reason."
+        );
+
+        isValid = false;
+
+    } else {
+
+        clearError(reasonSelect, reasonError);
+    }
+
+
+    // Validate Other reason
+
+    if (reasonSelect.value === "Other") {
+
+        if (!otherReasonInput.value.trim()) {
+
+            showError(
+                otherReasonInput,
+                otherReasonError,
+                "Please specify your reason for cancellation."
+            );
+
+            isValid = false;
+
+        } else {
+
+            clearError(otherReasonInput, otherReasonError);
+        }
+
+        if (otherReasonInput.value.trim().length > 500) {
+
+            showError(
+                otherReasonInput,
+                otherReasonError,
+                "Your reason cannot exceed 500 characters."
+            );
+
+            isValid = false;
+        }
+    }
+
+
+    // Validate optional description length
+
+    if (descriptionInput.value.length > 500) {
+
+        showError(
+            descriptionInput,
+            descriptionError,
+            "Description cannot exceed 500 characters."
+        );
+
+        isValid = false;
+
+    } else {
+
+        clearError(descriptionInput, descriptionError);
+    }
+
+
+    return isValid;
+}
+
+
+// ========================================
+// REASON DROPDOWN CHANGE
+// ========================================
+
+reasonSelect.addEventListener("change", () => {
+
+    toggleOtherReason();
+
+    clearError(reasonSelect, reasonError);
+});
+
+
+// ========================================
+// OTHER REASON INPUT
+// ========================================
+
+otherReasonInput.addEventListener("input", () => {
+
+    if (otherReasonInput.value.trim()) {
+
+        clearError(otherReasonInput, otherReasonError);
+    }
+});
+
+
+// ========================================
+// DESCRIPTION INPUT
+// ========================================
+
+descriptionInput.addEventListener("input", () => {
+
+    if (descriptionInput.value.length <= 500) {
+
+        clearError(descriptionInput, descriptionError);
+    }
+});
+
+
+// ========================================
+// REVIEW CANCELLATION BUTTON
+// ========================================
+
+reviewButton.addEventListener("click", () => {
+
+    if (!validateCancellationForm()) {
+
+        return;
+    }
+
+    confirmationPanel.classList.add("show");
+
+    reviewButton.style.display = "none";
+
+    confirmationPanel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+
+// ========================================
+// GO BACK BUTTON
+// ========================================
+
+goBackButton.addEventListener("click", () => {
+
+    confirmationPanel.classList.remove("show");
+
+    reviewButton.style.display = "flex";
+});
+
+
+// ========================================
+// FINAL FORM SUBMISSION
+// ========================================
+
+cancellationForm.addEventListener("submit", (event) => {
+
+    if (!validateCancellationForm()) {
+
+        event.preventDefault();
+
+        confirmationPanel.classList.remove("show");
+
+        reviewButton.style.display = "flex";
+
+        return;
+    }
+
+    // Stop double clicks from sending the cancellation (and refund) twice
+    if (cancellationForm.dataset.submitting === "true") {
+        event.preventDefault();
+        return;
+    }
+
+    cancellationForm.dataset.submitting = "true";
+
+    const finalButton = document.getElementById("finalCancelButton");
+
+    if (finalButton) {
+        finalButton.disabled = true;
+        finalButton.textContent = "PROCESSING...";
+    }
+
+});
+
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+toggleOtherReason();
+
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Add Product | Zeitelle Admin</title>
+
+        <link
+            rel="stylesheet"
+            href="/css/adminAddProduct.css"
+        >
+
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css"
+        >
+
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"
+        ></script>
+
+
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <h1>ZEITELLE</h1>
+
+            <span>ADMIN HUB</span>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="/admin/dashboard">
+
+                <span class="nav-icon">⌂</span>
+
+                <span>DASHBOARD</span>
+
+            </a>
+
+
+            <a href="/admin/orders">
+
+                <span class="nav-icon">◷</span>
+
+                <span>ORDERS</span>
+
+            </a>
+
+
+            <a href="/admin/users">
+
+                <span class="nav-icon">♙</span>
+
+                <span>CUSTOMERS</span>
+
+            </a>
+
+
+            <a
+                href="/admin/products"
+                class="active"
+            >
+
+                <span class="nav-icon">◈</span>
+
+                <span>INVENTORY</span>
+
+            </a>
+
+
+            <a href="/admin/categories">
+
+                <span class="nav-icon">◇</span>
+
+                <span>CATEGORIES</span>
+
+            </a>
+
+
+            <a href="#">
+
+                <span class="nav-icon">%</span>
+
+                <span>COUPONS</span>
+
+            </a>
+
+
+            <a href="#">
+
+                <span class="nav-icon">✦</span>
+
+                <span>OFFERS</span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <button
+                type="button"
+                id="adminLogoutBtn"
+            >
+                LOGOUT
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+                INVENTORY
+            </div>
+
+            <div class="admin-profile">
+
+                <span class="admin-dot"></span>
+
+                <span>ADMIN</span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        INVENTORY MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Add New Product
+                    </h2>
+
+                    <p class="page-description">
+                        Add a new timepiece to the Zeitelle collection.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="/admin/products"
+                    class="back-button"
+                >
+                    ← BACK TO INVENTORY
+                </a>
+
+            </div>
+
+
+
+            <!-- FORM CARD -->
+
+            <div class="form-card">
+
+
+                <form
+                    id="productForm"
+                    action="/admin/products/add"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+
+                    <!-- BASIC INFORMATION -->
+
+                    <div class="section-heading">
+
+                        <span class="section-number">
+                            01
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Product Information
+                            </h3>
+
+                            <p>
+                                Enter the basic details of the product.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-grid">
+
+
+                        <!-- PRODUCT NAME -->
+
+                        <div class="form-group full-width">
+
+                            <label for="productName">
+                                PRODUCT NAME
+                            </label>
+
+                            <input
+                                type="text"
+                                id="productName"
+                                name="productName"
+                                placeholder="Enter product name"
+
+                            >
+
+                        </div>
+
+
+
+                        <!-- BRAND -->
+
+
+                 <div class="form-group">
+
+    <label for="brandSelect">
+        BRAND
+    </label>
+
+    <div class="luxury-select-wrapper">
+
+        <select
+            id="brandSelect"
+            onchange="handleBrandChange()"
+        >
+
+            <option value="ZEITELLE">
+                ZEITELLE
+            </option>
+
+            <option value="OTHER">
+                OTHER BRAND
+            </option>
+
+        </select>
+
+        <span class="select-arrow">
+           
+        </span>
+
+    </div>
+
+
+    <input
+        type="text"
+        id="otherBrand"
+        class="other-brand-input"
+        placeholder="Enter brand name"
+        style="display: none;"
+    >
+
+
+    <input
+        type="hidden"
+        id="brand"
+        name="brand"
+        value="ZEITELLE"
+    >
+
+</div>
+
+
+
+
+<!-- CASE DIAMETERS -->
+
+<div class="form-group full-width case-diameters-section">
+
+    <label>
+        CASE DIAMETERS (MM)
+    </label>
+
+    <p class="form-hint">
+        Select one or more case diameters for this watch.
+    </p>
+
+    <div class="diameter-options" id="diameterOptions">
+
+        <% [28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48].forEach(diameter => { %>
+
+            <label class="diameter-option">
+                <input
+                    type="checkbox"
+                    name="caseDiameters"
+                    value="<%= diameter %>"
+                >
+                <span><%= diameter %> mm</span>
+            </label>
+
+        <% }) %>
+
+    </div>
+
+    <div class="custom-diameter-row">
+
+        <input
+            type="number"
+            id="customDiameter"
+            min="1"
+            max="100"
+            step="1"
+            placeholder="Enter custom diameter in mm"
+        >
+
+        <button
+            type="button"
+            id="addCustomDiameter"
+        >
+            + ADD DIAMETER
+        </button>
+
+    </div>
+
+    <p class="selected-diameters-heading">
+        SELECTED DIAMETERS
+    </p>
+
+    <div id="selectedDiameters">
+        <span class="no-diameters">
+            No diameters selected
+        </span>
+    </div>
+
+    <div
+        id="diameterError"
+        class="validation-message"
+    ></div>
+
+</div>
+
+
+
+
+
+
+<!-- CATEGORY -->
+
+<div class="form-group">
+
+    <label for="categorySelect">
+        CATEGORY
+    </label>
+
+    <div class="luxury-select-wrapper">
+
+        <select
+            id="categorySelect"
+            name="category"
+            required
+        >
+
+            <option value="" disabled selected>
+                SELECT CATEGORY
+            </option>
+
+            <% if (categories && categories.length > 0) { %>
+
+                <% categories.forEach(category => { %>
+
+                    <option value="<%= category.name %>">
+                        <%= category.name.toUpperCase() %>
+                    </option>
+
+                <% }) %>
+
+            <% } %>
+
+        </select>
+
+        <span class="select-arrow"></span>
+
+    </div>
+
+    <div
+        id="categoryError"
+        class="validation-message"
+    ></div>
+
+</div>
+
+
+
+
+
+
+
+   
+
+
+<!-- GENDER -->
+
+<div class="form-group">
+
+    <label for="gender">
+        GENDER
+    </label>
+
+    <div class="luxury-select-wrapper">
+
+        <select
+            id="gender"
+            name="gender"
+        >
+
+            <option value="" disabled selected>
+                SELECT GENDER
+            </option>
+
+            <option value="Men">
+                MEN
+            </option>
+
+            <option value="Women">
+                WOMEN
+            </option>
+
+            <option value="Unisex">
+                UNISEX
+            </option>
+
+        </select>
+
+        <span class="select-arrow">
+        </span>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+<!-- SELLING / OFFER PRICE -->
+
+<div class="form-group">
+
+    <label for="price">
+        SELLING PRICE / OFFER PRICE
+    </label>
+
+    <div class="input-prefix">
+        <span>₹</span>
+
+        <input
+            type="number"
+            id="price"
+            name="price"
+            placeholder="Enter selling price"
+            min="0.01"
+            step="0.01"
+            required
+        >
+    </div>
+
+    <div class="validation-message"></div>
+
+</div>
+
+
+
+
+
+<!-- ORIGINAL PRICE -->
+
+<div class="form-group">
+
+    <label for="orginalPrice">
+        ORIGINAL PRICE (BEFORE DISCOUNT)
+    </label>
+
+    <div class="input-prefix">
+        <span>₹</span>
+
+        <input
+            type="number"
+            id="orginalPrice"
+            name="orginalPrice"
+            placeholder="Leave empty if no offer"
+            min="0.01"
+            step="0.01"
+        >
+    </div>
+
+    <div 
+        id="orginalPriceError"
+        class="validation-message"
+        role="alert"
+    ></div>
+
+    <p class="image-upload-note">
+        Enter an original price higher than the selling price
+        to offer a discount.
+    </p>
+
+</div>
+
+
+
+
+
+
+
+<!-- STOCK BY CASE DIAMETER -->
+
+<div class="form-group full-width">
+
+    <label>
+        STOCK BY CASE DIAMETER
+    </label>
+
+    <p class="form-hint">
+        Enter the available quantity for each selected diameter.
+    </p>
+
+    <div id="variantStockContainer">
+        <p class="no-diameters">
+            Select case diameters above to enter stock.
+        </p>
+    </div>
+
+    <div
+        id="variantStockError"
+        class="validation-message"
+    ></div>
+
+</div>
+
+
+
+
+
+
+
+
+                        <!-- WATER RESISTANCE -->
+
+<div class="form-group">
+
+    <label for="waterResistanceSelect">
+        WATER RESISTANCE
+    </label>
+
+    <div class="luxury-select-wrapper">
+
+        <select
+            id="waterResistanceSelect"
+        >
+
+            <option value="" disabled selected>
+                SELECT WATER RESISTANCE
+            </option>
+
+            <option value="30">
+                30 METERS
+            </option>
+
+            <option value="50">
+                50 METERS
+            </option>
+
+            <option value="100">
+                100 METERS
+            </option>
+
+            <option value="200">
+                200 METERS
+            </option>
+
+            <option value="300">
+                300 METERS
+            </option>
+
+            <option value="500">
+                500 METERS
+            </option>
+
+            <option value="custom">
+                CUSTOM
+            </option>
+
+        </select>
+
+        <span class="select-arrow">
+        </span>
+
+    </div>
+
+
+    <!-- CUSTOM WATER RESISTANCE -->
+
+    <input
+        type="number"
+        id="customWaterResistance"
+        class="other-brand-input"
+        placeholder="Enter meters"
+        style="display: none;"
+    >
+
+
+    <div
+        id="waterResistanceError"
+        class="validation-message"
+    ></div>
+
+
+    <!-- VALUE SENT TO BACKEND -->
+
+    <input
+        type="hidden"
+        id="waterResistance"
+        name="waterResistance"
+        value=""
+    >
+
+</div>
+
+<!-- WARRANTY PERIOD -->
+
+<div class="form-group">
+
+    <label for="warrantyPeriodSelect">
+        WARRANTY PERIOD
+    </label>
+
+    <div class="luxury-select-wrapper">
+
+        <select
+            id="warrantyPeriodSelect"
+        >
+
+            <option value="" disabled selected>
+                SELECT WARRANTY PERIOD
+            </option>
+
+            <option value="1 Year">
+                1 YEAR
+            </option>
+
+            <option value="2 Years">
+                2 YEARS
+            </option>
+
+            <option value="3 Years">
+                3 YEARS
+            </option>
+
+            <option value="5 Years">
+                5 YEARS
+            </option>
+
+            <option value="custom">
+                CUSTOM
+            </option>
+
+        </select>
+
+        <span class="select-arrow">
+        </span>
+
+    </div>
+
+
+    <!-- CUSTOM WARRANTY -->
+
+    <input
+        type="text"
+        id="customWarrantyPeriod"
+        class="other-brand-input"
+        placeholder="Enter warranty period"
+        style="display: none;"
+    >
+
+
+    <div
+        id="warrantyError"
+        class="validation-message"
+    ></div>
+
+
+    <!-- VALUE SENT TO BACKEND -->
+
+    <input
+        type="hidden"
+        id="warrantyPeriod"
+        name="warrantyPeriod"
+        value=""
+    >
+
+</div>
+
+
+
+                        <!-- DESCRIPTION -->
+
+                        <div class="form-group full-width">
+
+                            <label for="description">
+                                DESCRIPTION
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="6"
+                                placeholder="Describe the product, materials, design, features..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- IMAGE SECTION -->
+
+                    <div class="section-heading image-heading">
+
+                        <span class="section-number">
+                            02
+                        </span>
+
+                        <div>
+
+                            <h3>
+                                Product Images
+                            </h3>
+
+                            <p>
+                                Add product images for the collection.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+<div class="image-upload-area">
+
+    <div class="upload-icon">
+        +
+    </div>
+
+    <h4>
+        Upload Product Images
+    </h4>
+
+    <p>
+        Select 3 to 13 high-quality product images
+    </p>
+
+    <label
+        for="productImages"
+        class="upload-button"
+    >
+        CHOOSE IMAGES
+    </label>
+
+    <input
+        type="file"
+        id="productImages"
+        name="images"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+    >
+
+    <div
+        id="imagePreview"
+        class="image-preview"
+    ></div>
+
+    <p class="image-upload-note">
+        Images will be cropped to a square and resized to
+        1200 × 1200 px.
+    </p>
+
+</div>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <a
+                            href="/admin/products"
+                            class="cancel-button"
+                        >
+                            CANCEL
+                        </a>
+
+
+                        <button
+                            type="submit"
+                            class="submit-button"
+                        >
+                            ADD PRODUCT
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- ================= LOGOUT MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="logoutModal"
+>
+
+    <div class="logout-modal">
+
+        <div class="modal-icon">
+            !
+        </div>
+
+        <h3>
+            Confirm Logout
+        </h3>
+
+        <p>
+            Are you sure you want to logout from the admin panel?
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="modal-cancel"
+                id="cancelLogout"
+            >
+                CANCEL
+            </button>
+
+
+            <a
+                href="/admin/logout"
+                class="modal-confirm"
+            >
+                LOGOUT
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<!-- ================= IMAGE CROP MODAL ================= -->
+
+<div
+    class="image-crop-modal-overlay"
+    id="imageCropModal"
+>
+
+    <div class="image-crop-modal">
+
+        <div class="crop-modal-header">
+
+            <div>
+
+                <h3>
+                    Crop Product Image
+                </h3>
+
+                <p>
+                    Adjust the image before uploading.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                class="crop-close-btn"
+                id="cropCloseBtn"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- CROP AREA -->
+
+        <div class="crop-image-container">
+
+            <img
+                id="cropImage"
+                src=""
+                alt="Image to crop"
+            >
+
+        </div>
+
+
+        <!-- CROP CONTROLS -->
+
+        <div class="crop-controls">
+
+            <button
+                type="button"
+                class="crop-control-btn"
+                id="cropZoomOut"
+            >
+                −
+            </button>
+
+            <button
+                type="button"
+                class="crop-control-btn crop-reset-btn"
+                id="cropReset"
+            >
+                RESET
+            </button>
+
+            <button
+                type="button"
+                class="crop-control-btn"
+                id="cropZoomIn"
+            >
+                +
+            </button>
+
+        </div>
+
+
+        <!-- ACTIONS -->
+
+        <div class="crop-modal-actions">
+
+            <button
+                type="button"
+                class="crop-cancel-btn"
+                id="cropCancelBtn"
+            >
+                CANCEL
+            </button>
+
+            <button
+                type="button"
+                class="crop-confirm-btn"
+                id="cropConfirmBtn"
+            >
+                CROP & CONTINUE
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const sellingPriceInput = document.getElementById("price");
+    const originalPriceInput = document.getElementById("orginalPrice");
+    const originalPriceError = document.getElementById("orginalPriceError");
+    const productForm = document.getElementById("productForm");
+
+    if (
+        !sellingPriceInput ||
+        !originalPriceInput ||
+        !originalPriceError ||
+        !productForm
+    ) {
+        console.error("Price validation elements were not found.");
+        return;
+    }
+
+    function validatePrices() {
+        const sellingPrice = Number(sellingPriceInput.value);
+        const originalPrice = Number(originalPriceInput.value);
+
+        let errorMessage = "";
+
+        if (
+            sellingPriceInput.value.trim() !== "" &&
+            originalPriceInput.value.trim() !== "" &&
+            Number.isFinite(sellingPrice) &&
+            Number.isFinite(originalPrice)
+        ) {
+            if (sellingPrice <= 0) {
+                errorMessage = "Selling price must be greater than zero.";
+            } else if (originalPrice <= sellingPrice) {
+                errorMessage =
+                    "Original price must be greater than the selling price.";
+            }
+        }
+
+        originalPriceError.textContent = errorMessage;
+        originalPriceError.style.display =
+            errorMessage ? "block" : "none";
+
+        originalPriceInput.setCustomValidity(errorMessage);
+
+        return errorMessage === "";
+    }
+
+    sellingPriceInput.addEventListener("input", validatePrices);
+    originalPriceInput.addEventListener("input", validatePrices);
+
+    productForm.addEventListener("submit", (event) => {
+        if (!validatePrices()) {
+            event.preventDefault();
+            originalPriceInput.reportValidity();
+            originalPriceInput.focus();
+        }
+    });
+});
+
+
+/* =========================================================
+   IMAGE CROPPING + RESIZING
+========================================================= */
+
+const imageInput =
+    document.getElementById("productImages");
+
+const imagePreview =
+    document.getElementById("imagePreview");
+
+const imageCropModal =
+    document.getElementById("imageCropModal");
+
+const cropImage =
+    document.getElementById("cropImage");
+
+const cropCloseBtn =
+    document.getElementById("cropCloseBtn");
+
+const cropCancelBtn =
+    document.getElementById("cropCancelBtn");
+
+const cropConfirmBtn =
+    document.getElementById("cropConfirmBtn");
+
+const cropZoomIn =
+    document.getElementById("cropZoomIn");
+
+const cropZoomOut =
+    document.getElementById("cropZoomOut");
+
+const cropReset =
+    document.getElementById("cropReset");
+
+
+let cropper = null;
+
+let selectedFiles = [];
+
+let croppedFiles = [];
+
+let currentFileIndex = 0;
+
+
+
+/* =========================================================
+   IMAGE SELECTION
+========================================================= */
+
+imageInput.addEventListener("change", function () {
+    const files = Array.from(this.files);
+
+    if (!files.length) return;
+
+    const MAX_IMAGES = 13;
+    const remainingSlots = MAX_IMAGES - croppedFiles.length;
+
+    if (files.length > remainingSlots) {
+        alert(
+            `You can select only ${remainingSlots} more image(s). Maximum is 13.`
+        );
+
+        imageInput.value = "";
+        updateImageInput();
+        return;
+    }
+
+    const validFiles = files.filter(file =>
+        ["image/jpeg", "image/png", "image/webp"].includes(file.type)
+    );
+
+    if (validFiles.length !== files.length) {
+        alert("Only JPG, PNG and WEBP images are allowed.");
+    }
+
+    selectedFiles = validFiles;
+    currentFileIndex = 0;
+
+    if (selectedFiles.length > 0) {
+        openCropperForFile(selectedFiles[currentFileIndex]);
+    } else {
+        updateImageInput();
+    }
+});
+
+
+
+/* =========================================================
+   OPEN CROPPER
+========================================================= */
+
+function openCropperForFile(file) {
+
+    const reader = new FileReader();
+
+
+    reader.onload = function (event) {
+
+        cropImage.src =
+            event.target.result;
+
+
+        imageCropModal.classList.add("active");
+
+
+        if (cropper) {
+
+            cropper.destroy();
+
+            cropper = null;
+
+        }
+
+
+        cropImage.onload = function () {
+
+            cropper = new Cropper(
+                cropImage,
+                {
+                    aspectRatio: 1,
+
+                    viewMode: 1,
+
+                    dragMode: "move",
+
+                    autoCropArea: 1,
+
+                    responsive: true,
+
+                    background: false,
+
+                    guides: true,
+
+                    center: true,
+
+                    highlight: false,
+
+                    movable: true,
+
+                    zoomable: true,
+
+                    rotatable: false,
+
+                    scalable: false
+                }
+            );
+
+        };
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* =========================================================
+   ZOOM IN
+========================================================= */
+
+cropZoomIn.addEventListener(
+    "click",
+    function () {
+
+        if (cropper) {
+
+            cropper.zoom(0.1);
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ZOOM OUT
+========================================================= */
+
+cropZoomOut.addEventListener(
+    "click",
+    function () {
+
+        if (cropper) {
+
+            cropper.zoom(-0.1);
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+cropReset.addEventListener(
+    "click",
+    function () {
+
+        if (cropper) {
+
+            cropper.reset();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CONFIRM CROP
+========================================================= */
+
+cropConfirmBtn.addEventListener(
+    "click",
+    function () {
+
+        if (!cropper) {
+            return;
+        }
+
+
+        cropper
+            .getCroppedCanvas({
+
+                width: 1200,
+
+                height: 1200,
+
+                imageSmoothingEnabled: true,
+
+                imageSmoothingQuality: "high"
+
+            })
+            .toBlob(
+                function (blob) {
+
+                    if (!blob) {
+
+                        alert(
+                            "Unable to process this image."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const originalFile =
+                        selectedFiles[currentFileIndex];
+
+
+                    const croppedFile =
+                        new File(
+                            [blob],
+                            getCroppedFileName(
+                                originalFile.name
+                            ),
+                            {
+                                type: "image/jpeg",
+                                lastModified: Date.now()
+                            }
+                        );
+
+
+                    croppedFiles.push(
+                        croppedFile
+                    );
+
+
+                    addImagePreview(
+                        croppedFile
+                    );
+
+
+                    closeCropper();
+
+
+                    currentFileIndex++;
+
+
+                    if (
+                        currentFileIndex <
+                        selectedFiles.length
+                    ) {
+
+                        setTimeout(
+                            function () {
+
+                                openCropperForFile(
+                                    selectedFiles[
+                                        currentFileIndex
+                                    ]
+                                );
+
+                            },
+                            250
+                        );
+
+                    }
+                    else {
+
+                        updateImageInput();
+
+                    }
+
+                },
+                "image/jpeg",
+                0.92
+            );
+
+    }
+);
+
+
+/* =========================================================
+   FILE NAME
+========================================================= */
+
+function getCroppedFileName(fileName) {
+
+    const nameWithoutExtension =
+        fileName
+            .replace(/\.[^/.]+$/, "");
+
+    return `${nameWithoutExtension}-cropped.jpg`;
+
+}
+
+
+/* =========================================================
+   PREVIEW
+========================================================= */
+
+
+
+
+
+
+function addImagePreview(file) {
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "preview-item zoom-image-container";
+
+        const image = document.createElement("img");
+        image.src = event.target.result;
+        image.alt = file.name;
+        image.className = "zoomable-image";
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-image-btn";
+        removeButton.textContent = "\u00D7";
+        removeButton.setAttribute("aria-label", `Remove ${file.name}`);
+
+        removeButton.addEventListener("click", function (event) {
+            event.preventDefault();
+            console.log("ADD PRODUCT BUTTON CLICKED");
+            event.stopPropagation();
+
+            const index = croppedFiles.indexOf(file);
+
+            if (index !== -1) {
+                croppedFiles.splice(index, 1);
+            }
+
+            imageContainer.remove();
+            updateImageInput();
+        });
+
+        imageContainer.appendChild(image);
+        imageContainer.appendChild(removeButton);
+        imagePreview.appendChild(imageContainer);
+    };
+
+    reader.readAsDataURL(file);
+}
+
+
+
+
+
+
+
+
+/* =========================================================
+   UPDATE FILE INPUT
+========================================================= */
+
+function updateImageInput() {
+
+    const dataTransfer =
+        new DataTransfer();
+
+
+    croppedFiles.forEach(file => {
+
+        dataTransfer.items.add(file);
+
+    });
+
+
+    imageInput.files =
+        dataTransfer.files;
+
+}
+
+
+/* =========================================================
+   CLOSE CROPPER
+========================================================= */
+
+function closeCropper() {
+
+    imageCropModal.classList.remove(
+        "active"
+    );
+
+
+    if (cropper) {
+
+        cropper.destroy();
+
+        cropper = null;
+
+    }
+
+
+    cropImage.src = "";
+
+}
+
+
+/* =========================================================
+   CANCEL
+========================================================= */
+
+cropCancelBtn.addEventListener(
+    "click",
+    function () {
+
+        closeCropper();
+
+        selectedFiles = [];
+
+        croppedFiles = [];
+
+        currentFileIndex = 0;
+
+        imageInput.value = "";
+
+        imagePreview.innerHTML = "";
+
+    }
+);
+
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+cropCloseBtn.addEventListener(
+    "click",
+    function () {
+
+        cropCancelBtn.click();
+
+    }
+);
+
+
+/* =========================================================
+   CLICK OUTSIDE MODAL
+========================================================= */
+
+imageCropModal.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target ===
+            imageCropModal
+        ) {
+
+            cropCancelBtn.click();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape" &&
+            imageCropModal.classList.contains("active")
+        ) {
+
+            cropCancelBtn.click();
+
+        }
+
+    }
+);
+
+
+
+
+
+/* =========================================================
+   LOGOUT MODAL
+========================================================= */
+
+const logoutBtn =
+    document.getElementById("adminLogoutBtn");
+
+const logoutModal =
+    document.getElementById("logoutModal");
+
+const cancelLogout =
+    document.getElementById("cancelLogout");
+
+
+logoutBtn.addEventListener("click", function () {
+
+    logoutModal.classList.add("show");
+
+});
+
+
+cancelLogout.addEventListener("click", function () {
+
+    logoutModal.classList.remove("show");
+
+});
+
+
+logoutModal.addEventListener("click", function (event) {
+
+    if (event.target === logoutModal) {
+
+        logoutModal.classList.remove("show");
+
+    }
+
+});
+
+
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+const brandSelect =
+    document.getElementById("brandSelect");
+
+const otherBrand =
+    document.getElementById("otherBrand");
+
+const brandInput =
+    document.getElementById("brand");
+
+
+function handleBrandChange() {
+
+    if (brandSelect.value === "OTHER") {
+
+        otherBrand.style.display = "block";
+
+        brandInput.value = "";
+
+        otherBrand.focus();
+
+    } else {
+
+        otherBrand.style.display = "none";
+
+        otherBrand.value = "";
+
+        brandInput.value = "ZEITELLE";
+
+    }
+
+}
+
+
+
+
+brandSelect.addEventListener("change", handleBrandChange);
+
+
+otherBrand.addEventListener("input", function () {
+
+    brandInput.value =
+        this.value.trim();
+
+});
+
+
+
+
+
+
+/* =================================================
+   WATER RESISTANCE
+================================================= */
+
+const waterResistanceSelect =
+    document.getElementById("waterResistanceSelect");
+
+const customWaterResistance =
+    document.getElementById("customWaterResistance");
+
+const waterResistanceInput =
+    document.getElementById("waterResistance");
+
+waterResistanceSelect.addEventListener("change", function () {
+    if (this.value === "custom") {
+        customWaterResistance.style.display = "block";
+        customWaterResistance.value = "";
+        waterResistanceInput.value = "";
+        customWaterResistance.focus();
+    } else {
+        customWaterResistance.style.display = "none";
+        customWaterResistance.value = "";
+        waterResistanceInput.value = this.value;
+    }
+});
+
+customWaterResistance.addEventListener("input", function () {
+    waterResistanceInput.value = this.value.trim();
+});
+
+
+
+
+
+/* =========================================================
+   WARRANTY PERIOD
+========================================================= */
+
+const warrantyPeriodSelect =
+    document.getElementById("warrantyPeriodSelect");
+
+const customWarrantyPeriod =
+    document.getElementById("customWarrantyPeriod");
+
+const warrantyPeriodInput =
+    document.getElementById("warrantyPeriod");
+
+
+warrantyPeriodSelect.addEventListener("change", function () {
+
+    if (this.value === "custom") {
+
+        customWarrantyPeriod.style.display = "block";
+
+        customWarrantyPeriod.value = "";
+
+        warrantyPeriodInput.value = "";
+
+        customWarrantyPeriod.focus();
+
+    } else {
+
+        customWarrantyPeriod.style.display = "none";
+
+        customWarrantyPeriod.value = "";
+
+        warrantyPeriodInput.value =
+            this.value;
+
+    }
+
+});
+
+
+customWarrantyPeriod.addEventListener("input", function () {
+
+    warrantyPeriodInput.value =
+        this.value.trim();
+
+});
+
+
+
+
+/* =========================================================
+   MULTIPLE CASE DIAMETERS
+========================================================= */
+
+const diameterOptions =
+    document.getElementById("diameterOptions");
+
+const customDiameter =
+    document.getElementById("customDiameter");
+
+const addCustomDiameter =
+    document.getElementById("addCustomDiameter");
+
+const selectedDiameters =
+    document.getElementById("selectedDiameters");
+
+const diameterError =
+    document.getElementById("diameterError");
+
+
+function getDiameterCheckboxes() {
+    return Array.from(
+        diameterOptions.querySelectorAll(
+            'input[name="caseDiameters"]'
+        )
+    );
+}
+
+
+
+/* =========================================================
+   STOCK FOR EACH CASE DIAMETER
+========================================================= */
+
+const variantStockContainer =
+    document.getElementById("variantStockContainer");
+
+const variantStockError =
+    document.getElementById("variantStockError");
+
+
+
+function renderVariantStockInputs() {
+    const container = document.getElementById("variantStockContainer");
+
+    if (!container) {
+        console.error("variantStockContainer not found");
+        return;
+    }
+
+    const selectedDiametersList = getDiameterCheckboxes()
+        .filter(input => input.checked)
+        .map(input => Number(input.value))
+        .sort((a, b) => a - b);
+
+    // Preserve values already entered by the user
+    const previousValues = {};
+
+    container.querySelectorAll("input[name^='variantStock[']")
+        .forEach(input => {
+            const match = input.name.match(/variantStock\[(\d+(?:\.\d+)?)\]/);
+
+            if (match) {
+                previousValues[match[1]] = input.value;
+            }
+        });
+
+    container.replaceChildren();
+
+    if (selectedDiametersList.length === 0) {
+        const message = document.createElement("p");
+        message.className = "no-diameters";
+        message.textContent = "Select case diameters above to enter stock.";
+
+        container.appendChild(message);
+        return;
+    }
+
+    selectedDiametersList.forEach(diameter => {
+        const row = document.createElement("div");
+        row.className = "variant-stock-row";
+
+        const label = document.createElement("label");
+        label.textContent = `${diameter} mm STOCK QUANTITY`;
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.name = `variantStock[${diameter}]`;
+        input.min = "0";
+        input.step = "1";
+        input.required = true;
+        input.placeholder = "Enter available quantity";
+        input.value = previousValues[String(diameter)] ?? "0";
+
+        label.htmlFor = `variantStock-${diameter}`;
+        input.id = `variantStock-${diameter}`;
+
+        row.append(label, input);
+        container.appendChild(row);
+    });
+}
+
+
+
+
+
+
+
+function renderSelectedDiameters() {
+    const selected = getDiameterCheckboxes()
+        .filter(input => input.checked)
+        .map(input => Number(input.value))
+        .sort((a, b) => a - b);
+
+    selectedDiameters.replaceChildren();
+
+    if (selected.length === 0) {
+        const message = document.createElement("span");
+        message.className = "no-diameters";
+        message.textContent = "Select case diameters above to enter stock.";
+
+        selectedDiameters.appendChild(message);
+
+        // Refresh stock section when no diameters are selected
+        renderVariantStockInputs();
+        return;
+    }
+
+    selected.forEach(diameter => {
+        const chip = document.createElement("span");
+        chip.className = "diameter-chip";
+
+        const label = document.createElement("span");
+        label.textContent = `${diameter} mm`;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+
+        removeButton.setAttribute(
+            "aria-label",
+            `Remove ${diameter} mm`
+        );
+
+        removeButton.addEventListener("click", () => {
+            const checkbox = getDiameterCheckboxes().find(
+                input => Number(input.value) === diameter
+            );
+
+            if (checkbox) {
+                checkbox.checked = false;
+                renderSelectedDiameters();
+            }
+        });
+
+        chip.append(label, removeButton);
+        selectedDiameters.appendChild(chip);
+    });
+
+    // IMPORTANT: Generate quantity inputs for selected diameters
+    renderVariantStockInputs();
+}
+
+
+
+
+
+
+
+
+
+
+
+function addCustomCaseDiameter() {
+
+    const rawValue = customDiameter.value.trim();
+    const diameter = Number(rawValue);
+
+    if (
+        rawValue === "" ||
+        !Number.isInteger(diameter) ||
+        diameter < 1 ||
+        diameter > 100
+    ) {
+        diameterError.textContent =
+            "Enter a whole number between 1 and 100 mm.";
+        diameterError.classList.add("show");
+        return;
+    }
+
+    let checkbox = getDiameterCheckboxes().find(
+        input => Number(input.value) === diameter
+    );
+
+    if (!checkbox) {
+
+        const label = document.createElement("label");
+        label.className = "diameter-option";
+
+        checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.name = "caseDiameters";
+        checkbox.value = String(diameter);
+
+        const text = document.createElement("span");
+        text.textContent = `${diameter} mm`;
+
+        label.append(checkbox, text);
+        diameterOptions.appendChild(label);
+
+    }
+
+    checkbox.checked = true;
+
+    customDiameter.value = "";
+    diameterError.textContent = "";
+    diameterError.classList.remove("show");
+
+    renderSelectedDiameters();
+
+}
+
+
+diameterOptions.addEventListener("change", event => {
+
+    if (event.target.matches('input[name="caseDiameters"]')) {
+        diameterError.textContent = "";
+        diameterError.classList.remove("show");
+        renderSelectedDiameters();
+    }
+
+});
+
+
+addCustomDiameter.addEventListener(
+    "click",
+    addCustomCaseDiameter
+);
+
+
+customDiameter.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        event.preventDefault();
+        addCustomCaseDiameter();
+    }
+
+});
+
+
+renderSelectedDiameters();
+
+
+
+
+
+
+
+/* =========================================================
+   FORM VALIDATION
+========================================================= */
+
+const productForm =
+    document.getElementById("productForm");
+
+    console.log("Product form found:", productForm);
+
+productForm.addEventListener("submit", function (event) {
+    console.log("ADD PRODUCT BUTTON CLICKED");
+
+    // Keep your existing validation code here.
+});
+
+
+productForm.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+
+    let isValid = true;
+
+
+    /* ---------------------------------------------
+       GET VALUES
+    --------------------------------------------- */
+
+    const productName =
+        document.getElementById("productName");
+
+    const categorySelect =
+        document.getElementById("categorySelect");
+
+    const price =
+        document.getElementById("price");
+
+    const stock =
+        document.getElementById("stock");
+
+    const description =
+        document.getElementById("description");
+
+    const gender = document.getElementById("gender")
+
+    /* ---------------------------------------------
+       CLEAR PREVIOUS ERRORS
+    --------------------------------------------- */
+
+    document
+        .querySelectorAll(".validation-message")
+        .forEach(error => {
+
+            error.classList.remove("show");
+            error.textContent = "";
+
+        });
+
+
+    document
+        .querySelectorAll(".input-error")
+        .forEach(input => {
+
+            input.classList.remove("input-error");
+
+        });
+
+
+
+    /* =================================================
+       PRODUCT NAME
+    ================================================= */
+
+    if (productName.value.trim() === "") {
+
+        showError(
+            productName,
+            "Please enter the product name."
+        );
+
+        isValid = false;
+
+    }
+    else if (productName.value.trim().length < 2) {
+
+        showError(
+            productName,
+            "Product name must contain at least 2 characters."
+        );
+
+        isValid = false;
+
+    }
+
+
+
+    /* =================================================
+       BRAND
+    ================================================= */
+
+    if (brandSelect.value === "OTHER") {
+
+        if (otherBrand.value.trim() === "") {
+
+            showError(
+                otherBrand,
+                "Please enter the brand name."
+            );
+
+            isValid = false;
+
+        }
+        else if (otherBrand.value.trim().length < 2) {
+
+            showError(
+                otherBrand,
+                "Brand name must contain at least 2 characters."
+            );
+
+            isValid = false;
+
+        }
+        else {
+
+            brandInput.value =
+                otherBrand.value.trim();
+
+        }
+
+    }
+    else {
+
+        brandInput.value = "ZEITELLE";
+
+    }
+
+
+
+
+
+
+    /* =================================================
+   CASE DIAMETERS VALIDATION
+================================================= */
+
+const selectedCaseDiameters = getDiameterCheckboxes()
+    .filter(input => input.checked)
+    .map(input => Number(input.value));
+
+if (selectedCaseDiameters.length === 0) {
+    diameterError.textContent =
+        "Please select at least one case diameter.";
+
+    diameterError.classList.add("show");
+
+    diameterOptions.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    isValid = false;
+} else {
+    diameterError.textContent = "";
+    diameterError.classList.remove("show");
+}
+
+
+
+
+
+
+
+    /* =================================================
+       CATEGORY
+    ================================================= */
+
+if (!categorySelect.value) {
+
+    showError(
+        categorySelect,
+        "Please select a category."
+    );
+
+    isValid = false;
+
+}
+
+
+/* =================================================
+   GENDER
+================================================= */
+
+if (gender.value === "") {
+
+    showError(
+        gender,
+        "Please select a gender."
+    );
+
+    isValid = false;
+
+}
+
+
+
+
+
+
+
+
+/* =================================================
+   WATER RESISTANCE
+================================================= */
+
+
+const waterResistanceValue = Number(waterResistanceInput.value);
+
+if (waterResistanceInput.value.trim() === "") {
+    showError(
+        waterResistanceSelect,
+        "Please select or enter water resistance."
+    );
+    isValid = false;
+} else if (
+    !Number.isFinite(waterResistanceValue) ||
+    waterResistanceValue <= 0 ||
+    waterResistanceValue > 10000
+) {
+    showError(
+        waterResistanceSelect,
+        "Water resistance must be between 1 and 10000 meters."
+    );
+    isValid = false;
+}
+
+
+/* =================================================
+   WARRANTY PERIOD
+================================================= */
+
+if (warrantyPeriodInput.value.trim() === "") {
+
+    showError(
+        warrantyPeriodSelect,
+        "Please select or enter a warranty period."
+    );
+
+    isValid = false;
+
+}
+
+
+    /* =================================================
+       PRICE
+    ================================================= */
+
+    const priceValue =
+        Number(price.value);
+
+
+    if (price.value === "") {
+
+        showError(
+            price,
+            "Please enter the product price."
+        );
+
+        isValid = false;
+
+    }
+
+    else if (priceValue <= 0) {
+
+        showError(
+            price,
+            "Price must be greater than 0."
+        );
+
+        isValid = false;
+
+    }
+
+    else if (!Number.isFinite(priceValue)) {
+
+        showError(
+            price,
+            "Please enter a valid price."
+        );
+
+        isValid = false;
+
+    }
+
+
+
+/* =================================================
+   ORIGINAL PRICE
+================================================= */
+
+const originalPrice =
+    document.getElementById("orginalPrice");
+
+const originalPriceValue =
+    originalPrice.value.trim() === ""
+        ? null
+        : Number(originalPrice.value);
+
+if (originalPriceValue !== null) {
+
+    if (
+        !Number.isFinite(originalPriceValue) ||
+        originalPriceValue <= 0
+    ) {
+
+        showError(
+            originalPrice,
+            "Original price must be greater than 0."
+        );
+
+        isValid = false;
+
+    }
+
+    else if (
+        Number.isFinite(priceValue) &&
+        priceValue > 0 &&
+        originalPriceValue <= priceValue
+    ) {
+
+        showError(
+            originalPrice,
+            "Original price must be greater than the selling price."
+        );
+
+        isValid = false;
+
+    }
+
+}
+
+
+
+
+
+/* =================================================
+   STOCK BY CASE DIAMETER VALIDATION
+================================================= */
+
+const variantStockInputs =
+    variantStockContainer.querySelectorAll(
+        'input[name^="variantStock["]'
+    );
+
+if (variantStockInputs.length === 0) {
+
+    variantStockError.textContent =
+        "Please select at least one case diameter.";
+
+    variantStockError.classList.add("show");
+
+    isValid = false;
+
+} else {
+
+    variantStockError.textContent = "";
+    variantStockError.classList.remove("show");
+
+    variantStockInputs.forEach(input => {
+
+        const quantity = Number(input.value);
+
+        if (input.value.trim() === "") {
+
+            showError(
+                input,
+                "Please enter the stock quantity."
+            );
+
+            isValid = false;
+
+        } else if (
+            !Number.isInteger(quantity) ||
+            quantity < 0
+        ) {
+
+            showError(
+                input,
+                "Stock must be a non-negative whole number."
+            );
+
+            isValid = false;
+
+        }
+
+    });
+}
+
+
+
+
+    /* =================================================
+       DESCRIPTION
+    ================================================= */
+
+    if (description.value.trim() === "") {
+
+        showError(
+            description,
+            "Please enter a product description."
+        );
+
+        isValid = false;
+
+    }
+
+    else if (
+        description.value.trim().length < 10
+    ) {
+
+        showError(
+            description,
+            "Description must contain at least 10 characters."
+        );
+
+        isValid = false;
+
+    }
+
+
+
+    /* =================================================
+       FINAL RESULT
+    ================================================= */
+
+
+
+/* =========================================================
+   FINAL RESULT
+========================================================= */
+
+if (isValid) {
+    console.log("All validations passed. Submitting form...");
+    productForm.submit();
+} else {
+    console.error("Form submission blocked. Check these fields:");
+
+    console.table(
+        [...productForm.querySelectorAll(".input-error")].map(input => ({
+            field: input.name || input.id,
+            value: input.value,
+            message:
+                input.parentElement.querySelector(".validation-message")
+                    ?.textContent?.trim() || "Validation failed"
+        }))
+    );
+
+    console.log(
+        "Visible validation messages:",
+        [...productForm.querySelectorAll(".validation-message.show")]
+            .map(element => element.textContent.trim())
+            .filter(Boolean)
+    );
+}
+
+}); // IMPORTANT: closes the submit event listener
+
+/* =========================================================
+   SHOW ERROR
+========================================================= */
+
+function showError(input, message) {
+    input.classList.add("input-error");
+
+    let errorElement;
+
+    if (input.id === "waterResistanceSelect") {
+        errorElement = document.getElementById("waterResistanceError");
+    } else if (input.id === "warrantyPeriodSelect") {
+        errorElement = document.getElementById("warrantyError");
+    } else if (input.id === "categorySelect") {
+        errorElement = document.getElementById("categoryError");
+    } else {
+        errorElement =
+            input.parentElement.querySelector(".validation-message");
+    }
+
+    if (!errorElement) {
+        errorElement = document.createElement("div");
+        errorElement.className = "validation-message";
+        input.parentElement.appendChild(errorElement);
+    }
+
+    errorElement.textContent = message;
+    errorElement.classList.add("show");
+
+    setTimeout(() => {
+        errorElement.classList.remove("show");
+        input.classList.remove("input-error");
+    }, 3000);
+}
+
+
+
+
+/* =========================================================
+   SHOW ERROR
+========================================================= */
+
+
+
+function showError(input, message) {
+
+    input.classList.add("input-error");
+
+    let errorElement;
+
+    if (input.id === "waterResistanceSelect") {
+
+        errorElement = document.getElementById(
+            "waterResistanceError"
+        );
+
+    }else if(input.id === "warrantyPeriodSelect") {
+
+    errorElement = document.getElementById(
+        "warrantyError"
+    );
+
+
+
+    }else if (input.id === "categorySelect") {
+
+        errorElement = document.getElementById(
+            "categoryError"
+        );
+
+    } else {
+
+        errorElement =
+            input.parentElement.querySelector(
+                ".validation-message"
+            );
+
+    }
+
+    if (!errorElement) {
+
+        errorElement = document.createElement("div");
+        errorElement.className = "validation-message";
+        input.parentElement.appendChild(errorElement);
+
+    }
+
+    errorElement.textContent = message;
+    errorElement.classList.add("show");
+
+    setTimeout(() => {
+
+        errorElement.classList.remove("show");
+        input.classList.remove("input-error");
+
+    }, 3000);
+
+}
+
+
+
+
+
+/* =========================================================
+   REMOVE ERROR WHILE TYPING
+========================================================= */
+
+document
+    .querySelectorAll(
+        "input, textarea, select"
+    )
+    .forEach(input => {
+
+        input.addEventListener(
+            "input",
+            function () {
+
+                this.classList.remove(
+                    "input-error"
+                );
+
+            }
+        );
+
+
+        input.addEventListener(
+            "change",
+            function () {
+
+                this.classList.remove(
+                    "input-error"
+                );
+
+            }
+        );
+
+    });
+    
+
+</script>
+
+
+
+
+</body>
+
+</html>

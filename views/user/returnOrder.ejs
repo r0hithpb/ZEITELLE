@@ -1,0 +1,793 @@
+<%
+    const isItemReturn = itemIndex !== null && itemIndex !== undefined;
+    const formAction = isItemReturn
+        ? `/orders/${order._id}/items/${itemIndex}/return`
+        : `/orders/${order._id}/return`;
+
+    const address = order.deliveryAddress || {};
+%>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Return Order | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f6f1;
+            color: #302c24;
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            background: #fff;
+            border-bottom: 1px solid #e9e3d8;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            letter-spacing: 5px;
+            color: #806400;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: #806400;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: #817b70;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e9e3d8;
+            padding: 30px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            margin-bottom: 22px;
+            font-weight: 500;
+        }
+
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 13px;
+            color: #777064;
+            margin-bottom: 20px;
+        }
+
+        .product {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-top: 20px;
+            border-top: 1px solid #eee9e0;
+        }
+
+        .product img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            background: #f5f2ec;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .product-details {
+            color: #817b70;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .field-group {
+            margin-bottom: 24px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .required {
+            color: #b33b2e;
+        }
+
+        select,
+        textarea,
+        input {
+            width: 100%;
+            border: 1px solid #dcd5c8;
+            background: #fff;
+            padding: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            color: #302c24;
+            outline: none;
+            border-radius: 0;
+        }
+
+        select:focus,
+        textarea:focus,
+        input:focus {
+            border-color: #806400;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .field-error {
+            display: none;
+            color: #b33b2e;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .input-error {
+            border-color: #b33b2e;
+        }
+
+        .char-count {
+            display: block;
+            text-align: right;
+            color: #8b857a;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .info-note {
+            background: #f8f5ed;
+            border-left: 3px solid #806400;
+            padding: 15px;
+            color: #746b58;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: 1px solid #806400;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #806400;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #665000;
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: #806400;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f5ed;
+        }
+
+        .confirmation {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .confirmation-box {
+            background: #fff;
+            max-width: 440px;
+            width: 100%;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .confirmation-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .confirmation-box p {
+            color: #817b70;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 600px) {
+            .page-header {
+                padding: 18px 5%;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            .button-row .btn {
+                width: 100%;
+            }
+        }
+
+
+        .refund-choice {
+            border: 1px solid #e7e2d9;
+            padding: 16px 18px;
+            margin-bottom: 18px;
+        }
+
+        .refund-option {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 10px 0;
+            cursor: pointer;
+        }
+
+        .refund-option small {
+            display: block;
+            margin-top: 3px;
+            color: #7b746a;
+            font-size: 12px;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <a href="/" class="brand">ZEITELLE</a>
+
+        <a href="/orders/<%= order._id %>" class="back-link">
+            BACK TO ORDER
+        </a>
+    </header>
+
+    <main class="container">
+
+        <h1 class="page-title">Request a Return</h1>
+
+        <p class="page-subtitle">
+            We're sorry that your purchase didn't meet your expectations.
+            Please provide the reason for your return request.
+        </p>
+
+        <section class="card">
+
+            <h2 class="section-title">Order Information</h2>
+
+            <div class="order-info">
+                <span>
+                    Order ID:
+                    <strong><%= order.orderId %></strong>
+                </span>
+
+                <span>
+                    Status:
+                    <strong><%= order.orderStatus %></strong>
+                </span>
+            </div>
+
+            <% if (isItemReturn && item) { %>
+
+                <div class="product">
+                    <img
+                        src="<%= item.image || '/images/placeholder.png' %>"
+                        alt="<%= item.productName %>"
+                    >
+
+                    <div>
+                        <h3 class="product-name">
+                            <%= item.productName %>
+                        </h3>
+
+                        <p class="product-details">
+                            Size: <%= item.size %> mm<br>
+                            Quantity: <%= item.quantity %><br>
+                            Price: ₹<%= Number(item.price).toLocaleString("en-IN") %>
+                        </p>
+                    </div>
+                </div>
+
+            <% } else { %>
+
+                <% order.items.forEach(orderItem => { %>
+
+                    <% if (orderItem.status !== "CANCELLED") { %>
+
+                        <div class="product">
+                            <img
+                                src="<%= orderItem.image || '/images/placeholder.png' %>"
+                                alt="<%= orderItem.productName %>"
+                            >
+
+                            <div>
+                                <h3 class="product-name">
+                                    <%= orderItem.productName %>
+                                </h3>
+
+                                <p class="product-details">
+                                    Size: <%= orderItem.size %> mm<br>
+                                    Quantity: <%= orderItem.quantity %><br>
+                                    Price: ₹<%= Number(orderItem.price).toLocaleString("en-IN") %>
+                                </p>
+                            </div>
+                        </div>
+
+                    <% } %>
+
+                <% }) %>
+
+            <% } %>
+
+        </section>
+
+
+        <form
+            id="returnForm"
+            action="<%= formAction %>"
+            method="POST"
+            novalidate
+        >
+
+            <section class="card">
+
+                <h2 class="section-title">Return Details</h2>
+
+                <div class="field-group">
+
+                    <label for="reason" class="field-label">
+                        Reason for Return <span class="required">*</span>
+                    </label>
+
+                    <select id="reason" name="reason" required>
+                        <option value="">Select a return reason</option>
+
+                        <% returnReasons.forEach(reason => { %>
+                            <option value="<%= reason %>">
+                                <%= reason %>
+                            </option>
+                        <% }) %>
+                    </select>
+
+                    <span class="field-error" id="reasonError">
+                        Please select a return reason.
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="field-group"
+                    id="otherReasonGroup"
+                    style="display: none;"
+                >
+
+                    <label for="otherReason" class="field-label">
+                        Please Specify Your Reason
+                        <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        id="otherReason"
+                        name="otherReason"
+                        maxlength="500"
+                        placeholder="Please explain why you want to return this product..."
+                    ></textarea>
+
+                    <span class="field-error" id="otherReasonError">
+                        Please specify your return reason.
+                    </span>
+
+                    <span class="char-count" id="otherReasonCount">
+                        0 / 500
+                    </span>
+
+                </div>
+
+
+                <div class="field-group">
+
+                    <label for="description" class="field-label">
+                        Additional Description
+                        <span style="font-weight: 400; color: #8b857a;">
+                            (Optional)
+                        </span>
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        maxlength="500"
+                        placeholder="Add any additional information about your return..."
+                    ></textarea>
+
+                    <span class="field-error" id="descriptionError">
+                        Description cannot exceed 500 characters.
+                    </span>
+
+                    <span class="char-count" id="descriptionCount">
+                        0 / 500
+                    </span>
+
+                </div>
+
+                <div class="info-note">
+                    Once your return is approved, the refund is credited to your ZEITELLE Wallet.
+                </div>
+
+
+
+                <div class="info-note">
+                    Your return request will be submitted for review.
+                    Submitting a request does not mean that the return has
+                    already been approved or that a refund has been issued.
+                </div>
+
+                <div class="button-row">
+
+                    <a
+                        href="/orders/<%= order._id %>"
+                        class="btn btn-secondary"
+                    >
+                        GO BACK
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="reviewButton"
+                    >
+                        REVIEW RETURN REQUEST
+                    </button>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </main>
+
+
+    <!-- CONFIRMATION POPUP -->
+
+    <div class="confirmation" id="confirmation">
+
+        <div class="confirmation-box">
+
+            <h2>Confirm Return Request</h2>
+
+            <p>
+                Are you sure you want to submit this return request?
+                Please make sure your reason and details are correct.
+            </p>
+
+            <div class="confirmation-buttons">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="goBackButton"
+                >
+                    REVIEW AGAIN
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    id="confirmSubmitButton"
+                >
+                    CONFIRM RETURN
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+        const returnForm = document.getElementById("returnForm");
+
+        const reasonSelect = document.getElementById("reason");
+
+        const otherReasonGroup =
+            document.getElementById("otherReasonGroup");
+
+        const otherReasonInput =
+            document.getElementById("otherReason");
+
+        const descriptionInput =
+            document.getElementById("description");
+
+        const confirmation =
+            document.getElementById("confirmation");
+
+
+        // SHOW OR HIDE OTHER REASON FIELD
+
+        function toggleOtherReason() {
+
+            if (reasonSelect.value === "Other") {
+
+                otherReasonGroup.style.display = "block";
+                otherReasonInput.required = true;
+
+            } else {
+
+                otherReasonGroup.style.display = "none";
+                otherReasonInput.required = false;
+                otherReasonInput.value = "";
+
+                clearError(otherReasonInput, "otherReasonError");
+                updateCount(otherReasonInput, "otherReasonCount");
+
+            }
+        }
+
+
+        reasonSelect.addEventListener("change", toggleOtherReason);
+
+
+        // CHARACTER COUNTERS
+
+        function updateCount(input, counterId) {
+
+            document.getElementById(counterId).textContent =
+                `${input.value.length} / 500`;
+
+        }
+
+        otherReasonInput.addEventListener("input", () => {
+            updateCount(otherReasonInput, "otherReasonCount");
+            clearError(otherReasonInput, "otherReasonError");
+        });
+
+        descriptionInput.addEventListener("input", () => {
+            updateCount(descriptionInput, "descriptionCount");
+            clearError(descriptionInput, "descriptionError");
+        });
+
+
+        // ERROR HELPERS
+
+        function showError(input, errorId) {
+
+            input.classList.add("input-error");
+
+            document.getElementById(errorId).style.display = "block";
+
+        }
+
+        function clearError(input, errorId) {
+
+            input.classList.remove("input-error");
+
+            document.getElementById(errorId).style.display = "none";
+
+        }
+
+
+        // FORM VALIDATION
+
+        function validateReturnForm() {
+
+            let isValid = true;
+
+            const reason = reasonSelect.value.trim();
+
+            const otherReason = otherReasonInput.value.trim();
+
+            const description = descriptionInput.value.trim();
+
+
+            clearError(reasonSelect, "reasonError");
+            clearError(otherReasonInput, "otherReasonError");
+            clearError(descriptionInput, "descriptionError");
+
+
+            // Mandatory reason
+
+            if (!reason) {
+
+                showError(reasonSelect, "reasonError");
+                isValid = false;
+
+            }
+
+
+            // Mandatory explanation when Other is selected
+
+            if (reason === "Other" && !otherReason) {
+
+                showError(otherReasonInput, "otherReasonError");
+                isValid = false;
+
+            }
+
+
+            // Maximum length validation
+
+            if (otherReason.length > 500) {
+
+                showError(otherReasonInput, "otherReasonError");
+                isValid = false;
+
+            }
+
+            if (description.length > 500) {
+
+                showError(descriptionInput, "descriptionError");
+                isValid = false;
+
+            }
+
+
+            return isValid;
+
+        }
+
+
+        // REVIEW BUTTON
+
+        document.getElementById("reviewButton").addEventListener(
+            "click",
+            () => {
+
+                if (!validateReturnForm()) {
+                    return;
+                }
+
+                confirmation.style.display = "flex";
+
+            }
+        );
+
+
+        // CLOSE CONFIRMATION
+
+        document.getElementById("goBackButton").addEventListener(
+            "click",
+            () => {
+
+                confirmation.style.display = "none";
+
+            }
+        );
+
+
+        // FINAL SUBMISSION
+
+        document.getElementById("confirmSubmitButton").addEventListener(
+            "click",
+            () => {
+
+                if (!validateReturnForm()) {
+                    confirmation.style.display = "none";
+                    return;
+                }
+
+                const confirmButton = document.getElementById("confirmSubmitButton");
+
+                confirmButton.disabled = true;
+                confirmButton.textContent = "SUBMITTING...";
+
+                returnForm.submit();
+
+            }
+        );
+
+
+        // CLEAR ERRORS WHILE SELECTING OR TYPING
+
+        reasonSelect.addEventListener("change", () => {
+            clearError(reasonSelect, "reasonError");
+        });
+
+
+        toggleOtherReason();
+
+    </script>
+
+</body>
+</html>

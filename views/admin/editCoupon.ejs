@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Coupon | ZEITELLE Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/adminOffers.css">
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-name">ZEITELLE</span>
+            <span class="brand-caption">ADMINISTRATION</span>
+        </div>
+
+        <div class="sidebar-label">MANAGEMENT</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/admin/dashboard" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a href="/admin/orders" class="nav-link">
+                <span class="nav-icon">▤</span>
+                Orders
+            </a>
+
+            <a href="/admin/users" class="nav-link">
+                <span class="nav-icon">♙</span>
+                Customers
+            </a>
+
+            <a href="/admin/products" class="nav-link">
+                <span class="nav-icon">◈</span>
+                Inventory
+            </a>
+
+            <a href="/admin/categories" class="nav-link">
+                <span class="nav-icon">▦</span>
+                Categories
+            </a>
+
+            <a href="/admin/coupons" class="nav-link active">
+                <span class="nav-icon">%</span>
+                Coupons
+            </a>
+
+            <a href="/admin/offers" class="nav-link">
+                <span class="nav-icon">✧</span>
+                Offers
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                TIMELESS ELEGANCE<br>
+                EXCEPTIONAL CRAFT
+            </div>
+
+            <a href="/admin/logout" class="logout-link">
+                ↗ &nbsp; Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Administration / Coupons / Edit Coupon
+                </div>
+
+                <div class="topbar-title">
+                    Edit Coupon
+                </div>
+            </div>
+
+            <div class="admin-chip">
+                <span class="admin-dot"></span>
+                Administrator
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">COUPON MANAGEMENT</p>
+
+                    <h1>Edit Coupon</h1>
+
+                    <p class="page-description">
+                        Update the details, discount configuration and validity
+                        of this promotional coupon.
+                    </p>
+                </div>
+
+                <a href="/admin/coupons" class="secondary-button">
+                    ← Back to Coupons
+                </a>
+
+            </div>
+
+
+            <!-- SERVER NOTICE -->
+            <% if (message) { %>
+                <div class="notice <%= messageType === 'success' ? 'notice-success' : 'notice-error' %>" id="couponNotice">
+                    <%= message %>
+                </div>
+            <% } %>
+
+
+            <!-- COUPON FORM -->
+            <div class="panel coupon-form-panel">
+
+                <div class="coupon-form-heading">
+
+                    <div>
+                        <p class="eyebrow">COUPON DETAILS</p>
+
+                        <h2>
+                            Update <%= coupon.code %>
+                        </h2>
+                    </div>
+
+                    <span class="heading-symbol">✧</span>
+
+                </div>
+
+
+                    <form
+                        action="/admin/coupons/edit/<%= coupon._id %>"
+                        method="POST"
+                        id="editCouponForm"
+                        data-used-count="<%= coupon.usedCount || 0 %>"
+                        novalidate
+                    >
+
+                    <!-- SECTION 01: BASIC INFORMATION -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="section-number">01</span>
+
+                            <div>
+                                <h3>Basic Information</h3>
+
+                                <p>
+                                    Update the coupon code and its description.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="code">
+                                    Coupon Code <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="code"
+                                    name="code"
+                                    value="<%= coupon.code %>"
+                                    placeholder="e.g. WELCOME10"
+                                    maxlength="30"
+                                >
+
+                                <small>
+                                    Maximum 30 characters. Letters, numbers,
+                                    hyphens and underscores only.
+                                </small>
+
+                                <small class="field-error" id="codeError"></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="description">
+                                    Description
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="description"
+                                    name="description"
+                                    value="<%= coupon.description || '' %>"
+                                    placeholder="e.g. Welcome discount for new customers"
+                                    maxlength="300"
+                                >
+
+                                <small>
+                                    Maximum 300 characters.
+                                </small>
+
+                                <small class="field-error" id="descriptionError"></small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- SECTION 02: DISCOUNT CONFIGURATION -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="section-number">02</span>
+
+                            <div>
+                                <h3>Discount Configuration</h3>
+
+                                <p>
+                                    Configure the discount value and order
+                                    requirements.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="discountType">
+                                    Discount Type <span>*</span>
+                                </label>
+
+                                <select
+                                    id="discountType"
+                                    name="discountType"
+                                >
+
+                                    <option
+                                        value="PERCENTAGE"
+                                        <%= coupon.discountType === "PERCENTAGE" ? "selected" : "" %>
+                                    >
+                                        Percentage (%)
+                                    </option>
+
+                                    <option
+                                        value="FIXED"
+                                        <%= coupon.discountType === "FIXED" ? "selected" : "" %>
+                                    >
+                                        Fixed Amount (₹)
+                                    </option>
+
+                                </select>
+
+                                <small class="field-error" id="discountTypeError"></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="discountValue">
+                                    Discount Value <span>*</span>
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="discountValue"
+                                    name="discountValue"
+                                    value="<%= coupon.discountValue %>"
+                                    min="0.01"
+                                    step="0.01"
+                                    
+                                >
+
+                                <small id="discountValueHelp">
+                                    Maximum percentage discount is 90%.
+                                </small>
+
+
+                                <small class="field-error" id="discountValueError"></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="minOrderAmount">
+                                    Minimum Order Amount (₹)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="minOrderAmount"
+                                    name="minOrderAmount"
+                                    value="<%= coupon.minOrderAmount ?? 0 %>"
+                                    min="0"
+                                    step="0.01"
+                                >
+
+                                <small>
+                                    Minimum order subtotal required to apply
+                                    this coupon.
+                                </small>
+
+
+                                <small class="field-error" id="minOrderAmountError"></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="maxDiscountAmount">
+                                    Maximum Discount Amount (₹)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="maxDiscountAmount"
+                                    name="maxDiscountAmount"
+                                    value="<%= coupon.maxDiscountAmount ?? '' %>"
+                                    min="0"
+                                    step="0.01"
+                                    placeholder="Leave empty for no limit"
+                                >
+
+                                <small>
+                                    Optional maximum discount cap.
+                                </small>
+
+
+                                <small class="field-error" id="maxDiscountAmountError"></small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- SECTION 03: USAGE RESTRICTIONS -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h3>Usage Restrictions</h3>
+
+                                <p>
+                                    Manage coupon usage limits while preserving
+                                    existing customer usage records.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="usageLimit">
+                                    Total Usage Limit
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="usageLimit"
+                                    name="usageLimit"
+                                    value="<%= coupon.usageLimit ?? '' %>"
+                                    min="<%= Math.max(1, coupon.usedCount || 0) %>"
+                                    step="1"
+                                    placeholder="Leave empty for unlimited usage"
+                                >
+
+                                <small>
+                                    Already used:
+                                    <strong><%= coupon.usedCount || 0 %></strong>
+                                    times.
+
+                                    <% if (coupon.usageLimit == null) { %>
+                                        No total usage limit is currently set.
+                                    <% } else { %>
+                                        Current limit:
+                                        <strong><%= coupon.usageLimit %></strong>.
+                                    <% } %>
+                                </small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="perUserLimit">
+                                    Per Customer Usage Limit
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="perUserLimit"
+                                    value="<%= coupon.perUserLimit ?? 1 %>"
+                                    min="1"
+                                    step="1"
+                                    readonly
+                                >
+
+                                <small>
+                                    The current controller keeps this limit
+                                    fixed at 1.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- USAGE HISTORY -->
+                        <div class="usage-history" style="margin-top: 25px; padding: 17px; border: 1px solid var(--line); background: #faf8f3; border-radius: 4px;">
+
+                            <div style="display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap;">
+
+                                <div>
+                                    <strong style="font-size: 11px; color: #49453d;">
+                                        Existing Usage History
+                                    </strong>
+
+                                    <p style="margin: 6px 0 0; color: var(--muted); font-size: 10px;">
+                                        Previously recorded coupon usage is preserved when you save changes.
+                                    </p>
+                                </div>
+
+                                <div style="text-align: right;">
+                                    <strong style="font-family: 'Playfair Display', serif; font-size: 22px;">
+                                        <%= coupon.usedCount || 0 %>
+                                    </strong>
+
+                                    <div style="font-size: 9px; color: var(--muted);">
+                                        TOTAL USES
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div style="margin-top: 12px; font-size: 10px; color: var(--muted);">
+                                Recorded customers:
+                                <strong style="color: var(--ink);">
+                                    <%= coupon.usedBy ? coupon.usedBy.length : 0 %>
+                                </strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- SECTION 04: VALIDITY -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="section-number">04</span>
+
+                            <div>
+                                <h3>Validity Period</h3>
+
+                                <p>
+                                    Set when the coupon becomes available and
+                                    when it expires.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="startsAt">
+                                    Start Date and Time <span>*</span>
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="startsAt"
+                                    name="startsAt"
+                                    data-iso="<%= coupon.startsAt ? new Date(coupon.startsAt).toISOString() : '' %>"
+                                >
+
+                                <small class="field-error" id="startsAtError"></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="expiresAt">
+                                    Expiry Date and Time <span>*</span>
+                                </label>
+
+                                <input
+                                    type="datetime-local"
+                                    id="expiresAt"
+                                    name="expiresAt"
+                                    data-iso="<%= coupon.expiresAt ? new Date(coupon.expiresAt).toISOString() : '' %>"
+                                >
+
+                                <small class="field-error" id="expiresAtError"></small>
+                                
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr class="form-divider">
+
+
+                    <!-- SECTION 05: STATUS -->
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="section-number">05</span>
+
+                            <div>
+                                <h3>Coupon Status</h3>
+
+                                <p>
+                                    Choose whether this coupon should be
+                                    available to customers.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <label class="coupon-toggle">
+
+                            <input
+                                type="checkbox"
+                                name="isActive"
+                                id="isActive"
+                                <%= coupon.isActive ? "checked" : "" %>
+                            >
+
+                            <span class="toggle-track"></span>
+
+                            <span class="toggle-content">
+
+                                <strong id="statusLabel">
+                                    <%= coupon.isActive ? "Coupon is Active" : "Coupon is Inactive" %>
+                                </strong>
+
+                                <small id="statusDescription">
+                                    <%= coupon.isActive
+                                        ? "Customers can use this coupon when all conditions are met."
+                                        : "Customers cannot use this coupon while it is inactive."
+                                    %>
+                                </small>
+
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- FORM ACTIONS -->
+                    <div class="coupon-form-actions">
+
+                        <a
+                            href="/admin/coupons"
+                            class="secondary-button"
+                        >
+                            Cancel
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Save Changes
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                <span>© <%= new Date().getFullYear() %> ZEITELLE. ALL RIGHTS RESERVED.</span>
+                <span>CRAFTED FOR TIMELESS ELEGANCE</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ========================================
+    // ELEMENT REFERENCES
+    // ========================================
+
+    const form = document.getElementById("editCouponForm");
+
+    const code = document.getElementById("code");
+    const description = document.getElementById("description");
+
+    const discountType = document.getElementById("discountType");
+    const discountValue = document.getElementById("discountValue");
+
+    const minOrderAmount = document.getElementById("minOrderAmount");
+    const maxDiscountAmount = document.getElementById("maxDiscountAmount");
+
+    const usageLimit = document.getElementById("usageLimit");
+
+    const startsAt = document.getElementById("startsAt");
+    const expiresAt = document.getElementById("expiresAt");
+
+    const isActive = document.getElementById("isActive");
+
+    const discountValueHelp = document.getElementById("discountValueHelp");
+
+    const statusLabel = document.getElementById("statusLabel");
+    const statusDescription = document.getElementById("statusDescription");
+
+
+    // ========================================
+    // DATE CONVERSION
+    // ========================================
+
+    [startsAt, expiresAt].forEach(input => {
+
+        const isoValue = input.dataset.iso;
+
+        if (!isoValue) return;
+
+        const date = new Date(isoValue);
+
+        if (Number.isNaN(date.getTime())) return;
+
+        const localDate = new Date(
+            date.getTime() - date.getTimezoneOffset() * 60000
+        );
+
+        input.value = localDate.toISOString().slice(0, 16);
+
+    });
+
+
+    // ========================================
+    // ERROR HANDLING
+    // ========================================
+
+    function showError(input, message) {
+
+        const errorElement = document.getElementById(
+            input.id + "Error"
+        );
+
+        input.classList.remove("input-success");
+        input.classList.add("input-error");
+
+        if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.classList.add("show");
+        }
+
+        return false;
+    }
+
+
+    function clearError(input) {
+
+        const errorElement = document.getElementById(
+            input.id + "Error"
+        );
+
+        input.classList.remove("input-error");
+
+        if (errorElement) {
+            errorElement.textContent = "";
+            errorElement.classList.remove("show");
+        }
+
+        if (input.value.trim() !== "") {
+            input.classList.add("input-success");
+        } else {
+            input.classList.remove("input-success");
+        }
+
+        return true;
+    }
+
+
+    // ========================================
+    // COUPON CODE VALIDATION
+    // ========================================
+
+    function validateCode() {
+
+        const value = code.value.trim();
+
+        if (!value) {
+            return showError(code, "Coupon code is required.");
+        }
+
+        if (value.length > 30) {
+            return showError(code, "Coupon code cannot exceed 30 characters.");
+        }
+
+        if (!/^[A-Za-z0-9_-]+$/.test(value)) {
+            return showError(
+                code,
+                "Only letters, numbers, hyphens and underscores are allowed."
+            );
+        }
+
+        clearError(code);
+        return true;
+    }
+
+
+    // ========================================
+    // DESCRIPTION VALIDATION
+    // ========================================
+
+    function validateDescription() {
+
+        if (description.value.trim().length > 300) {
+            return showError(
+                description,
+                "Description cannot exceed 300 characters."
+            );
+        }
+
+        clearError(description);
+        return true;
+    }
+
+
+    // ========================================
+    // DISCOUNT TYPE VALIDATION
+    // ========================================
+
+    function validateDiscountType() {
+
+        if (!["PERCENTAGE", "FIXED"].includes(discountType.value)) {
+            return showError(
+                discountType,
+                "Please select a valid discount type."
+            );
+        }
+
+        clearError(discountType);
+        return true;
+    }
+
+
+    // ========================================
+    // DISCOUNT VALUE VALIDATION
+    // ========================================
+
+    function validateDiscountValue() {
+
+        const value = discountValue.value.trim();
+        const number = Number(value);
+
+        if (value === "") {
+            return showError(
+                discountValue,
+                "Discount value is required."
+            );
+        }
+
+        if (!Number.isFinite(number) || number <= 0) {
+            return showError(
+                discountValue,
+                "Discount value must be greater than zero."
+            );
+        }
+
+        if (
+            discountType.value === "PERCENTAGE" &&
+            number > 90
+        ) {
+            return showError(
+                discountValue,
+                "Percentage discount cannot exceed 90%."
+            );
+        }
+
+        clearError(discountValue);
+        return true;
+    }
+
+
+    // ========================================
+    // MINIMUM ORDER AMOUNT VALIDATION
+    // ========================================
+
+    function validateMinOrderAmount() {
+
+        const value = minOrderAmount.value.trim();
+
+        if (value === "") {
+            clearError(minOrderAmount);
+            return true;
+        }
+
+        const number = Number(value);
+
+        if (!Number.isFinite(number) || number < 0) {
+            return showError(
+                minOrderAmount,
+                "Minimum order amount cannot be negative."
+            );
+        }
+
+        clearError(minOrderAmount);
+        return true;
+    }
+
+
+    // ========================================
+    // MAXIMUM DISCOUNT VALIDATION
+    // ========================================
+
+    function validateMaxDiscountAmount() {
+
+        const value = maxDiscountAmount.value.trim();
+
+        if (value === "") {
+            clearError(maxDiscountAmount);
+            return true;
+        }
+
+        const number = Number(value);
+
+        if (!Number.isFinite(number) || number < 0) {
+            return showError(
+                maxDiscountAmount,
+                "Maximum discount amount must be zero or greater."
+            );
+        }
+
+        clearError(maxDiscountAmount);
+        return true;
+    }
+
+
+    // ========================================
+    // TOTAL USAGE LIMIT VALIDATION
+    // ========================================
+
+
+    const existingUsedCount = Number(form.dataset.usedCount || 0);
+
+    function validateUsageLimit() {
+
+        const value = usageLimit.value.trim();
+
+        if (value === "") {
+            clearError(usageLimit);
+            return true;
+        }
+
+        const number = Number(value);
+
+        if (!Number.isSafeInteger(number) || number < 1) {
+            return showError(
+                usageLimit,
+                "Usage limit must be a positive whole number."
+            );
+        }
+
+        if (number < existingUsedCount) {
+            return showError(
+                usageLimit,
+                `Usage limit cannot be lower than the ${existingUsedCount} existing uses.`
+            );
+        }
+
+        clearError(usageLimit);
+        return true;
+    }
+
+
+    // ========================================
+    // START DATE VALIDATION
+    // ========================================
+
+    function validateStartsAt() {
+
+        if (!startsAt.value) {
+            return showError(
+                startsAt,
+                "Start date and time are required."
+            );
+        }
+
+        const date = new Date(startsAt.value);
+
+        if (Number.isNaN(date.getTime())) {
+            return showError(
+                startsAt,
+                "Please enter a valid start date."
+            );
+        }
+
+        clearError(startsAt);
+
+        validateExpiresAt();
+
+        return true;
+    }
+
+
+    // ========================================
+    // EXPIRY DATE VALIDATION
+    // ========================================
+
+    function validateExpiresAt() {
+
+        if (!expiresAt.value) {
+            return showError(
+                expiresAt,
+                "Expiry date and time are required."
+            );
+        }
+
+        const expiry = new Date(expiresAt.value);
+
+        if (Number.isNaN(expiry.getTime())) {
+            return showError(
+                expiresAt,
+                "Please enter a valid expiry date."
+            );
+        }
+
+        if (!startsAt.value) {
+            return showError(
+                expiresAt,
+                "Please enter the start date first."
+            );
+        }
+
+        const start = new Date(startsAt.value);
+
+        if (expiry <= start) {
+            return showError(
+                expiresAt,
+                "Expiry date must be later than the start date."
+            );
+        }
+
+        clearError(expiresAt);
+        return true;
+    }
+
+
+    // ========================================
+    // DISCOUNT TYPE CONFIGURATION
+    // ========================================
+
+    function updateDiscountConfiguration() {
+
+        if (discountType.value === "PERCENTAGE") {
+
+            discountValueHelp.textContent =
+                "Enter a percentage between 0.01% and 90%.";
+
+        } else {
+
+            discountValueHelp.textContent =
+                "Enter the fixed discount amount in rupees.";
+
+        }
+
+        validateDiscountValue();
+    }
+
+    discountType.addEventListener(
+        "change",
+        updateDiscountConfiguration
+    );
+
+
+    // ========================================
+    // LIVE VALIDATION
+    // ========================================
+
+    code.addEventListener("input", validateCode);
+
+    description.addEventListener("input", validateDescription);
+
+    discountType.addEventListener("change", validateDiscountType);
+
+    discountValue.addEventListener("input", validateDiscountValue);
+
+    minOrderAmount.addEventListener("input", validateMinOrderAmount);
+
+    maxDiscountAmount.addEventListener("input", validateMaxDiscountAmount);
+
+    usageLimit.addEventListener("input", validateUsageLimit);
+
+    startsAt.addEventListener("change", validateStartsAt);
+
+    expiresAt.addEventListener("change", validateExpiresAt);
+
+
+    // ========================================
+    // STATUS LABEL
+    // ========================================
+
+    isActive.addEventListener("change", () => {
+
+        if (isActive.checked) {
+
+            statusLabel.textContent = "Coupon is Active";
+
+            statusDescription.textContent =
+                "Customers can use this coupon when all conditions are met.";
+
+        } else {
+
+            statusLabel.textContent = "Coupon is Inactive";
+
+            statusDescription.textContent =
+                "Customers cannot use this coupon while it is inactive.";
+
+        }
+
+    });
+
+
+    // ========================================
+    // FORM SUBMISSION VALIDATION
+    // ========================================
+
+    form.addEventListener("submit", event => {
+
+        const validations = [
+            validateCode(),
+            validateDescription(),
+            validateDiscountType(),
+            validateDiscountValue(),
+            validateMinOrderAmount(),
+            validateMaxDiscountAmount(),
+            validateUsageLimit(),
+            validateStartsAt(),
+            validateExpiresAt()
+        ];
+
+        const isValid = validations.every(Boolean);
+
+        if (!isValid) {
+
+            event.preventDefault();
+
+            const firstInvalidField = form.querySelector(".input-error");
+
+            if (firstInvalidField) {
+                firstInvalidField.focus();
+            }
+
+        }
+
+    });
+
+
+    // ========================================
+    // AUTO-DISMISS NOTICE
+    // ========================================
+
+    const notice = document.getElementById("couponNotice");
+
+    if (notice) {
+
+        setTimeout(() => {
+
+            notice.style.transition = "opacity .3s ease";
+            notice.style.opacity = "0";
+
+            setTimeout(() => notice.remove(), 300);
+
+        }, 3000);
+
+    }
+
+});
+</script>
+
+
+</body>
+</html>

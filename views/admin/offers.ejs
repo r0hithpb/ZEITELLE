@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offers | ZEITELLE Admin</title>
+
+    <link rel="stylesheet" href="/css/adminCoupons.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <a href="/admin/dashboard" class="brand">
+            <span class="brand-name">ZEITELLE</span>
+            <span class="brand-caption">ADMINISTRATION</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/admin/dashboard" class="nav-link">
+                <span class="nav-icon">⌂</span> Dashboard
+            </a>
+
+            <a href="/admin/orders" class="nav-link">
+                <span class="nav-icon">▤</span> Orders
+            </a>
+
+            <a href="/admin/users" class="nav-link">
+                <span class="nav-icon">♙</span> Customers
+            </a>
+
+            <a href="/admin/products" class="nav-link">
+                <span class="nav-icon">◷</span> Inventory
+            </a>
+
+            <a href="/admin/categories" class="nav-link">
+                <span class="nav-icon">▦</span> Categories
+            </a>
+
+            <a href="/admin/coupons" class="nav-link">
+                <span class="nav-icon">◇</span> Coupons
+            </a>
+
+            <a href="/admin/offers" class="nav-link active">
+                <span class="nav-icon">✧</span> Offers
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+                TIMELESS DESIGN.<br>
+                EXCEPTIONAL DETAIL.
+            </div>
+
+            <button
+                type="button"
+                class="logout-link"
+                id="logoutButton"
+            >
+                ↗ &nbsp; Sign out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <div class="breadcrumb">
+                    Administration / Marketing
+                </div>
+
+                <div class="topbar-title">
+                    Product Offer Management
+                </div>
+            </div>
+
+            <div class="admin-chip">
+                <span class="admin-dot"></span>
+                Administrator
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">EXCLUSIVE PRODUCT DISCOUNTS</p>
+
+                    <h1>Offers</h1>
+
+                    <p class="page-description">
+                        Create and manage exclusive offers for individual ZEITELLE products.
+                    </p>
+                </div>
+
+                <a href="/admin/offers/add" class="primary-button">
+                    <span>＋</span> Create offer
+                </a>
+
+            </div>
+
+            <% if (typeof message !== "undefined" && message && messageType === "error") { %>
+
+                <div class="notice notice-error">
+                    <%= message %>
+                </div>
+
+            <% } %>
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">TOTAL OFFERS</span>
+                        <span class="stat-icon">✧</span>
+                    </div>
+
+                    <div class="stat-number">
+                        <%= totalOffers %>
+                    </div>
+
+                    <div class="stat-caption">
+                        Created product offers
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">ACTIVE</span>
+                        <span class="stat-icon status-icon">●</span>
+                    </div>
+
+                    <div class="stat-number">
+                        <%= activeOffers %>
+                    </div>
+
+                    <div class="stat-caption">
+                        Enabled offers
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">INACTIVE</span>
+                        <span class="stat-icon muted-icon">○</span>
+                    </div>
+
+                    <div class="stat-number">
+                        <%= inactiveOffers %>
+                    </div>
+
+                    <div class="stat-caption">
+                        Disabled offers
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- OFFERS TABLE -->
+
+            <section class="panel table-panel">
+
+                <div class="table-heading">
+
+                    <div>
+                        <p class="eyebrow">PRODUCT DISCOUNT PROGRAM</p>
+                        <h2>All product offers</h2>
+                    </div>
+
+<div class="offer-table-controls">
+
+    <input
+        type="search"
+        id="offerSearch"
+        placeholder="Search offer, product or category..."
+        autocomplete="off"
+    >
+
+    <select id="offerStatusFilter">
+        <option value="all">All statuses</option>
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="scheduled">Scheduled</option>
+        <option value="expired">Expired</option>
+    </select>
+
+    <span class="table-count" id="offerCount">
+        <%= offers.length %> entries
+    </span>
+
+</div>
+
+                </div>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>OFFER</th>
+                                <th>APPLIES TO</th>
+                                <th>DISCOUNT</th>
+                                <th>START DATE</th>
+                                <th>END DATE</th>
+                                <th>STATUS</th>
+                                <th class="actions-heading">ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% if (offers.length > 0) { %>
+
+                                <% offers.forEach(offer => { %>
+
+                                    <%
+                                        const now = new Date();
+
+                                        const start = new Date(offer.startDate);
+                                        const end = new Date(offer.endDate);
+
+                                        const status = !offer.isActive
+                                            ? "inactive"
+                                            : end < now
+                                                ? "expired"
+                                                : start > now
+                                                    ? "scheduled"
+                                                    : "active";
+
+                                        const isCategoryOffer = offer.offerType === "category";
+
+                                        const appliesTo = isCategoryOffer
+                                            ? (offer.category ? offer.category.name : "Category unavailable")
+                                            : (offer.product ? offer.product.productName : "Product unavailable");
+
+                                        const statusLabel = {
+                                            active: "Active",
+                                            inactive: "Inactive",
+                                            expired: "Expired",
+                                            scheduled: "Scheduled"
+                                        }[status];
+                                    %>
+
+                                        <tr
+                                            class="offer-row"
+                                            data-offer-status="<%= status %>"
+                                            data-search="<%= (offer.offerName + ' ' + appliesTo + ' ' + (isCategoryOffer ? 'category' : 'product')).toLowerCase() %>"
+                                        >
+
+                                        <!-- OFFER NAME -->
+
+                                        <td>
+                                            <div class="coupon-cell">
+
+                                                <div class="coupon-avatar">
+                                                    ✧
+                                                </div>
+
+                                                <div class="coupon-info">
+
+                                                    <span class="coupon-code">
+                                                        <%= offer.offerName %>
+                                                    </span>
+
+                                                    <span class="coupon-description">
+                                                        <%= isCategoryOffer ? "Category offer" : "Product-specific offer" %>
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+                                        </td>
+
+                                        <!-- PRODUCT -->
+
+                                        <td>
+                                            <strong>
+                                                <%= appliesTo %>
+                                            </strong>
+
+                                            <span class="discount-type">
+                                                <%= isCategoryOffer ? "All products in category" : "Single product" %>
+                                            </span>
+                                        </td>
+
+                                        <!-- DISCOUNT -->
+
+                                        <td>
+                                            <span class="discount-value">
+                                                <%= offer.discountPercentage %>%
+                                            </span>
+
+                                            <span class="discount-type">
+                                                Percentage discount
+                                            </span>
+                                        </td>
+
+                                        <!-- START DATE -->
+
+                                        <td>
+                                            <span class="expiry-date">
+                                                <%= start.toLocaleDateString("en-IN") %>
+                                            </span>
+                                        </td>
+
+                                        <!-- END DATE -->
+
+                                        <td>
+                                            <span class="expiry-date">
+                                                <%= end.toLocaleDateString("en-IN") %>
+                                            </span>
+                                        </td>
+
+                                        <!-- STATUS -->
+
+                                        <td>
+
+                                            <span class="status-pill <%= status %>">
+
+                                                <span class="status-dot"></span>
+
+                                                <%= statusLabel %>
+
+                                            </span>
+
+                                        </td>
+
+                                        <!-- ACTIONS -->
+
+                                        <td>
+
+                                            <div class="action-buttons">
+
+                                                <a
+                                                    href="/admin/offers/edit/<%= offer._id %>"
+                                                    class="icon-button"
+                                                    title="Edit offer"
+                                                >
+                                                    ✎
+                                                </a>
+
+                                                <form
+                                                    action="/admin/offers/toggle-status/<%= offer._id %>"
+                                                    method="POST"
+                                                    class="inline-form offer-action-form"
+                                                    data-confirm="Are you sure you want to change this offer status?"
+                                                >
+
+                                                    <button
+                                                        type="submit"
+                                                        class="icon-button"
+                                                        title="<%= offer.isActive ? 'Deactivate' : 'Activate' %>"
+                                                    >
+                                                        <%= offer.isActive ? "◉" : "○" %>
+                                                    </button>
+
+                                                </form>
+
+                                                <form
+                                                    action="/admin/offers/delete/<%= offer._id %>"
+                                                    method="POST"
+                                                    class="inline-form offer-action-form"
+                                                    data-confirm="Are you sure you want to permanently delete this offer?"
+                                                >
+
+                                                    <button
+                                                        type="submit"
+                                                        class="icon-button delete-button"
+                                                        title="Delete offer"
+                                                    >
+                                                        ×
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+                                <% }) %>
+
+                            <% } else { %>
+
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+
+                                        <span class="empty-symbol">✧</span>
+
+                                        <strong>No offers created yet</strong>
+
+                                        <span>
+                                            Create your first product-specific offer.
+                                        </span>
+
+                                    </td>
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- OFFER CONFIRMATION MODAL -->
+<div class="confirmation-overlay" id="confirmationModal">
+
+    <div class="confirmation-modal">
+
+        <div class="confirmation-icon">✧</div>
+
+        <h2 id="confirmationTitle">Confirm Action</h2>
+
+        <p id="confirmationMessage">
+            Are you sure you want to continue?
+        </p>
+
+        <div class="confirmation-actions">
+
+            <button
+                type="button"
+                class="cancel-confirmation"
+                id="cancelConfirmation"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="confirm-action"
+                id="confirmAction"
+            >
+                Confirm
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // =====================================
+    // LOGOUT
+    // =====================================
+
+    document.getElementById("logoutButton")?.addEventListener("click", () => {
+        window.location.href = "/admin/logout";
+    });
+
+
+    // =====================================
+    // SEARCH AND STATUS FILTER
+    // =====================================
+
+    const offerSearch = document.getElementById("offerSearch");
+    const statusFilter = document.getElementById("offerStatusFilter");
+    const offerCount = document.getElementById("offerCount");
+
+    const offerRows = document.querySelectorAll(".offer-row");
+    const tableBody = document.querySelector("table tbody");
+
+    const noMatchRow = document.createElement("tr");
+
+    noMatchRow.innerHTML = `
+        <td colspan="7" class="empty-state">
+            <strong>No matching offers found</strong>
+            <span>Try changing your search or status filter.</span>
+        </td>
+    `;
+
+    noMatchRow.hidden = true;
+    tableBody.appendChild(noMatchRow);
+
+    const filterOffers = () => {
+
+        const searchValue = offerSearch.value.trim().toLowerCase();
+        const selectedStatus = statusFilter.value;
+
+        let visibleCount = 0;
+
+        offerRows.forEach(row => {
+
+            const matchesSearch =
+                row.dataset.search.includes(searchValue);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                row.dataset.offerStatus === selectedStatus;
+
+            const shouldShow = matchesSearch && matchesStatus;
+
+            row.hidden = !shouldShow;
+
+            if (shouldShow) visibleCount++;
+        });
+
+        noMatchRow.hidden =
+            visibleCount !== 0 || offerRows.length === 0;
+
+        offerCount.textContent =
+            `${visibleCount} ${visibleCount === 1 ? "entry" : "entries"}`;
+    };
+
+    offerSearch.addEventListener("input", filterOffers);
+    statusFilter.addEventListener("change", filterOffers);
+
+
+    // =====================================
+    // CUSTOM CONFIRMATION MODAL
+    // =====================================
+
+    const modal = document.getElementById("confirmationModal");
+    const modalTitle = document.getElementById("confirmationTitle");
+    const modalMessage = document.getElementById("confirmationMessage");
+
+    const cancelButton = document.getElementById("cancelConfirmation");
+    const confirmButton = document.getElementById("confirmAction");
+
+    let pendingAction = null;
+
+    const openModal = (title, message, action) => {
+
+        modalTitle.textContent = title;
+        modalMessage.textContent = message;
+
+        pendingAction = action;
+
+        modal.style.display = "flex";
+    };
+
+    const closeModal = () => {
+
+        modal.style.display = "none";
+        pendingAction = null;
+    };
+
+
+    // =====================================
+    // EDIT OFFER CONFIRMATION
+    // =====================================
+
+    document.querySelectorAll('a[href^="/admin/offers/edit/"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            event.preventDefault();
+
+            const editUrl = link.href;
+
+            openModal(
+                "Edit Offer",
+                "Are you sure you want to edit this offer?",
+                () => {
+                    window.location.href = editUrl;
+                }
+            );
+        });
+    });
+
+
+    // =====================================
+    // DELETE / ACTIVATE / DEACTIVATE
+    // =====================================
+
+    document.querySelectorAll(".offer-action-form").forEach(form => {
+
+        form.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const isDelete = form.action.includes("/delete/");
+
+            openModal(
+                isDelete ? "Delete Offer" : "Change Offer Status",
+                form.dataset.confirm,
+                () => {
+
+                    // Native submit bypasses this form's submit listener.
+                    HTMLFormElement.prototype.submit.call(form);
+                }
+            );
+        });
+    });
+
+
+    // =====================================
+    // MODAL BUTTONS
+    // =====================================
+
+    cancelButton.addEventListener("click", closeModal);
+
+    confirmButton.addEventListener("click", () => {
+
+        if (!pendingAction) return;
+
+        const action = pendingAction;
+
+        closeModal();
+
+        action();
+    });
+
+
+    // Close by clicking outside
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+
+    // Close using Escape
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && modal.style.display === "flex") {
+            closeModal();
+        }
+    });
+
+});
+
+</script>
+
+</body>
+</html>

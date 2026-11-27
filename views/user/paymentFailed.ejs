@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Failed | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: #f7f5f0;
+            color: #29251f;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .failure-card {
+            width: 100%;
+            max-width: 560px;
+            padding: 55px 45px;
+            background: #fff;
+            border: 1px solid #e8e1d5;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(45, 37, 25, 0.06);
+        }
+
+        .brand {
+            margin-bottom: 35px;
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            letter-spacing: 5px;
+            color: #a58a55;
+        }
+
+        .failure-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 1px solid #c77b70;
+            border-radius: 50%;
+            color: #b75e52;
+            font-size: 38px;
+        }
+
+        h1 {
+            margin-bottom: 14px;
+            font-family: "Playfair Display", serif;
+            font-size: 34px;
+            font-weight: 600;
+        }
+
+        .description {
+            margin-bottom: 30px;
+            color: #77716a;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .reason {
+            margin-bottom: 25px;
+            padding: 13px 16px;
+            background: #faf5f1;
+            color: #a25c50;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .order-info {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f6f1;
+            text-align: left;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            font-size: 13px;
+        }
+
+        .info-row span:first-child {
+            color: #77716a;
+        }
+
+        .info-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #a58a55;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .retry-btn {
+            background: #a58a55;
+            color: #fff;
+        }
+
+        .retry-btn:hover {
+            background: #8d7445;
+        }
+
+        .secondary-btn {
+            background: #fff;
+            color: #8d7445;
+        }
+
+        .secondary-btn:hover {
+            background: #f8f6f1;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            color: #b75e52;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #999188;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .failure-card {
+                padding: 40px 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="failure-card">
+
+        <div class="brand">ZEITELLE</div>
+
+        <div class="failure-icon">×</div>
+
+        <h1>Payment Unsuccessful</h1>
+
+        <p class="description">
+            We couldn't complete your payment.
+            Don't worry, your order details are still saved.
+            You can try making the payment again.
+        </p>
+
+        <% if (reason) { %>
+            <div class="reason">
+                <strong>Payment message:</strong>
+                <%= reason %>
+            </div>
+        <% } %>
+
+        <div class="order-info">
+
+            <div class="info-row">
+                <span>Order ID</span>
+                <strong><%= order.orderId %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Payment Method</span>
+                <strong>Online Payment</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Payment Status</span>
+                <strong><%= order.paymentStatus %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Order Amount</span>
+                <strong>
+                    ₹<%= Number(order.totalAmount || 0).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }) %>
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                type="button"
+                class="btn retry-btn"
+                id="retryPaymentBtn"
+            >
+                RETRY PAYMENT
+            </button>
+
+            <a href="/orders/my-orders" class="btn secondary-btn">
+                GO TO MY ORDERS
+            </a>
+
+            <a href="/products" class="btn secondary-btn">
+                CONTINUE SHOPPING
+            </a>
+
+        </div>
+
+        <p class="message" id="paymentMessage"></p>
+
+        <div class="footer">
+            THANK YOU FOR SHOPPING WITH ZEITELLE
+        </div>
+
+    </main>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        const applicationOrderId = "<%= order._id %>";
+        const retryButton = document.getElementById("retryPaymentBtn");
+        const paymentMessage = document.getElementById("paymentMessage");
+
+        const showMessage = (message) => {
+            paymentMessage.textContent = message;
+            paymentMessage.style.display = "block";
+        };
+
+        retryButton.addEventListener("click", async () => {
+
+            retryButton.disabled = true;
+            retryButton.textContent = "PLEASE WAIT...";
+
+            paymentMessage.style.display = "none";
+
+            try {
+
+                // Create a new Razorpay payment attempt
+                // using the existing application order.
+                const response = await fetch(
+                    `/orders/${applicationOrderId}/retry-razorpay-payment`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    if (data.redirectUrl) {
+                        window.location.href = data.redirectUrl;
+                        return;
+                    }
+
+                    throw new Error(
+                        data.message || "Unable to retry payment."
+                    );
+                }
+
+                if (!window.Razorpay) {
+                    throw new Error("Payment gateway could not be loaded.");
+                }
+
+                const options = {
+                    key: data.key,
+                    amount: data.amount,
+                    currency: data.currency,
+                    name: "ZEITELLE",
+                    description: "Order Payment",
+                    order_id: data.razorpayOrderId,
+
+                    prefill: {
+                        name: data.customer.name,
+                        email: data.customer.email,
+                        contact: data.customer.contact
+                    },
+
+                    theme: {
+                        color: "#a58a55"
+                    },
+
+                    handler: async function (paymentResponse) {
+
+                        retryButton.textContent = "VERIFYING PAYMENT...";
+
+                        try {
+
+                            const verifyResponse = await fetch(
+                                "/orders/buy-now/verify-razorpay-payment",
+                                {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json"
+                                    },
+                                    body: JSON.stringify({
+                                        ...paymentResponse,
+                                        applicationOrderId: data.applicationOrderId
+                                    })
+                                }
+                            );
+
+                            const verifyData = await verifyResponse.json();
+
+                            if (!verifyResponse.ok || !verifyData.success) {
+                                throw new Error(
+                                    verifyData.message || "Payment verification failed."
+                                );
+                            }
+
+                            window.location.href = verifyData.redirectUrl;
+
+                        } catch (error) {
+
+                            showMessage(
+                                error.message ||
+                                "Payment verification failed. Please contact support before attempting another payment."
+                            );
+
+                            retryButton.disabled = false;
+                            retryButton.textContent = "RETRY PAYMENT";
+
+                        }
+                    },
+
+                    modal: {
+                        ondismiss: function () {
+                            retryButton.disabled = false;
+                            retryButton.textContent = "RETRY PAYMENT";
+
+                            showMessage(
+                                "Payment window closed. You can try again whenever you're ready."
+                            );
+                        }
+                    }
+                };
+
+                const razorpayCheckout = new Razorpay(options);
+
+                razorpayCheckout.on("payment.failed", function (response) {
+
+                    const reason =
+                        response.error?.description ||
+                        "Payment was unsuccessful.";
+
+                    window.location.href =
+                        `/orders/${applicationOrderId}/payment-failed?reason=${encodeURIComponent(reason)}`;
+                });
+
+                razorpayCheckout.open();
+
+                retryButton.textContent = "PAYMENT WINDOW OPENED";
+
+            } catch (error) {
+
+                showMessage(
+                    error.message || "Unable to start payment. Please try again."
+                );
+
+                retryButton.disabled = false;
+                retryButton.textContent = "RETRY PAYMENT";
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>

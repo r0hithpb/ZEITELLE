@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account | Zeitelle</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap"
+    rel="stylesheet"
+>
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "DM Sans", sans-serif;
+        background: #f4f1ef;
+        color: #252321;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar {
+        height: 72px;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        padding: 0 5.5%;
+        border-bottom: 1px solid #eee9e5;
+    }
+
+    .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        text-decoration: none;
+        letter-spacing: 5px;
+        color: #92752b;
+        font-weight: 500;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 38px;
+        margin-left: 80px;
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: #3e3934;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        color: #806400;
+    }
+
+    .nav-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .nav-icon {
+        font-size: 20px;
+        color: #55504b;
+        cursor: pointer;
+    }
+
+    .search {
+        width: 180px;
+        height: 40px;
+        border-radius: 25px;
+        border: 1px solid #ebe7e4;
+        background: #f7f5f4;
+        padding: 0 18px;
+        font-size: 12px;
+        outline: none;
+    }
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .main {
+        min-height: calc(100vh - 72px);
+        padding: 90px 5%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background:
+            radial-gradient(
+                circle at 80% 30%,
+                rgba(255,255,255,0.9),
+                transparent 35%
+            ),
+            #f4f1ef;
+    }
+
+    .signup-wrapper {
+        width: 100%;
+        max-width: 1080px;
+        min-height: 650px;
+
+        display: grid;
+        grid-template-columns: 43% 57%;
+
+        background: #ffffff;
+        border-radius: 7px;
+        overflow: hidden;
+
+        box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    /* =========================
+       LEFT IMAGE
+    ========================= */
+
+    .image-section {
+        position: relative;
+        min-height: 650px;
+
+        background-image:
+            linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.05),
+                rgba(0,0,0,0.80)
+            ),
+            url("YOUR_CLOUDINARY_IMAGE_URL");
+
+        background-size: cover;
+        background-position: center;
+    }
+
+    .image-content {
+        position: absolute;
+        bottom: 55px;
+        left: 38px;
+        right: 35px;
+        color: white;
+    }
+
+    .image-content h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 38px;
+        line-height: 1.1;
+        margin-bottom: 18px;
+    }
+
+    .image-content p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255,255,255,0.75);
+        max-width: 330px;
+    }
+
+    /* =========================
+       FORM SECTION
+    ========================= */
+
+    .form-section {
+        padding: 50px 55px;
+    }
+
+    .form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+    }
+
+    .form-header h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 31px;
+        font-weight: 400;
+    }
+
+    .login-link {
+        font-size: 11px;
+        color: #252321;
+        text-decoration: none;
+    }
+
+    .login-link:hover {
+        text-decoration: underline;
+    }
+
+    /* =========================
+       FORM ROW
+    ========================= */
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+        color: #55504b;
+    }
+
+    .form-group input {
+        width: 100%;
+        height: 42px;
+
+        border: none;
+        border-bottom: 1px solid #d8d3cf;
+
+        outline: none;
+
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+
+        background: transparent;
+    }
+
+    .form-group input:focus {
+        border-bottom: 1px solid #111;
+    }
+
+    /* =========================
+   PASSWORD SHOW / HIDE
+========================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.show-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #92752b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    padding: 5px;
+}
+
+.show-password:hover {
+    color: #554b3d;
+}
+
+.show-password:focus {
+    outline: none;
+}
+
+    .form-group input::placeholder {
+        color: #d0ccca;
+    }
+
+
+
+
+
+
+/* =========================
+   FLASH MESSAGE
+========================= */
+
+.alert {
+    position: fixed;
+
+    top: 90px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 9999;
+
+    width: 90%;
+    max-width: 600px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 18px;
+
+    border: 1px solid;
+
+    font-size: 13px;
+    letter-spacing: 0.2px;
+
+    opacity: 1;
+
+    animation: slideDown 0.3s ease;
+}
+
+
+
+.alert span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: #f1f8f3;
+    border-color: #b9d8c1;
+    color: #356b45;
+}
+
+.alert-success span {
+    background: #356b45;
+    color: #ffffff;
+}
+
+.alert-error {
+    background: #faf1f0;
+    border-color: #dfc0bc;
+    color: #91483f;
+}
+
+.alert-error span {
+    background: #91483f;
+    color: #ffffff;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+    /* =========================
+       PASSWORD INFO
+    ========================= */
+
+    .password-info {
+        font-size: 10px;
+        line-height: 1.6;
+        color: #777;
+        margin-top: -10px;
+        margin-bottom: 20px;
+        font-style: italic;
+    }
+
+    /* =========================
+       CHECKBOX
+    ========================= */
+
+    .terms {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+
+        font-size: 10px;
+        line-height: 1.6;
+
+        margin-bottom: 25px;
+    }
+
+    .terms input {
+        margin-top: 3px;
+    }
+
+    .terms a {
+        color: #333;
+        text-decoration: underline;
+    }
+
+    /* =========================
+       CREATE ACCOUNT
+    ========================= */
+
+    .create-button {
+        width: 100%;
+        height: 46px;
+
+        background: #050505;
+        color: white;
+
+        border: none;
+        cursor: pointer;
+
+        font-size: 11px;
+        letter-spacing: 2px;
+
+        transition: 0.3s;
+    }
+
+    .create-button:hover {
+        background: #292929;
+    }
+
+    /* =========================
+       GOOGLE
+    ========================= */
+
+    .or {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        margin: 20px 0;
+
+        color: #aaa;
+        font-size: 10px;
+    }
+
+    .or::before,
+    .or::after {
+        content: "";
+        height: 1px;
+        background: #ddd;
+        flex: 1;
+    }
+
+    .google-button {
+        width: 100%;
+        height: 44px;
+
+        background: white;
+
+        border: 1px solid #222;
+
+        cursor: pointer;
+
+        font-size: 11px;
+        letter-spacing: 1.5px;
+    }
+
+    .google-button:hover {
+        background: #f7f7f7;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        background: #f8f6f5;
+        padding: 70px 6% 30px;
+        border-top: 1px solid #ebe7e4;
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 50px;
+    }
+
+    .footer-logo {
+        font-family: "Playfair Display", serif;
+        color: #92752b;
+        font-size: 22px;
+        letter-spacing: 4px;
+        margin-bottom: 15px;
+    }
+
+    .footer-description {
+        max-width: 230px;
+        color: #777;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .footer-column h3 {
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: #92752b;
+        margin-bottom: 20px;
+    }
+
+    .footer-column a {
+        display: block;
+        text-decoration: none;
+        color: #777;
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .footer-column a:hover {
+        color: #222;
+    }
+
+    .copyright {
+        border-top: 1px solid #e7e2df;
+        margin-top: 55px;
+        padding-top: 25px;
+        text-align: center;
+        color: #aaa;
+        font-size: 10px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 900px) {
+
+        .nav-links {
+            display: none;
+        }
+
+        .search {
+            display: none;
+        }
+
+        .signup-wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .image-section {
+            min-height: 350px;
+        }
+
+        .form-section {
+            padding: 40px 25px;
+        }
+
+        .footer-content {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .main {
+            padding: 30px 15px;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+
+        .form-header {
+            display: block;
+        }
+
+        .login-link {
+            display: block;
+            margin-top: 10px;
+        }
+
+        .footer-content {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+    /* Field-level validation messages */
+.field-error {
+    display: block;
+    color: #b5473c;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 7px;
+    min-height: 0;
+}
+
+.form-group input.input-error {
+    border-bottom: 1px solid #b5473c;
+}
+
+.form-group input.input-success {
+    border-bottom: 1px solid #568565;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.terms-error {
+    color: #b5473c;
+    font-size: 10px;
+    margin-top: -17px;
+    margin-bottom: 18px;
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+    <% if (successMessage && successMessage.length > 0) { %>
+    <div class="alert alert-success">
+        <span>✓</span>
+        <%= successMessage[0] %>
+    </div>
+<% } %>
+
+<% if (errorMessage && errorMessage.length > 0) { %>
+    <div class="alert alert-error">
+        <span>!</span>
+        <%= errorMessage[0] %>
+    </div>
+<% } %>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+    <a href="/" class="logo">
+        ZEITELLE
+    </a>
+
+<nav class="nav-links">
+
+    <a href="/">COLLECTIONS</a>
+
+    <a href="/">HERITAGE</a>
+
+    <a href="/">BOUTIQUES</a>
+
+</nav>
+
+<div class="nav-right">
+
+    <span class="nav-icon">♡</span>
+
+    <span class="nav-icon">♙</span>
+
+    <span class="nav-icon">♧</span>
+
+    <input
+        class="search"
+        type="text"
+        placeholder="Search Masterpieces"
+    >
+
+</div>
+
+</header>
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+<div class="signup-wrapper">
+
+    <!-- =====================
+         IMAGE
+    ====================== -->
+
+    <section class="image-section">
+
+        <div class="image-content">
+
+            <h2>
+                The Art of<br>
+                Timing
+            </h2>
+
+            <p>
+                Join an exclusive circle of connoisseurs
+                who appreciate the intricate balance of
+                heritage and innovation.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================
+         FORM
+    ====================== -->
+
+    <section class="form-section">
+
+        <div class="form-header">
+
+            <h1>
+                Create an account
+            </h1>
+
+            <a
+                href="/login"
+                class="login-link"
+            >
+                log in instead →
+            </a>
+
+        </div>
+
+
+        <!-- SIGNUP FORM -->
+
+        <form
+            action="/send-otp"
+            method="POST"
+            id="signupForm"
+            novalidate
+        >
+
+            <!-- =====================
+                 FIRST + LAST NAME
+            ====================== -->
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        FIRST NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        name="firstName"
+                        placeholder="First Name"
+                        value="<%= typeof firstName !== 'undefined' ? firstName : '' %>"
+                        required
+                    >
+                    <small class="field-error" data-error="firstName"></small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        LAST NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        name="lastName"
+                        placeholder="Last Name"
+                        value="<%= typeof lastName !== 'undefined' ? lastName : '' %>"
+                        required
+                    >
+                    <small class="field-error" data-error="lastName"></small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================
+                 EMAIL
+            ====================== -->
+
+            <div class="form-group">
+
+                <label>
+                    EMAIL ADDRESS
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    value="<%= typeof email !== 'undefined' ? email : '' %>"
+                    required
+                >
+                <small class="field-error" data-error="email"></small>
+
+            </div>
+
+
+            <!-- =====================
+                 PASSWORD
+            ====================== -->
+
+  <div class="form-row">
+
+    <!-- PASSWORD -->
+
+    <div class="form-group">
+
+        <label>
+            PASSWORD
+        </label>
+
+        <div class="password-wrapper">
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+
+            <button
+                type="button"
+                class="show-password"
+                onclick="togglePassword('password', this)"
+            >
+                SHOW
+            </button>
+
+        </div>
+        <small class="field-error" data-error="password"></small>
+
+    </div>
+
+
+    <!-- CONFIRM PASSWORD -->
+
+    <div class="form-group">
+
+        <label>
+            CONFIRM PASSWORD
+        </label>
+
+        <div class="password-wrapper">
+
+            <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                placeholder="Confirm Password"
+                required
+            >
+
+            <button
+                type="button"
+                class="show-password"
+                onclick="togglePassword('confirmPassword', this)"
+            >
+                SHOW
+            </button>
+
+        </div>
+        <small class="field-error" data-error="confirmPassword"></small>
+
+    </div>
+
+</div>
+
+            <!-- =====================
+                 PASSWORD INFO
+            ====================== -->
+
+            <p class="password-info">
+
+                Password must contain at least 8 characters,
+                including alphabets, numbers, and special characters.
+
+            </p>
+
+
+
+            <!-- =====================
+                 TERMS
+            ====================== -->
+
+            <div class="terms">
+
+                <input
+                    type="checkbox"
+                    name="terms"
+                    required
+                >
+
+                <span>
+
+                    By creating an account, I agree to our
+
+                    <a href="/">
+                        Terms of use
+                    </a>
+
+                    and
+
+                    <a href="/">
+                        Privacy Policy
+                    </a>.
+
+                </span>
+
+            </div>
+            <small class="field-error terms-error" data-error="terms"></small>
+
+
+            <!-- =====================
+                 Account verfication
+            ====================== -->
+
+            <button
+                type="submit"
+                class="create-button"
+            >
+                CONTINUE TO VERIFICATION
+            </button>
+
+
+            <!-- =====================
+                 GOOGLE
+            ====================== -->
+
+            <div class="or">
+                OR
+            </div>
+
+
+            <button
+                type="button"
+                class="google-button"
+                onclick="window.location.href='/auth/google'"
+            >
+
+                ● &nbsp; SIGN UP WITH GOOGLE
+
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+<div class="footer-content">
+
+    <div>
+
+        <div class="footer-logo">
+            ZEITELLE
+        </div>
+
+        <p class="footer-description">
+
+            Defining the intersection of horological
+            heritage and contemporary luxury for
+            the modern collector.
+
+        </p>
+
+    </div>
+
+
+    <div class="footer-column">
+
+        <h3>
+            EXPLORE
+        </h3>
+
+        <a href="/">
+            Collections
+        </a>
+
+        <a href="/">
+            New Arrivals
+        </a>
+
+    </div>
+
+
+    <div class="footer-column">
+
+        <h3>
+            ASSISTANCE
+        </h3>
+
+        <a href="/">
+            Shipping & Returns
+        </a>
+
+        <a href="/">
+            Contact Us
+        </a>
+
+        <a href="/">
+            About Us
+        </a>
+
+        <a href="/">
+            Refer & Earn
+        </a>
+
+    </div>
+
+
+    <div class="footer-column">
+
+        <h3>
+            LEGAL
+        </h3>
+
+        <a href="/">
+            Privacy Policy
+        </a>
+
+        <a href="/">
+            Terms of Service
+        </a>
+
+        <a href="/">
+            Our Story
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="copyright">
+
+    © 2024 Zeitelle. All rights reserved.
+
+</div>
+</footer>
+
+
+
+
+<script>
+
+
+/* =========================
+   PASSWORD SHOW / HIDE
+========================= */
+
+function togglePassword(inputId, button) {
+
+    const input = document.getElementById(inputId);
+
+    if (!input) return;
+
+    const isPasswordHidden = input.type === "password";
+
+    input.type = isPasswordHidden ? "text" : "password";
+
+    button.textContent = isPasswordHidden ? "HIDE" : "SHOW";
+}
+
+const signupForm = document.getElementById("signupForm");
+
+const firstNameInput = document.querySelector('[name="firstName"]');
+const lastNameInput = document.querySelector('[name="lastName"]');
+const emailInput = document.querySelector('[name="email"]');
+const passwordInput = document.getElementById("password");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+const termsInput = document.querySelector('[name="terms"]');
+
+const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+
+
+
+// SHOW ERROR FOR 3 SECONDS
+const errorTimers = {};
+
+function showFieldError(fieldName, message) {
+
+    const errorElement = document.querySelector(
+        `[data-error="${fieldName}"]`
+    );
+
+    const input = document.querySelector(`[name="${fieldName}"]`);
+
+    if (errorElement) {
+
+        // Cancel the previous timer for this field
+        clearTimeout(errorTimers[fieldName]);
+
+        errorElement.textContent = message;
+
+        // Remove message after 3 seconds
+        errorTimers[fieldName] = setTimeout(() => {
+
+            if (errorElement.textContent === message) {
+                errorElement.textContent = "";
+            }
+
+        }, 3000);
+    }
+
+    if (input && fieldName !== "terms") {
+        input.classList.add("input-error");
+        input.classList.remove("input-success");
+    }
+}
+
+
+
+// CLEAR ERROR
+function clearFieldError(fieldName) {
+    const errorElement = document.querySelector(
+        `[data-error="${fieldName}"]`
+    );
+
+    const input = document.querySelector(`[name="${fieldName}"]`);
+
+    if (errorElement) {
+        errorElement.textContent = "";
+    }
+
+    if (input) {
+        input.classList.remove("input-error", "input-success");
+    }
+}
+
+
+// MARK VALID
+function markFieldValid(fieldName) {
+    clearFieldError(fieldName);
+
+    const input = document.querySelector(`[name="${fieldName}"]`);
+
+    if (input && fieldName !== "terms") {
+        input.classList.add("input-success");
+    }
+}
+
+
+// FIRST NAME
+function validateFirstName() {
+    const value = firstNameInput.value.trim();
+
+    if (!value) {
+        showFieldError("firstName", "Please enter your first name.");
+        return false;
+    }
+
+    if (!namePattern.test(value)) {
+        showFieldError("firstName", "First name can contain only letters and spaces.");
+        return false;
+    }
+
+    markFieldValid("firstName");
+    return true;
+}
+
+
+// LAST NAME
+function validateLastName() {
+    const value = lastNameInput.value.trim();
+
+    if (!value) {
+        showFieldError("lastName", "Please enter your last name.");
+        return false;
+    }
+
+    if (!namePattern.test(value)) {
+        showFieldError("lastName", "Last name can contain only letters and spaces.");
+        return false;
+    }
+
+    markFieldValid("lastName");
+    return true;
+}
+
+
+// EMAIL
+function validateEmail() {
+    const value = emailInput.value.trim();
+
+    if (!value) {
+        showFieldError("email", "Please enter your email address.");
+        return false;
+    }
+
+    if (!emailPattern.test(value)) {
+        showFieldError("email", "Please enter a valid email address.");
+        return false;
+    }
+
+    markFieldValid("email");
+    return true;
+}
+
+
+// PASSWORD
+function validatePassword() {
+    const value = passwordInput.value;
+
+    if (!value) {
+        showFieldError("password", "Please enter a password.");
+        return false;
+    }
+
+    if (value.length < 8) {
+        showFieldError("password", "Password must contain at least 8 characters.");
+        return false;
+    }
+
+    if (!passwordPattern.test(value)) {
+        showFieldError("password", "Include letters, numbers and a special character.");
+        return false;
+    }
+
+    markFieldValid("password");
+
+    if (confirmPasswordInput.value) {
+        validateConfirmPassword();
+    }
+
+    return true;
+}
+
+
+// CONFIRM PASSWORD
+function validateConfirmPassword() {
+    const value = confirmPasswordInput.value;
+
+    if (!value) {
+        showFieldError("confirmPassword", "Please confirm your password.");
+        return false;
+    }
+
+    if (value !== passwordInput.value) {
+        showFieldError("confirmPassword", "Passwords do not match.");
+        return false;
+    }
+
+    markFieldValid("confirmPassword");
+    return true;
+}
+
+
+// TERMS
+function validateTerms() {
+    if (!termsInput.checked) {
+        showFieldError(
+            "terms",
+            "Please agree to the Terms of Use and Privacy Policy."
+        );
+        return false;
+    }
+
+    clearFieldError("terms");
+    return true;
+}
+
+
+// LIVE VALIDATION
+firstNameInput.addEventListener("input", validateFirstName);
+lastNameInput.addEventListener("input", validateLastName);
+emailInput.addEventListener("input", validateEmail);
+passwordInput.addEventListener("input", validatePassword);
+confirmPasswordInput.addEventListener("input", validateConfirmPassword);
+termsInput.addEventListener("change", validateTerms);
+
+
+// FORM SUBMISSION
+signupForm.addEventListener("submit", function(event) {
+
+    const isFirstNameValid = validateFirstName();
+    const isLastNameValid = validateLastName();
+    const isEmailValid = validateEmail();
+    const isPasswordValid = validatePassword();
+    const isConfirmPasswordValid = validateConfirmPassword();
+    const isTermsValid = validateTerms();
+
+    const isFormValid =
+        isFirstNameValid &&
+        isLastNameValid &&
+        isEmailValid &&
+        isPasswordValid &&
+        isConfirmPasswordValid &&
+        isTermsValid;
+
+    if (!isFormValid) {
+        event.preventDefault();
+
+        const firstInvalid = signupForm.querySelector(".input-error");
+
+        if (firstInvalid) {
+            firstInvalid.focus();
+        } else if (!isTermsValid) {
+            termsInput.focus();
+        }
+    }
+});
+
+
+// AUTO DISMISS SERVER MESSAGES
+setTimeout(() => {
+    document.querySelectorAll(".alert:not(.dynamic-alert)")
+        .forEach(alert => {
+            alert.style.opacity = "0";
+
+            setTimeout(() => alert.remove(), 300);
+        });
+}, 3000);
+
+</script>
+
+
+
+</body>
+
+</html>

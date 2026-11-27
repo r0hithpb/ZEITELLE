@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buy Now Checkout | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf9f6;
+            color: #292720;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            height: 82px;
+            background: #fff;
+            border-bottom: 1px solid #eae6dc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            letter-spacing: 5px;
+            color: #806400;
+        }
+
+        .page {
+            max-width: 1180px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #a58b58;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 400;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .section {
+            background: #fff;
+            border: 1px solid #eae6dc;
+            padding: 27px;
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 400;
+        }
+
+        .add-link,
+        .edit-link {
+            color: #927644;
+            font-size: 12px;
+            letter-spacing: .5px;
+        }
+
+        .add-link:hover,
+        .edit-link:hover {
+            text-decoration: underline;
+        }
+
+        .address-card {
+            border: 1px solid #e8e3d8;
+            padding: 19px;
+            margin-bottom: 13px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: border-color .2s;
+        }
+
+        .address-card:has(input:checked) {
+            border-color: #a58b58;
+            background: #fcfbf8;
+        }
+
+        .address-card input {
+            margin-top: 4px;
+            accent-color: #94794c;
+        }
+
+        .address-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .address-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .address-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .default-tag {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: #927644;
+            border: 1px solid #d9c9a9;
+            padding: 4px 7px;
+            white-space: nowrap;
+        }
+
+        .address-details p {
+            color: #77736b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .empty-address {
+            text-align: center;
+            padding: 35px 15px;
+            border: 1px dashed #d9d1c3;
+        }
+
+        .empty-address p {
+            color: #77736b;
+            font-size: 13px;
+            margin-bottom: 17px;
+        }
+
+        .gold-link {
+            display: inline-block;
+            background: #927644;
+            color: #fff;
+            padding: 11px 19px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .order-item img {
+            width: 75px;
+            height: 85px;
+            object-fit: cover;
+            background: #f3f0e9;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 15px;
+            font-weight: 400;
+            margin-bottom: 6px;
+        }
+
+        .item-info p {
+            color: #858077;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .item-price {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #77736b;
+        }
+
+        .summary-total {
+            border-top: 1px solid #eae6dc;
+            padding-top: 18px;
+            margin-top: 20px;
+            color: #292720;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .continue-button {
+            width: 100%;
+            border: none;
+            background: #927644;
+            color: #fff;
+            padding: 16px;
+            margin-top: 25px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .continue-button:hover {
+            background: #78613a;
+        }
+
+        .continue-button:disabled {
+            background: #c8c1b5;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #927644;
+            letter-spacing: 1px;
+        }
+
+        /* CHECKOUT NOTIFICATIONS */
+
+        .checkout-alert {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px 20px;
+            margin-bottom: 22px;
+            animation: alertSlide .35s ease;
+        }
+
+        .success-alert {
+            background: #f5f7f0;
+            border: 1px solid #dce5d0;
+            color: #536746;
+        }
+
+        .error-alert {
+            background: #fbf3f1;
+            border: 1px solid #ead5d0;
+            color: #a34e42;
+        }
+
+        .alert-icon {
+            width: 29px;
+            height: 29px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 15px;
+        }
+
+        .checkout-alert strong {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .checkout-alert p {
+            margin-top: 4px;
+            font-size: 11px;
+            opacity: .8;
+        }
+
+        @keyframes alertSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        /* BUY NOW COUPON SECTION */
+
+        .coupon-section {
+            margin-top: 22px;
+            padding: 17px 0;
+            border-top: 1px solid #eeeae2;
+            border-bottom: 1px solid #eeeae2;
+        }
+
+        .coupon-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 13px;
+        }
+
+        .coupon-input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .coupon-input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ded8cb;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            outline: none;
+        }
+
+        .coupon-input:focus {
+            border-color: #927644;
+        }
+
+        .coupon-apply-btn {
+            padding: 0 16px;
+            border: none;
+            background: #927644;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .available-coupon {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px dashed #d9c9a9;
+            background: #fcfbf8;
+        }
+
+        .coupon-info {
+            min-width: 0;
+        }
+
+        .coupon-info strong {
+            display: block;
+            font-size: 12px;
+            color: #806400;
+            margin-bottom: 4px;
+        }
+
+        .coupon-info p {
+            font-size: 10px;
+            color: #858077;
+            line-height: 1.5;
+        }
+
+        .coupon-select-btn {
+            border: none;
+            background: transparent;
+            color: #927644;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .no-coupons {
+            font-size: 11px;
+            color: #858077;
+            margin-top: 10px;
+        }
+
+        @media(max-width: 800px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .page {
+                margin-top: 30px;
+                padding: 0 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/" class="logo">ZEITELLE</a>
+    </header>
+
+    <main class="page">
+
+        <div class="page-heading">
+            <p class="eyebrow">ZEITELLE / EXCLUSIVE PURCHASE</p>
+            <h1>Buy Now Checkout</h1>
+        </div>
+
+        <div class="checkout-layout">
+
+            <div>
+                <section class="section">
+
+                    <div class="section-heading">
+                        <h2>Delivery Address</h2>
+
+                        <a
+                            href="/profile/addresses/add?returnTo=buy-now&productId=<%= encodeURIComponent(items[0].product._id.toString()) %>&size=<%= encodeURIComponent(items[0].size) %>&quantity=<%= items[0].quantity %>"
+                            class="add-link"
+                        >
+                            + ADD NEW ADDRESS
+                        </a>
+                    </div>
+
+                    <!-- SUCCESS NOTIFICATION -->
+
+                    <% if (successMessage && successMessage.length > 0) { %>
+
+                        <div class="checkout-alert success-alert">
+                            <span class="alert-icon">✓</span>
+
+                            <div>
+                                <strong><%= successMessage[0] %></strong>
+                                <p>Your delivery address has been saved successfully.</p>
+                            </div>
+                        </div>
+
+                    <% } %>
+
+                    <!-- ERROR NOTIFICATION -->
+
+                    <% if (errorMessage && errorMessage.length > 0) { %>
+
+                        <div class="checkout-alert error-alert">
+                            <span class="alert-icon">!</span>
+
+                            <div>
+                                <strong><%= errorMessage[0] %></strong>
+                            </div>
+                        </div>
+
+                    <% } %>
+
+                    <!-- SAVED ADDRESSES -->
+
+                    <% if (user.address && user.address.length > 0) { %>
+
+                        <% user.address.forEach(address => { %>
+
+                            <div class="address-card">
+
+                                <input
+                                    type="radio"
+                                    name="selectedAddress"
+                                    form="buyNowCheckoutForm"
+                                    value="<%= address._id %>"
+                                    <%= selectedAddress && selectedAddress._id.toString() === address._id.toString() ? "checked" : "" %>
+                                >
+
+                                <div class="address-details">
+
+                                    <div class="address-top">
+                                        <span class="address-name">
+                                            <%= address.fullName %>
+                                        </span>
+
+                                        <% if (address.isDefault) { %>
+                                            <span class="default-tag">DEFAULT</span>
+                                        <% } %>
+                                    </div>
+
+                                    <p>
+                                        <%= address.street %><br>
+                                        <%= address.city %>,
+                                        <%= address.state %> -
+                                        <%= address.pincode %><br>
+                                        Phone: <%= address.phone %>
+                                    </p>
+
+                                </div>
+
+                                <a
+                                    href="/profile/addresses/edit/<%= address._id %>?returnTo=buy-now&productId=<%= encodeURIComponent(items[0].product._id.toString()) %>&size=<%= encodeURIComponent(items[0].size) %>&quantity=<%= items[0].quantity %>"
+                                    class="edit-link"
+                                >
+                                    EDIT
+                                </a>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <div class="empty-address">
+                            <p>You haven't saved a delivery address yet.</p>
+
+                            <a
+                                href="/profile/addresses/add?returnTo=buy-now&productId=<%= encodeURIComponent(items[0].product._id.toString()) %>&size=<%= encodeURIComponent(items[0].size) %>&quantity=<%= items[0].quantity %>"
+                                class="gold-link"
+                            >
+                                ADD DELIVERY ADDRESS
+                            </a>
+                        </div>
+
+                    <% } %>
+
+                </section>
+            </div>
+
+            <aside class="section">
+
+                <div class="section-heading">
+                    <h2>Order Summary</h2>
+                </div>
+
+                <% items.forEach(item => { %>
+
+                    <div class="order-item">
+
+                        <img
+                            src="<%= item.product.image && item.product.image.length ? item.product.image[0] : '/images/placeholder.png' %>"
+                            alt="<%= item.product.productName %>"
+                        >
+
+                        <div class="item-info">
+
+                            <h3><%= item.product.productName %></h3>
+
+                            <p>
+                                Quantity: <%= item.quantity %><br>
+                                Case Diameter: <%= item.size %> mm
+                            </p>
+
+                        </div>
+
+                        <div class="item-price">
+                            ₹<%= (Number(item.product.price) * Number(item.quantity)).toLocaleString("en-IN") %>
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+                <!-- ORIGINAL PRICE -->
+
+                <div class="summary-row">
+                    <span>Original Price</span>
+
+                    <span>
+                        ₹<%= pricing.originalTotal.toLocaleString("en-IN") %>
+                    </span>
+                </div>
+
+                <!-- DISCOUNT -->
+
+                <% if (pricing.discount > 0) { %>
+
+                    <div class="summary-row">
+                        <span>Discount</span>
+
+                        <span style="color: #32805a;">
+                            -₹<%= pricing.discount.toLocaleString("en-IN") %>
+                        </span>
+                    </div>
+
+                <% } %>
+
+                <!-- SUBTOTAL -->
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+
+                    <span>
+                        ₹<%= pricing.subtotal.toLocaleString("en-IN") %>
+                    </span>
+                </div>
+                <!-- COUPON DISCOUNT -->
+<div
+    class="summary-row"
+    id="buyNowCouponDiscountRow"
+    style="display:none;"
+>
+    <span>Coupon Discount</span>
+
+    <span style="color:#32805a;" id="buyNowCouponDiscount">
+        -₹0
+    </span>
+</div>
+
+
+                <!-- COUPON SECTION -->
+
+                <div class="coupon-section">
+
+                    <h3>Apply Coupon</h3>
+
+                    <div class="coupon-input-group">
+
+                        <input
+                            type="text"
+                            id="buyNowCouponCode"
+                            name="couponCode"
+                            form="buyNowCheckoutForm"
+                            class="coupon-input"
+                            placeholder="Enter coupon code"
+                            autocomplete="off"
+                        >
+
+                        <button
+                            type="button"
+                            class="coupon-apply-btn"
+                            id="buyNowApplyCoupon"
+                        >
+                            APPLY
+                        </button>
+
+                        <button
+                            type="button"
+                            class="coupon-apply-btn"
+                            id="buyNowRemoveCoupon"
+                            style="display:none; background:#77736b;"
+                        >
+                            REMOVE
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="buyNowCouponMessage"
+                        style="font-size:11px; margin-top:10px;"
+                    ></div>
+
+
+                    <% if (availableCoupons && availableCoupons.length > 0) { %>
+
+                        <p style="font-size:11px; color:#858077; margin-top:15px;">
+                            Available Coupons
+                        </p>
+
+                        <% availableCoupons.forEach(coupon => { %>
+
+                            <div class="available-coupon">
+
+                                <div class="coupon-info">
+
+                                    <strong><%= coupon.code %></strong>
+
+                                    <p><%= coupon.description %></p>
+
+                                    <% if (coupon.minOrderAmount > 0) { %>
+                                        <p>
+                                            Minimum order:
+                                            ₹<%= Number(coupon.minOrderAmount).toLocaleString("en-IN") %>
+                                        </p>
+                                    <% } %>
+
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="coupon-select-btn"
+                                    data-code="<%= coupon.code %>"
+                                >
+                                    APPLY
+                                </button>
+
+                            </div>
+
+                        <% }) %>
+
+                    <% } else { %>
+
+                        <p class="no-coupons">
+                            No coupons are currently available.
+                        </p>
+
+                    <% } %>
+
+                </div>
+
+
+
+
+
+
+
+                <!-- TAX (18% GST INCLUDED) -->
+
+                <div class="summary-row">
+                    <span>Tax (18% included)</span>
+
+                    <span>
+                        ₹<%= Number(pricing.taxAmount).toLocaleString("en-IN") %>
+                    </span>
+                </div>
+
+                <p style="
+                    margin-top: 8px;
+                    font-size: 11px;
+                    color: #858077;
+                ">
+                    Tax is included in the product prices and is not added again.
+                </p>
+
+
+
+
+
+                <!-- DELIVERY -->
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+
+                    <span>
+                        <% if (pricing.shippingCharge === 0) { %>
+
+                            <span style="color: #32805a;">
+                                FREE
+                            </span>
+
+                        <% } else { %>
+
+                            ₹<%= pricing.shippingCharge.toLocaleString("en-IN") %>
+
+                        <% } %>
+                    </span>
+                </div>
+
+                <% if (pricing.shippingCharge === 0) { %>
+
+                    <p style="
+                        margin-top: 12px;
+                        font-size: 11px;
+                        color: #32805a;
+                    ">
+                        You have qualified for free shipping!
+                    </p>
+
+                <% } else { %>
+
+                    <p style="
+                        margin-top: 12px;
+                        font-size: 11px;
+                        color: #858077;
+                    ">
+                        Get free shipping on orders of ₹10,000 or above.
+                    </p>
+
+                <% } %>
+
+                <!-- TOTAL -->
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+
+                <span
+                    id="buyNowTotal"
+                    data-original-total="<%= pricing.totalAmount %>"
+                >
+                    ₹<%= Number(pricing.totalAmount).toLocaleString("en-IN") %>
+                </span>
+                </div>
+
+                <!-- BUY NOW CHECKOUT FORM -->
+
+                <form
+                    id="buyNowCheckoutForm"
+                    action="/orders/buy-now"
+                    method="POST"
+                >
+
+                    <input
+                        type="hidden"
+                        name="productId"
+                        value="<%= items[0].product._id %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="size"
+                        value="<%= items[0].size %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="quantity"
+                        value="<%= items[0].quantity %>"
+                    >
+
+                    <button
+                        type="submit"
+                        class="continue-button"
+                        <%= !user.address || user.address.length === 0 ? "disabled" : "" %>
+                    >
+                        CONTINUE TO PAYMENT
+                    </button>
+
+                </form>
+
+            </aside>
+
+        </div>
+
+        <a href="/" class="back-link">← CONTINUE SHOPPING</a>
+
+    </main>
+
+
+
+<script>
+    document.querySelectorAll(".address-card").forEach(card => {
+
+        card.addEventListener("click", function(event) {
+
+            if (event.target.closest("a")) {
+                return;
+            }
+
+            const radio = this.querySelector('input[type="radio"]');
+
+            if (radio && !radio.checked) {
+                radio.click();
+            }
+
+        });
+
+    });
+</script>
+
+
+<script>
+    const checkoutForm = document.getElementById("buyNowCheckoutForm");
+
+    checkoutForm.addEventListener("submit", function(event) {
+
+        const selectedAddress = document.querySelector(
+            'input[name="selectedAddress"]:checked'
+        );
+
+        if (!selectedAddress) {
+            event.preventDefault();
+            alert("Please select a delivery address before continuing.");
+        }
+
+    });
+</script>
+
+
+
+
+
+<script>
+    const couponInput = document.getElementById("buyNowCouponCode");
+    const applyCouponButton = document.getElementById("buyNowApplyCoupon");
+    const removeCouponButton = document.getElementById("buyNowRemoveCoupon");
+    const couponMessage = document.getElementById("buyNowCouponMessage");
+
+    let isCouponApplied = false;
+    let isApplyingCoupon = false;
+
+    const couponDiscountRow = document.getElementById("buyNowCouponDiscountRow");
+    const couponDiscountElement = document.getElementById("buyNowCouponDiscount");
+    const totalElement = document.getElementById("buyNowTotal");
+
+    const originalTotal = Number(totalElement.dataset.originalTotal);
+
+    const formatPrice = amount => {
+        return Number(amount).toLocaleString("en-IN", {
+            maximumFractionDigits: 2
+        });
+    };
+
+    // Reset coupon display
+    const resetCouponDisplay = () => {
+        couponDiscountRow.style.display = "none";
+        couponDiscountElement.textContent = "-₹0";
+
+        totalElement.textContent = `₹${formatPrice(originalTotal)}`;
+
+        applyCouponButton.style.display = "block";
+        removeCouponButton.style.display = "none";
+    };
+
+    // Apply a coupon code (used by BOTH the main APPLY button and the offer buttons)
+    const applyCoupon = async (rawCode) => {
+
+        if (isCouponApplied || isApplyingCoupon) return;
+
+        const code = String(rawCode || "").trim().toUpperCase();
+
+        if (!code) {
+            couponMessage.style.color = "#a34e42";
+            couponMessage.textContent = "Please enter or select a coupon code.";
+            couponInput.focus();
+            return;
+        }
+
+        isApplyingCoupon = true;
+
+        applyCouponButton.disabled = true;
+        applyCouponButton.textContent = "PLEASE WAIT";
+        couponMessage.textContent = "";
+
+        try {
+            const response = await fetch("/orders/buy-now/apply-coupon", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    productId: checkoutForm.elements.productId.value,
+                    size: checkoutForm.elements.size.value,
+                    quantity: checkoutForm.elements.quantity.value,
+                    couponCode: code
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Unable to apply coupon.");
+            }
+
+            couponInput.value = result.couponCode;
+
+            isCouponApplied = true;
+            couponInput.readOnly = true;
+
+            document.querySelectorAll(".coupon-select-btn").forEach(button => {
+                button.disabled = true;
+            });
+
+            couponDiscountElement.textContent =
+                `-₹${formatPrice(result.couponDiscount)}`;
+
+            couponDiscountRow.style.display = "flex";
+
+            totalElement.textContent =
+                `₹${formatPrice(result.pricing.totalAmount)}`;
+
+            couponMessage.style.color = "#32805a";
+            couponMessage.textContent = result.message;
+
+            // Hide Apply and show Remove
+            applyCouponButton.style.display = "none";
+            removeCouponButton.style.display = "block";
+
+        } catch (error) {
+
+            resetCouponDisplay();
+
+            couponMessage.style.color = "#a34e42";
+            couponMessage.textContent = error.message;
+
+        } finally {
+            isApplyingCoupon = false;
+            applyCouponButton.disabled = false;
+            applyCouponButton.textContent = "APPLY";
+        }
+    };
+
+    // Main APPLY button
+    applyCouponButton.addEventListener("click", function() {
+        applyCoupon(couponInput.value);
+    });
+
+    // Pressing Enter in the coupon box applies it
+    couponInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            applyCoupon(couponInput.value);
+        }
+    });
+
+    // Offer buttons: ONE click applies the coupon and updates the total
+    document.querySelectorAll(".coupon-select-btn").forEach(button => {
+        button.addEventListener("click", function() {
+            if (isCouponApplied || isApplyingCoupon) return;
+
+            couponInput.value = this.dataset.code;
+            applyCoupon(this.dataset.code);
+        });
+    });
+
+    // Reset coupon display when the typed code changes
+    couponInput.addEventListener("input", function() {
+        if (isCouponApplied || isApplyingCoupon) return;
+
+        resetCouponDisplay();
+
+        couponMessage.textContent = "";
+        couponMessage.style.color = "#a34e42";
+    });
+
+    // Remove applied coupon
+    removeCouponButton.addEventListener("click", function() {
+
+        isCouponApplied = false;
+        couponInput.readOnly = false;
+
+        document.querySelectorAll(".coupon-select-btn").forEach(button => {
+            button.disabled = false;
+        });
+
+        couponInput.value = "";
+
+        resetCouponDisplay();
+
+        couponMessage.style.color = "#77736b";
+        couponMessage.textContent = "Coupon removed successfully.";
+
+    });
+</script>
+
+
+
+
+<script src="/js/checkoutMessages.js"></script>
+
+</body>
+</html>

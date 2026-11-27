@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Edit Product | Zeitelle</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/adminEditProduct.css"
+    >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
+
+    <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"
+    ></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     ADMIN SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="sidebar-logo">
+        ZEITELLE
+    </div>
+
+
+    <nav class="sidebar-nav">
+
+        <a href="/admin/dashboard">
+            Dashboard
+        </a>
+
+        <a href="/admin/orders">
+            Orders
+        </a>
+
+        <a href="/admin/users">
+            Customers
+        </a>
+
+        <a
+            href="/admin/products"
+            class="active"
+        >
+            Inventory
+        </a>
+
+        <a href="/admin/categories">
+            Categories
+        </a>
+
+        <a href="/admin/coupons">
+            Coupons
+        </a>
+
+        <a href="/admin/offers">
+            Offers
+        </a>
+
+    </nav>
+
+
+    <div class="sidebar-bottom">
+
+        <button
+            type="button"
+            id="logoutButton"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main class="main-content">
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-title">
+            Inventory
+        </div>
+
+        <div class="admin-name">
+            ADMIN
+        </div>
+
+    </header>
+
+
+
+    <!-- PAGE CONTENT -->
+
+    <section class="content">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="page-header">
+
+            <div>
+
+                <h1>
+                    Edit Product
+                </h1>
+
+                <p>
+                    Update the details and images of this product.
+                </p>
+
+            </div>
+
+
+            <a
+                href="/admin/products"
+                class="back-link"
+            >
+                ← Back to Products
+            </a>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PRODUCT FORM
+        ================================================= -->
+
+        <form
+            id="productForm"
+            action="/admin/products/edit/<%= product._id %>"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+
+            <!-- =============================================
+                 BASIC INFORMATION
+            ============================================== -->
+
+            <section class="form-section">
+
+                <h2 class="section-title">
+                    Basic Information
+                </h2>
+
+
+                <!-- PRODUCT NAME -->
+
+                <div class="form-group">
+
+                    <label for="productName">
+                        Product Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        name="productName"
+                        value="<%= product.productName || '' %>"
+                        autocomplete="off"
+                    >
+
+                    <span
+                        class="field-error"
+                        id="productNameError"
+                    ></span>
+
+                </div>
+
+
+
+                <!-- BRAND -->
+
+                <div class="form-group">
+
+                    <label for="brandSelect">
+                        Brand
+                    </label>
+
+                    <select
+                        id="brandSelect"
+                    >
+
+                        <option value="">
+                            Select Brand
+                        </option>
+
+                        <option
+                            value="ZEITELLE"
+                            <%= product.brand === "ZEITELLE" ? "selected" : "" %>
+                        >
+                            ZEITELLE
+                        </option>
+
+                        <option
+                            value="OTHER"
+                            <%= product.brand !== "ZEITELLE" && product.brand ? "selected" : "" %>
+                        >
+                            Other
+                        </option>
+
+                    </select>
+
+
+                    <input
+                        type="text"
+                        id="brandCustom"
+                        class="custom-input"
+                        placeholder="Enter brand name"
+                        value="<%= product.brand && product.brand !== 'ZEITELLE' ? product.brand : '' %>"
+                        autocomplete="off"
+                    >
+
+
+                    <input
+                        type="hidden"
+                        name="brand"
+                        id="brand"
+                        value="<%= product.brand || '' %>"
+                    >
+
+
+                    <span
+                        class="field-error"
+                        id="brandError"
+                    ></span>
+
+                </div>
+
+
+
+
+
+
+
+
+<!-- CATEGORY -->
+
+<div class="form-group">
+
+    <label for="categorySelect">Category</label>
+
+    <select id="categorySelect">
+
+        <option value="">Select Category</option>
+
+        <% if (categories && categories.length > 0) { %>
+            <% categories.forEach(category => { %>
+                <option
+                    value="<%= category.name %>"
+                    <%= product.category === category.name ? "selected" : "" %>
+                >
+                    <%= category.name %>
+                </option>
+            <% }) %>
+        <% } %>
+
+        <option
+            value="OTHER"
+            <%= !(categories || []).some(category => category.name === product.category) ? "selected" : "" %>
+        >
+            Other
+        </option>
+
+    </select>
+
+    <input
+        type="text"
+        id="categoryCustom"
+        class="custom-input"
+        placeholder="Enter category"
+        value="<%= !(categories || []).some(category => category.name === product.category) ? (product.category || '') : '' %>"
+        autocomplete="off"
+    >
+
+    <input
+        type="hidden"
+        name="category"
+        id="category"
+        value="<%= product.category || '' %>"
+    >
+
+    <span class="field-error" id="categoryError"></span>
+
+</div>
+
+
+
+
+
+
+
+                <!-- GENDER -->
+
+                <div class="form-group">
+
+                    <label for="gender">
+                        Gender
+                    </label>
+
+                    <select
+                        id="gender"
+                        name="gender"
+                    >
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option
+                            value="Men"
+                            <%= product.gender === "Men" ? "selected" : "" %>
+                        >
+                            Men
+                        </option>
+
+                        <option
+                            value="Women"
+                            <%= product.gender === "Women" ? "selected" : "" %>
+                        >
+                            Women
+                        </option>
+
+                        <option
+                            value="Unisex"
+                            <%= product.gender === "Unisex" ? "selected" : "" %>
+                        >
+                            Unisex
+                        </option>
+
+                    </select>
+
+
+                    <span
+                        class="field-error"
+                        id="genderError"
+                    ></span>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =============================================
+                 PRODUCT DETAILS
+            ============================================== -->
+
+            <section class="form-section">
+
+                <h2 class="section-title">
+                    Product Details
+                </h2>
+
+
+                <div class="form-row">
+
+
+                        <!-- SELLING PRICE -->
+
+                <div class="form-group">
+
+                    <label for="price">
+                        Selling Price (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        value="<%= formData.price ?? product.price ?? '' %>"
+                        placeholder="Enter selling price"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <span class="field-error" id="priceError">
+                        <%= fieldErrors.price || '' %>
+                    </span>
+
+                </div>
+
+
+                <!-- ORIGINAL PRICE -->
+
+                <div class="form-group">
+
+                    <label for="orginalPrice">
+                        Original Price (Before Discount)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="orginalPrice"
+                        name="orginalPrice"
+                        value="<%= formData.orginalPrice ?? product.orginalPrice ?? '' %>"
+                        placeholder="Leave empty if no offer"
+                        min="0.01"
+                        step="0.01"
+                    >
+
+                    <span class="field-error" id="orginalPriceError">
+                        <%= fieldErrors.orginalPrice || '' %>
+                    </span>
+
+                </div>
+
+
+
+
+<!-- TOTAL STOCK - AUTOMATICALLY CALCULATED -->
+
+<div class="form-group">
+
+    <label for="stock">
+        Total Stock
+    </label>
+
+    <input
+        type="number"
+        id="stock"
+        value="<%= product.stock ?? 0 %>"
+        min="0"
+        step="1"
+        readonly
+    >
+
+    <p class="diameter-help">
+        Total stock is calculated automatically from the
+        quantities entered for each case diameter.
+    </p>
+
+    <span
+        class="field-error"
+        id="stockError"
+    ></span>
+
+</div>
+
+
+
+                <div class="form-row">
+
+
+                    <!-- SIZE -->
+
+                    
+<!-- CASE DIAMETERS: MULTIPLE SELECTION -->
+
+<div class="form-group case-diameter-selector">
+
+    <label>Case Diameter (mm)</label>
+
+    <p class="diameter-help">
+        Select all case diameters supported by this timepiece.
+    </p>
+
+    <%
+        const existingDiameters = Array.isArray(product.caseDiameters)
+            ? product.caseDiameters.map(Number)
+            : (
+                product.caseDiameter
+                    ? [Number(product.caseDiameter)]
+                    : []
+            );
+
+        const standardDiameters = [
+            28, 30, 32, 34, 36, 38,
+            40, 42, 44, 46, 48
+        ];
+    %>
+
+    <div class="diameter-options">
+
+        <% standardDiameters.forEach(diameter => { %>
+
+            <label class="diameter-option">
+
+                <input
+                    type="checkbox"
+                    class="diameter-checkbox"
+                    value="<%= diameter %>"
+                    <%= existingDiameters.includes(diameter) ? "checked" : "" %>
+                >
+
+                <span><%= diameter %> MM</span>
+
+            </label>
+
+        <% }) %>
+
+    </div>
+
+    <div class="custom-diameter-section">
+
+        <label for="customDiameter">
+            Add Custom Diameter (mm)
+        </label>
+
+        <div class="custom-diameter-row">
+
+            <input
+                type="number"
+                id="customDiameter"
+                min="1"
+                max="100"
+                step="0.1"
+                placeholder="e.g. 45 or 45.5"
+            >
+
+            <button
+                type="button"
+                id="addCustomDiameter"
+            >
+                ADD
+            </button>
+
+        </div>
+
+    </div>
+
+    <div
+        id="selectedDiameters"
+        class="selected-diameters"
+        aria-live="polite"
+    ></div>
+
+
+
+
+<div class="variant-stock-section">
+    <h3>Stock by Case Diameter</h3>
+    <p class="diameter-help">
+        Enter the available quantity for each selected diameter.
+    </p>
+
+    <div id="variantStockInputs" class="variant-stock-inputs"></div>
+
+    <span class="field-error" id="variantStockError"></span>
+</div>
+
+
+
+
+
+    <span
+        class="field-error"
+        id="sizeError"
+    ></span>
+
+    <input
+        type="hidden"
+        name="caseDiameters"
+        id="caseDiameters"
+        value="<%= existingDiameters.join(',') %>"
+    >
+
+    <input
+        type="hidden"
+        name="size"
+        id="size"
+        value="<%= product.size || '' %>"
+    >
+
+</div>
+
+
+
+
+                    <!-- WATER RESISTANCE -->
+
+                    <div class="form-group">
+
+                        <label for="waterResistanceSelect">
+                            Water Resistance
+                        </label>
+
+                        <select
+                            id="waterResistanceSelect"
+                        >
+
+                            <option value="">
+                                Select Water Resistance
+                            </option>
+
+                            <% 
+                                const waterOptions = [
+                                    "30",
+                                    "50",
+                                    "100",
+                                    "200",
+                                    "300",
+                                    "500"
+                                ];
+                            %>
+
+                            <% waterOptions.forEach(value => { %>
+
+                                <option
+                                    value="<%= value %>"
+                                    <%= String(product.waterResistance) === value ? "selected" : "" %>
+                                >
+                                    <%= value %> Meters
+                                </option>
+
+                            <% }) %>
+
+                            <option
+                                value="OTHER"
+                                <%= !waterOptions.includes(String(product.waterResistance)) ? "selected" : "" %>
+                            >
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <input
+                            type="number"
+                            id="waterResistanceCustom"
+                            class="custom-input"
+                            placeholder="Enter meters"
+                            min="0"
+                            value="<%= !waterOptions.includes(String(product.waterResistance)) ? product.waterResistance : '' %>"
+                        >
+
+
+                        <input
+                            type="hidden"
+                            name="waterResistance"
+                            id="waterResistance"
+                            value="<%= product.waterResistance ?? '' %>"
+                        >
+
+
+                        <span
+                            class="field-error"
+                            id="waterResistanceError"
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- WARRANTY -->
+
+                <div class="form-group">
+
+                    <label for="warrantySelect">
+                        Warranty Period
+                    </label>
+
+                    <select
+                        id="warrantySelect"
+                    >
+
+                        <option value="">
+                            Select Warranty
+                        </option>
+
+                        <option
+                            value="1 Year"
+                            <%= product.warrantyPeriod === "1 Year" ? "selected" : "" %>
+                        >
+                            1 Year
+                        </option>
+
+                        <option
+                            value="2 Years"
+                            <%= product.warrantyPeriod === "2 Years" ? "selected" : "" %>
+                        >
+                            2 Years
+                        </option>
+
+                        <option
+                            value="3 Years"
+                            <%= product.warrantyPeriod === "3 Years" ? "selected" : "" %>
+                        >
+                            3 Years
+                        </option>
+
+                        <option
+                            value="5 Years"
+                            <%= product.warrantyPeriod === "5 Years" ? "selected" : "" %>
+                        >
+                            5 Years
+                        </option>
+
+                        <option
+                            value="OTHER"
+                            <%= !["1 Year","2 Years","3 Years","5 Years"].includes(product.warrantyPeriod) ? "selected" : "" %>
+                        >
+                            Other
+                        </option>
+
+                    </select>
+
+
+                    <input
+                        type="text"
+                        id="warrantyCustom"
+                        class="custom-input"
+                        placeholder="Enter warranty period"
+                        value="<%= !["1 Year","2 Years","3 Years","5 Years"].includes(product.warrantyPeriod) ? product.warrantyPeriod : '' %>"
+                        autocomplete="off"
+                    >
+
+
+                    <input
+                        type="hidden"
+                        name="warrantyPeriod"
+                        id="warrantyPeriod"
+                        value="<%= product.warrantyPeriod || '' %>"
+                    >
+
+
+                    <span
+                        class="field-error"
+                        id="warrantyError"
+                    ></span>
+
+                </div>
+
+            </section> 
+
+
+
+            <!-- =============================================
+                 DESCRIPTION
+            ============================================== -->
+
+            <section class="form-section">
+
+                <h2 class="section-title">
+                    Description
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Product Description
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="7"
+                    ><%= product.description || '' %></textarea>
+
+
+                    <span
+                        class="field-error"
+                        id="descriptionError"
+                    ></span>
+
+                </div>
+
+            </section>
+
+
+
+
+<!-- EXISTING IMAGES -->
+
+<section class="form-section">
+    <h2 class="section-title">Current Product Images</h2>
+
+    <input
+        type="hidden"
+        name="removedImageIndexes"
+        id="removedImageIndexes"
+        value="[]"
+    >
+
+    <% if (product.image && product.image.length > 0) { %>
+        <div class="existing-images" id="existingImages">
+
+            <% product.image.forEach((image, index) => { %>
+                <div class="existing-image" data-image-index="<%= index %>">
+
+                    <span class="image-number">
+                        IMAGE <%= index + 1 %>
+                    </span>
+
+                    <img
+                        src="<%= image %>"
+                        alt="<%= product.productName %>"
+                    >
+
+                    <button
+                        type="button"
+                        class="remove-existing-image"
+                        data-index="<%= index %>"
+                        aria-label="Remove image <%= index + 1 %>"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+            <% }) %>
+
+        </div>
+
+        <p class="image-note">
+            Remove unwanted images, then click Update Product to save your changes.
+        </p>
+    <% } else { %>
+        <div class="no-images">No product images available.</div>
+    <% } %>
+</section>
+
+
+
+
+<!-- =============================================
+     ADD PRODUCT IMAGES
+============================================== -->
+
+<section class="form-section">
+
+    <h2 class="section-title">
+        Add Product Images
+    </h2>
+
+    <div class="form-group">
+
+        <label for="images">
+            Upload New Images
+        </label>
+
+        <input
+            type="file"
+            id="images"
+            name="images"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+        >
+
+        <p class="image-note">
+            You can add images up to the 13-image product limit.
+            Each image will be cropped and resized to
+            1200 × 1200 px.
+
+            New images will be added to the existing images
+            you keep. Remove unwanted existing images above
+            before saving your changes.
+
+            A product must have between 3 and 13 images in total.
+        </p>
+
+        <span
+            class="field-error"
+            id="imagesError"
+        ></span>
+
+        <div
+            id="previewContainer"
+            class="preview-container"
+        ></div>
+
+    </div>
+
+</section>
+
+  
+
+
+            <!-- =============================================
+                 ACTION BUTTONS
+            ============================================== -->
+
+            <div class="form-actions">
+
+                <a
+                    href="/admin/products"
+                    class="cancel-button"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="update-button"
+                >
+                    Update Product
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+</main>
+
+
+
+<!-- =========================================================
+     LOGOUT MODAL
+========================================================= -->
+
+<div
+    class="logout-modal"
+    id="logoutModal"
+>
+
+    <div class="logout-box">
+
+        <h3>
+            Logout
+        </h3>
+
+        <p>
+            Are you sure you want to logout from the admin panel?
+        </p>
+
+
+        <div class="logout-actions">
+
+            <button
+                type="button"
+                id="cancelLogout"
+            >
+                Cancel
+            </button>
+
+
+            <form
+                action="/admin/logout"
+                method="POST"
+            >
+
+                <button type="submit">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     IMAGE CROP MODAL
+========================================================= -->
+
+<div
+    class="image-crop-modal-overlay"
+    id="imageCropModal"
+>
+
+    <div class="image-crop-modal">
+
+        <div class="crop-modal-header">
+
+            <div>
+
+                <h3>
+                    Crop Product Image
+                </h3>
+
+                <p>
+                    Adjust the image before uploading.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="crop-close-btn"
+                id="cropCloseBtn"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <div class="crop-image-container">
+
+            <img
+                id="cropImage"
+                src=""
+                alt="Image to crop"
+            >
+
+        </div>
+
+
+        <div class="crop-controls">
+
+            <button
+                type="button"
+                class="crop-control-btn"
+                id="cropZoomOut"
+            >
+                −
+            </button>
+
+
+            <button
+                type="button"
+                class="crop-control-btn crop-reset-btn"
+                id="cropReset"
+            >
+                RESET
+            </button>
+
+
+            <button
+                type="button"
+                class="crop-control-btn"
+                id="cropZoomIn"
+            >
+                +
+            </button>
+
+        </div>
+
+
+        <div class="crop-modal-actions">
+
+            <button
+                type="button"
+                class="crop-cancel-btn"
+                id="cropCancelBtn"
+            >
+                CANCEL
+            </button>
+
+
+            <button
+                type="button"
+                class="crop-confirm-btn"
+                id="cropConfirmBtn"
+            >
+                CROP & CONTINUE
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<script id="savedVariantStockData" type="application/json">
+<%- JSON.stringify(
+    (product.variants || []).reduce((stocks, variant) => {
+        stocks[String(variant.caseDiameter)] = Number(variant.stock || 0);
+        return stocks;
+    }, {})
+) %>
+</script>
+
+
+
+
+
+
+<script>
+
+
+/* =========================================================
+   CUSTOM FIELD HELPER
+========================================================= */
+
+function setupCustomField(selectId, customId, hiddenId) {
+
+    const select = document.getElementById(selectId);
+    const custom = document.getElementById(customId);
+    const hidden = document.getElementById(hiddenId);
+
+    function updateValue() {
+
+        if (select.value === "OTHER") {
+
+            custom.classList.add("show");
+
+            hidden.value = custom.value.trim();
+
+        } else {
+
+            custom.classList.remove("show");
+
+            hidden.value = select.value;
+
+        }
+
+    }
+
+
+    select.addEventListener("change", updateValue);
+
+    custom.addEventListener("input", function () {
+
+        if (select.value === "OTHER") {
+
+            hidden.value = custom.value.trim();
+
+        }
+
+    });
+
+
+    updateValue();
+
+}
+
+
+
+/* =========================================================
+   CUSTOM FIELDS
+========================================================= */
+
+setupCustomField(
+    "brandSelect",
+    "brandCustom",
+    "brand"
+);
+
+
+setupCustomField(
+    "categorySelect",
+    "categoryCustom",
+    "category"
+);
+
+
+
+
+setupCustomField(
+    "waterResistanceSelect",
+    "waterResistanceCustom",
+    "waterResistance"
+);
+
+
+setupCustomField(
+    "warrantySelect",
+    "warrantyCustom",
+    "warrantyPeriod"
+);
+
+
+
+/* =========================================================
+   IMAGE CROPPING + PREVIEW
+========================================================= */
+
+const imageInput = document.getElementById("images");
+
+const previewContainer =
+    document.getElementById("previewContainer");
+
+const imagesError =
+    document.getElementById("imagesError");
+
+
+/* =========================================================
+   CROP MODAL ELEMENTS
+========================================================= */
+
+const imageCropModal =
+    document.getElementById("imageCropModal");
+
+const cropImage =
+    document.getElementById("cropImage");
+
+const cropCloseBtn =
+    document.getElementById("cropCloseBtn");
+
+const cropCancelBtn =
+    document.getElementById("cropCancelBtn");
+
+const cropConfirmBtn =
+    document.getElementById("cropConfirmBtn");
+
+const cropZoomIn =
+    document.getElementById("cropZoomIn");
+
+const cropZoomOut =
+    document.getElementById("cropZoomOut");
+
+const cropReset =
+    document.getElementById("cropReset");
+
+
+/* =========================================================
+   CROPPER VARIABLES
+========================================================= */
+
+let cropper = null;
+
+let selectedFiles = [];
+
+let croppedFiles = [];
+
+let currentFileIndex = 0;
+
+const MAX_IMAGES = 13;
+
+
+/* =========================================================
+   IMAGE SELECTION
+========================================================= */
+
+imageInput.addEventListener("change", function () {
+
+    imagesError.textContent = "";
+
+    const files = Array.from(this.files);
+
+
+    if (!files.length) {
+        return;
+    }
+
+
+    if (files.length > MAX_IMAGES) {
+
+        imagesError.textContent =
+            "You can select a maximum of 13 images at a time.";
+
+        imageInput.value = "";
+
+        return;
+    }
+
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+
+    for (const file of files) {
+
+        if (!allowedTypes.includes(file.type)) {
+
+            imagesError.textContent =
+                "Only JPG, PNG and WEBP images are allowed.";
+
+            imageInput.value = "";
+
+            return;
+        }
+
+    }
+
+
+    selectedFiles = files;
+
+    croppedFiles = [];
+
+    currentFileIndex = 0;
+
+
+    openCropperForCurrentImage();
+
+});
+
+
+
+
+
+/* REMOVE EXISTING PRODUCT IMAGES */
+
+const removedImageIndexes = new Set();
+
+const removedImageInput = document.getElementById(
+    "removedImageIndexes"
+);
+
+document.querySelectorAll(".remove-existing-image").forEach(button => {
+    button.addEventListener("click", function () {
+        const index = Number(this.dataset.index);
+        const imageCard = this.closest(".existing-image");
+
+        if (!imageCard) return;
+
+        if (removedImageIndexes.has(index)) {
+            removedImageIndexes.delete(index);
+            imageCard.classList.remove("image-marked-for-removal");
+            this.innerHTML = "&times;";
+            this.setAttribute("aria-label", `Remove image ${index + 1}`);
+        } else {
+            removedImageIndexes.add(index);
+            imageCard.classList.add("image-marked-for-removal");
+            this.innerHTML = "↶";
+            this.setAttribute("aria-label", `Undo removal of image ${index + 1}`);
+        }
+
+        removedImageInput.value = JSON.stringify(
+            [...removedImageIndexes]
+        );
+    });
+});
+
+
+
+/* =========================================================
+   OPEN CROPPER
+========================================================= */
+
+function openCropperForCurrentImage() {
+
+    if (currentFileIndex >= selectedFiles.length) {
+
+        finishCropping();
+
+        return;
+    }
+
+
+    const file =
+        selectedFiles[currentFileIndex];
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function (event) {
+
+        cropImage.src =
+            event.target.result;
+
+
+        imageCropModal.classList.add("active");
+
+
+        if (cropper) {
+
+            cropper.destroy();
+
+            cropper = null;
+
+        }
+
+
+        cropImage.onload = function () {
+
+            cropper = new Cropper(
+                cropImage,
+                {
+
+                    aspectRatio: 1,
+
+                    viewMode: 1,
+
+                    dragMode: "move",
+
+                    autoCropArea: 0.9,
+
+                    responsive: true,
+
+                    background: false,
+
+                    guides: true,
+
+                    center: true,
+
+                    highlight: false
+
+                }
+            );
+
+        };
+
+    };
+
+
+    reader.readAsDataURL(file);
+
+}
+
+
+/* =========================================================
+   CROP CURRENT IMAGE
+========================================================= */
+
+cropConfirmBtn.addEventListener("click", function () {
+    if (!cropper) {
+        imagesError.textContent =
+            "The image cropper is not ready. Please try again.";
+        return;
+    }
+
+    cropConfirmBtn.disabled = true;
+    imagesError.textContent = "";
+
+    const canvas = cropper.getCroppedCanvas({
+        width: 1200,
+        height: 1200,
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: "high"
+    });
+
+    if (!canvas) {
+        cropConfirmBtn.disabled = false;
+        imagesError.textContent =
+            "Unable to crop this image. Please try another image.";
+        return;
+    }
+
+    canvas.toBlob(function (blob) {
+        if (!blob) {
+            cropConfirmBtn.disabled = false;
+            imagesError.textContent =
+                "Image cropping failed. Please try again.";
+            return;
+        }
+
+        const originalFile = selectedFiles[currentFileIndex];
+
+        const fileName =
+            originalFile.name.replace(/\.[^/.]+$/, "") + "-cropped.jpg";
+
+        const croppedFile = new File([blob], fileName, {
+            type: "image/jpeg",
+            lastModified: Date.now()
+        });
+
+        croppedFiles.push(croppedFile);
+        currentFileIndex++;
+
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+
+        imageCropModal.classList.remove("active");
+        cropConfirmBtn.disabled = false;
+
+        openCropperForCurrentImage();
+    }, "image/jpeg", 0.92);
+});    
+
+
+/* =========================================================
+   FINISH CROPPING
+========================================================= */
+
+function finishCropping() {
+
+    updateFileInput();
+
+    renderPreviews();
+
+}
+
+
+/* =========================================================
+   UPDATE FILE INPUT
+========================================================= */
+
+function updateFileInput() {
+
+    const dataTransfer =
+        new DataTransfer();
+
+
+    croppedFiles.forEach(
+        function (file) {
+
+            dataTransfer.items.add(file);
+
+        }
+    );
+
+
+    imageInput.files =
+        dataTransfer.files;
+
+}
+
+
+/* =========================================================
+   RENDER PREVIEWS
+========================================================= */
+
+function renderPreviews() {
+
+    previewContainer.innerHTML = "";
+
+
+    croppedFiles.forEach(
+        function (file, index) {
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function (event) {
+
+                    const previewItem =
+                        document.createElement("div");
+
+
+                    previewItem.className =
+                        "preview-item";
+
+
+                    previewItem.innerHTML = `
+
+                        <img
+                            src="${event.target.result}"
+                            alt="New product image"
+                        >
+
+                        <button
+                            type="button"
+                            class="preview-remove"
+                            onclick="removeCroppedImage(${index})"
+                        >
+                            &times;
+                        </button>
+
+                    `;
+
+
+                    previewContainer.appendChild(
+                        previewItem
+                    );
+
+                };
+
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   REMOVE CROPPED IMAGE
+========================================================= */
+
+function removeCroppedImage(index) {
+
+    croppedFiles.splice(index, 1);
+
+    updateFileInput();
+
+    renderPreviews();
+
+}
+
+
+/* =========================================================
+   ZOOM IN
+========================================================= */
+
+cropZoomIn.addEventListener(
+    "click",
+    function () {
+
+        if (cropper) {
+
+            cropper.zoom(0.1);
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ZOOM OUT
+========================================================= */
+
+cropZoomOut.addEventListener(
+    "click",
+    function () {
+
+        if (cropper) {
+
+            cropper.zoom(-0.1);
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   RESET CROP
+========================================================= */
+
+cropReset.addEventListener(
+    "click",
+    function () {
+
+        if (cropper) {
+
+            cropper.reset();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   CLOSE CROPPER
+========================================================= */
+
+function closeCropper() {
+    if (cropper) {
+        cropper.destroy();
+        cropper = null;
+    }
+
+    imageCropModal.classList.remove("active");
+
+    // Cancel the current selection without deleting
+    // previously accepted cropped images.
+    selectedFiles = [];
+    currentFileIndex = 0;
+
+    imageInput.value = "";
+
+    cropConfirmBtn.disabled = false;
+
+    // Preserve croppedFiles and the previews.
+    updateFileInput();
+    renderPreviews();
+}
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+cropCloseBtn.addEventListener(
+    "click",
+    closeCropper
+);
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+cropCancelBtn.addEventListener(
+    "click",
+    closeCropper
+);
+
+
+/* =========================================================
+   CLICK OUTSIDE MODAL
+========================================================= */
+
+imageCropModal.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target === imageCropModal
+        ) {
+
+            closeCropper();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        if (
+            event.key === "Escape" &&
+            imageCropModal.classList.contains(
+                "active"
+            )
+        ) {
+
+            closeCropper();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   FORM VALIDATION
+========================================================= */
+
+const productForm = document.getElementById("productForm");
+
+
+productForm.addEventListener("submit", function (event) {
+
+    let valid = true;
+
+
+    document.querySelectorAll(".field-error").forEach(error => {
+
+        error.textContent = "";
+
+    });
+
+
+    const productName =
+        document.getElementById("productName").value.trim();
+
+    const brand =
+        document.getElementById("brand").value.trim();
+
+    const category =
+        document.getElementById("category").value.trim();
+
+    const gender =
+        document.getElementById("gender").value.trim();
+
+    const price =
+        document.getElementById("price").value;
+
+
+    const waterResistance =
+        document.getElementById("waterResistance").value;
+
+    const warranty =
+        document.getElementById("warrantyPeriod").value.trim();
+
+    const description =
+        document.getElementById("description").value.trim();
+
+
+
+    if (!productName) {
+
+        document.getElementById("productNameError").textContent =
+            "Product name is required.";
+
+        valid = false;
+
+    }
+
+
+    if (!brand) {
+
+        document.getElementById("brandError").textContent =
+            "Brand is required.";
+
+        valid = false;
+
+    }
+
+
+    if (!category) {
+
+        document.getElementById("categoryError").textContent =
+            "Category is required.";
+
+        valid = false;
+
+    }
+
+
+    if (!gender) {
+
+        document.getElementById("genderError").textContent =
+            "Gender is required.";
+
+        valid = false;
+
+    }
+
+
+    if (
+        price === "" ||
+        !Number.isFinite(Number(price)) ||
+        Number(price) <= 0
+    ) {
+
+        document.getElementById("priceError").textContent =
+            "Selling price must be greater than zero.";
+
+        valid = false;
+
+    }
+
+    // Validate original price against selling price
+
+const originalPrice =
+    document.getElementById("orginalPrice").value.trim();
+
+const sellingPrice = Number(price);
+
+if (
+    originalPrice !== "" &&
+    price !== "" &&
+    Number.isFinite(sellingPrice) &&
+    sellingPrice > 0 &&
+    (
+        !Number.isFinite(Number(originalPrice)) ||
+        Number(originalPrice) <= sellingPrice
+    )
+) {
+
+    document.getElementById("orginalPriceError").textContent =
+        "Original price must be greater than the selling price.";
+
+    valid = false;
+
+}
+
+
+    
+
+const currentVariantStockInputs = [
+    ...document.querySelectorAll(".variant-stock-input")
+];
+
+const invalidVariantStock = currentVariantStockInputs.some(input => {
+    const quantity = Number(input.value);
+
+    return (
+        input.value.trim() === "" ||
+        !Number.isSafeInteger(quantity) ||
+        quantity < 0
+    );
+});
+
+if (selectedDiameters.size === 0) {
+    sizeError.textContent =
+        "Please select at least one case diameter.";
+    valid = false;
+}
+
+
+if (currentVariantStockInputs.length === 0) {
+    variantStockError.textContent =
+        "Please select at least one case diameter.";
+
+    valid = false;
+} else if (invalidVariantStock) {
+    variantStockError.textContent =
+        "Enter a whole-number stock quantity of zero or more for every selected diameter.";
+
+    valid = false;
+}
+
+
+
+
+
+
+
+
+    if (waterResistance === "" || Number(waterResistance) < 0) {
+
+        document.getElementById("waterResistanceError").textContent =
+            "Enter valid water resistance.";
+
+        valid = false;
+
+    }
+
+
+    if (!warranty) {
+
+        document.getElementById("warrantyError").textContent =
+            "Warranty period is required.";
+
+        valid = false;
+
+    }
+
+
+    if (!description) {
+
+        document.getElementById("descriptionError").textContent =
+            "Product description is required.";
+
+        valid = false;
+
+    }
+
+
+
+// Validate the final number of product images
+const existingImageCount = document.querySelectorAll(
+    ".existing-image:not(.image-marked-for-removal)"
+).length;
+
+const newImageCount = imageInput.files.length;
+
+const finalImageCount = existingImageCount + newImageCount;
+
+if (finalImageCount < 3) {
+    imagesError.textContent =
+        "A product must have at least 3 images in total.";
+    valid = false;
+} else if (finalImageCount > 13) {
+    imagesError.textContent =
+        "A product can have a maximum of 13 images in total.";
+    valid = false;
+}
+
+
+
+    if (!valid) {
+
+        event.preventDefault();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+});
+
+
+
+
+
+/* =========================================================
+   MULTIPLE CASE DIAMETERS
+========================================================= */
+
+const diameterCheckboxes =
+    document.querySelectorAll(".diameter-checkbox");
+
+const customDiameter =
+    document.getElementById("customDiameter");
+
+const addCustomDiameterBtn =
+    document.getElementById("addCustomDiameter");
+
+const selectedDiametersContainer =
+    document.getElementById("selectedDiameters");
+
+const caseDiametersInput =
+    document.getElementById("caseDiameters");
+
+const sizeInput =
+    document.getElementById("size");
+
+const sizeError =
+    document.getElementById("sizeError");
+
+
+
+/* =========================================================
+   EXISTING VARIANT STOCK
+========================================================= */
+
+
+
+
+/* =========================================================
+   EXISTING VARIANT STOCK
+========================================================= */
+
+
+
+    // const savedVariantStock = - JSON.stringify(
+    //     (product.variants || []).reduce((stocks, variant) => {
+    //         stocks[String(variant.caseDiameter)] = Number(variant.stock || 0);
+    //         return stocks;
+    //     }, {})
+    // ) 
+
+
+    const savedVariantStock = JSON.parse(
+    document.getElementById("savedVariantStockData").textContent
+);
+
+
+
+
+/* =========================================================
+   STOCK INPUT ELEMENTS
+========================================================= */
+
+const variantStockInputsContainer =
+    document.getElementById("variantStockInputs");
+
+const variantStockError =
+    document.getElementById("variantStockError");
+
+const totalStockInput =
+    document.getElementById("stock");
+
+/* Preserve current input values when diameters change. */
+
+function getCurrentVariantStockValues() {
+    const values = { ...savedVariantStock };
+
+    document.querySelectorAll(".variant-stock-input")
+        .forEach(input => {
+            values[input.dataset.diameter] = input.value;
+        });
+
+    return values;
+}
+
+/* Create one stock input for each selected diameter. */
+
+function renderVariantStockInputs(diameters) {
+    const values = getCurrentVariantStockValues();
+
+    variantStockInputsContainer.innerHTML = "";
+    variantStockError.textContent = "";
+
+    diameters.forEach(diameter => {
+        const row = document.createElement("div");
+        row.className = "variant-stock-row";
+
+        const label = document.createElement("label");
+        label.textContent = `${diameter} mm stock`;
+        label.htmlFor = `variantStock-${diameter}`;
+
+        const input = document.createElement("input");
+        input.type = "number";
+        input.id = `variantStock-${diameter}`;
+        input.name = `variantStock[${diameter}]`;
+        input.className = "variant-stock-input";
+        input.dataset.diameter = String(diameter);
+        input.min = "0";
+        input.step = "1";
+        input.required = true;
+        input.value = values[String(diameter)] ?? "0";
+
+        input.addEventListener("input", () => {
+            variantStockError.textContent = "";
+            document.getElementById("stockError").textContent = "";
+            updateTotalStock();
+        });
+
+        row.append(label, input);
+        variantStockInputsContainer.appendChild(row);
+    });
+
+    updateTotalStock();
+}
+
+/* Calculate the total stock. */
+
+function updateTotalStock() {
+    const inputs = [
+        ...document.querySelectorAll(".variant-stock-input")
+    ];
+
+    let total = 0;
+
+    inputs.forEach(input => {
+        const value = Number(input.value);
+
+        if (
+            input.value.trim() !== "" &&
+            Number.isSafeInteger(value) &&
+            value >= 0
+        ) {
+            total += value;
+        }
+    });
+
+    totalStockInput.value = total;
+}
+
+
+
+    
+
+
+
+
+
+const selectedDiameters = new Set(
+    caseDiametersInput.value
+        .split(",")
+        .map(value => Number(value.trim()))
+        .filter(value =>
+            Number.isFinite(value) &&
+            value >= 1 &&
+            value <= 100
+        )
+);
+
+function showDiameterError(message) {
+    sizeError.textContent = message;
+}
+
+function clearDiameterError() {
+    sizeError.textContent = "";
+}
+
+
+function syncDiameterInputs() {
+    const diameters = [...selectedDiameters]
+        .sort((a, b) => a - b);
+
+    caseDiametersInput.value = diameters.join(",");
+
+    sizeInput.value = diameters
+        .map(diameter => `${diameter}mm`)
+        .join(", ");
+
+    renderSelectedDiameters(diameters);
+
+    // Important: regenerate stock inputs for selected diameters.
+    renderVariantStockInputs(diameters);
+}
+
+
+
+function renderSelectedDiameters(diameters) {
+    selectedDiametersContainer.innerHTML = "";
+
+    diameters.forEach(diameter => {
+        const chip = document.createElement("span");
+        chip.className = "diameter-chip";
+
+        const label = document.createElement("span");
+        label.textContent = `${diameter} MM`;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-diameter";
+        removeButton.textContent = "×";
+        removeButton.setAttribute(
+            "aria-label",
+            `Remove ${diameter} mm`
+        );
+
+        removeButton.addEventListener("click", () => {
+            selectedDiameters.delete(diameter);
+
+            diameterCheckboxes.forEach(checkbox => {
+                if (Number(checkbox.value) === diameter) {
+                    checkbox.checked = false;
+                }
+            });
+
+            clearDiameterError();
+            syncDiameterInputs();
+        });
+
+        chip.append(label, removeButton);
+        selectedDiametersContainer.appendChild(chip);
+    });
+}
+
+function addDiameter(rawValue) {
+    const text = String(rawValue).trim();
+    const diameter = Number(text);
+
+    if (
+        text === "" ||
+        !Number.isFinite(diameter) ||
+        diameter < 1 ||
+        diameter > 100 ||
+        !Number.isInteger(diameter * 10)
+    ) {
+        showDiameterError(
+            "Enter a diameter from 1 to 100 mm, using at most one decimal place."
+        );
+
+        return false;
+    }
+
+    if (selectedDiameters.has(diameter)) {
+        showDiameterError(
+            `${diameter} mm has already been selected.`
+        );
+
+        return false;
+    }
+
+    selectedDiameters.add(diameter);
+
+    diameterCheckboxes.forEach(checkbox => {
+        if (Number(checkbox.value) === diameter) {
+            checkbox.checked = true;
+        }
+    });
+
+    clearDiameterError();
+    syncDiameterInputs();
+
+    return true;
+}
+
+// Standard diameter checkboxes
+diameterCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", function () {
+        const diameter = Number(this.value);
+
+        if (this.checked) {
+            selectedDiameters.add(diameter);
+        } else {
+            selectedDiameters.delete(diameter);
+        }
+
+        clearDiameterError();
+        syncDiameterInputs();
+    });
+});
+
+// Add custom diameter
+addCustomDiameterBtn.addEventListener("click", () => {
+    if (addDiameter(customDiameter.value)) {
+        customDiameter.value = "";
+        customDiameter.focus();
+    }
+});
+
+customDiameter.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        addCustomDiameterBtn.click();
+    }
+});
+
+customDiameter.addEventListener("input", clearDiameterError);
+
+// Initialize chips and synchronize existing selections
+diameterCheckboxes.forEach(checkbox => {
+    checkbox.checked = selectedDiameters.has(
+        Number(checkbox.value)
+    );
+});
+
+syncDiameterInputs();
+
+
+
+
+
+
+
+/* =========================================================
+   LOGOUT MODAL
+========================================================= */
+
+const logoutButton =
+    document.getElementById("logoutButton");
+
+const logoutModal =
+    document.getElementById("logoutModal");
+
+const cancelLogout =
+    document.getElementById("cancelLogout");
+
+
+logoutButton.addEventListener("click", function () {
+
+    logoutModal.classList.add("show");
+
+});
+
+
+cancelLogout.addEventListener("click", function () {
+
+    logoutModal.classList.remove("show");
+
+});
+
+
+logoutModal.addEventListener("click", function (event) {
+
+    if (event.target === logoutModal) {
+
+        logoutModal.classList.remove("show");
+
+    }
+
+});
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>

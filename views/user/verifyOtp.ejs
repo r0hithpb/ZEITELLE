@@ -1,0 +1,1442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify Email | Zeitelle</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: #f4f1ef;
+            color: #252321;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 72px;
+            background: #ffffff;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 5.5%;
+
+            border-bottom: 1px solid #eee9e5;
+        }
+
+        .logo {
+            font-family: "Playfair Display", serif;
+            font-size: 26px;
+            text-decoration: none;
+            letter-spacing: 5px;
+            color: #92752b;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 38px;
+            margin-left: 80px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3e3934;
+
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #806400;
+        }
+
+        .nav-right {
+            margin-left: auto;
+
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            color: #55504b;
+        }
+
+        .search {
+            width: 180px;
+            height: 40px;
+
+            border-radius: 25px;
+            border: 1px solid #ebe7e4;
+
+            background: #f7f5f4;
+
+            padding: 0 18px;
+
+            font-size: 12px;
+            outline: none;
+        }
+
+
+        /* ================= MAIN ================= */
+
+        .main {
+            min-height: calc(100vh - 72px);
+
+            padding: 75px 5%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background:
+                radial-gradient(
+                    circle at 80% 30%,
+                    rgba(255,255,255,0.9),
+                    transparent 35%
+                ),
+                #f4f1ef;
+        }
+
+        .verification-wrapper {
+            width: 100%;
+            max-width: 1000px;
+
+            min-height: 570px;
+
+            display: grid;
+            grid-template-columns: 43% 57%;
+
+            background: #ffffff;
+
+            border-radius: 7px;
+            overflow: hidden;
+
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+
+        /* ================= LEFT PANEL ================= */
+
+        .image-section {
+            position: relative;
+
+            min-height: 570px;
+
+            display: flex;
+            align-items: flex-end;
+
+            padding: 45px 38px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(54, 45, 28, 0.15),
+                    rgba(15, 13, 10, 0.92)
+                ),
+                linear-gradient(
+                    135deg,
+                    #c8bda7,
+                    #887b63 50%,
+                    #373128
+                );
+        }
+
+        .image-section::before {
+            content: "";
+
+            position: absolute;
+
+            top: 55px;
+            left: 38px;
+            right: 38px;
+            bottom: 55px;
+
+            border: 1px solid rgba(255,255,255,0.22);
+
+            pointer-events: none;
+        }
+
+        .image-content {
+            position: relative;
+            z-index: 1;
+
+            color: #ffffff;
+        }
+
+        .image-eyebrow {
+            font-size: 10px;
+            letter-spacing: 3px;
+
+            color: #d7c18c;
+
+            margin-bottom: 20px;
+        }
+
+        .image-content h2 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 42px;
+            line-height: 1.15;
+
+            font-weight: 400;
+
+            margin-bottom: 18px;
+        }
+
+        .image-content p {
+            font-size: 13px;
+            line-height: 1.8;
+
+            color: rgba(255,255,255,0.75);
+
+            max-width: 300px;
+        }
+
+        .gold-line {
+            width: 45px;
+            height: 1px;
+
+            background: #c4a65d;
+
+            margin: 25px 0;
+        }
+
+
+        /* ================= FORM SECTION ================= */
+
+        .form-section {
+            padding: 65px 60px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 600;
+
+            letter-spacing: 2.5px;
+
+            color: #92752b;
+
+            margin-bottom: 13px;
+        }
+
+        .form-header h1 {
+            font-family: "Playfair Display", serif;
+
+            font-size: 34px;
+            font-weight: 400;
+
+            margin-bottom: 12px;
+        }
+
+        .form-description {
+            color: #77716b;
+
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* ================= EMAIL DETAILS ================= */
+
+        .email-information {
+            background: #faf8f6;
+
+            border: 1px solid #e9e2d9;
+
+            padding: 17px 18px;
+
+            margin-bottom: 32px;
+        }
+
+        .email-label {
+            display: block;
+
+            color: #91877b;
+
+            font-size: 9px;
+            letter-spacing: 1.7px;
+
+            margin-bottom: 7px;
+        }
+
+        .email-address {
+            color: #806400;
+
+            font-size: 13px;
+            font-weight: 600;
+
+            word-break: break-word;
+        }
+
+
+        /* ================= OTP INPUT ================= */
+
+        .otp-label {
+            display: block;
+
+            font-size: 10px;
+            font-weight: 600;
+
+            letter-spacing: 1.7px;
+
+            color: #55504b;
+
+            margin-bottom: 15px;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 12px;
+
+            margin-bottom: 22px;
+        }
+
+        .otp-input {
+            width: 52px;
+            height: 58px;
+
+            border: 1px solid #ded7ce;
+
+            background: #ffffff;
+
+            outline: none;
+
+            text-align: center;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 22px;
+            font-weight: 600;
+
+            color: #806400;
+
+            transition: 0.25s ease;
+
+            border-radius: 2px;
+        }
+
+        .otp-input:focus {
+            border-color: #92752b;
+
+            box-shadow: 0 0 0 2px rgba(146,117,43,0.10);
+        }
+
+        .otp-input.filled {
+            border-color: #b49a5c;
+            background: #fcfaf6;
+        }
+
+
+        /* ================= TIMER ================= */
+
+        .timer-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 28px;
+        }
+
+        .timer-text {
+            font-size: 11px;
+            color: #89827b;
+        }
+
+        .timer {
+            color: #92752b;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            letter-spacing: 1px;
+        }
+
+        .timer.expired {
+            color: #b34a42;
+        }
+
+
+        .resend-message {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+    font-weight: 500;
+    }
+
+    .resend-message.success {
+        color: #356b45;
+    }
+
+    .resend-message.error {
+        color: #91483f;
+    }
+
+
+
+
+
+        /* ================= VERIFY BUTTON ================= */
+
+        .verify-button {
+            width: 100%;
+            height: 48px;
+
+            background: #806400;
+            color: #ffffff;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 11px;
+            font-weight: 600;
+
+            letter-spacing: 2px;
+
+            transition: 0.3s ease;
+        }
+
+        .verify-button:hover:not(:disabled) {
+            background: #5f4b00;
+        }
+
+        .verify-button:disabled {
+            background: #b9ae91;
+            cursor: not-allowed;
+        }
+
+
+        /* ================= RESEND OTP ================= */
+
+        .resend-section {
+            text-align: center;
+
+            margin-top: 25px;
+
+            font-size: 12px;
+
+            color: #89827b;
+        }
+
+        .resend-form {
+            display: inline;
+        }
+
+        .resend-button {
+            background: transparent;
+            border: none;
+
+            color: #806400;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .resend-button:hover {
+            color: #4f3e00;
+        }
+
+
+
+
+        .resend-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.resend-message {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.resend-message.success {
+    color: #356b45;
+}
+
+.resend-message.error {
+    color: #91483f;
+}
+
+
+
+
+        /* ================= BACK LINK ================= */
+
+        .back-link {
+            display: block;
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            text-decoration: none;
+
+            color: #77716b;
+
+            font-size: 11px;
+
+            transition: 0.2s;
+        }
+
+        .back-link:hover {
+            color: #806400;
+        }
+
+
+        /* ================= FLASH MESSAGE ================= */
+
+        .alert {
+            position: fixed;
+
+            top: 90px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            z-index: 9999;
+
+            width: 90%;
+            max-width: 600px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 18px;
+
+            border: 1px solid;
+
+            font-size: 13px;
+            letter-spacing: 0.2px;
+
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 22px;
+            height: 22px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #f1f8f3;
+            border-color: #b9d8c1;
+            color: #356b45;
+        }
+
+        .alert-success span {
+            background: #356b45;
+            color: #ffffff;
+        }
+
+        .alert-error {
+            background: #faf1f0;
+            border-color: #dfc0bc;
+            color: #91483f;
+        }
+
+        .alert-error span {
+            background: #91483f;
+            color: #ffffff;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #f8f6f5;
+
+            padding: 60px 6% 30px;
+
+            border-top: 1px solid #ebe7e4;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+
+            gap: 50px;
+        }
+
+        .footer-logo {
+            font-family: "Playfair Display", serif;
+
+            color: #92752b;
+
+            font-size: 22px;
+            letter-spacing: 4px;
+
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            max-width: 230px;
+
+            color: #777;
+
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .footer-column h3 {
+            font-size: 11px;
+            letter-spacing: 1px;
+
+            color: #92752b;
+
+            margin-bottom: 20px;
+        }
+
+        .footer-column a {
+            display: block;
+
+            text-decoration: none;
+
+            color: #777;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .footer-column a:hover {
+            color: #222;
+        }
+
+        .copyright {
+            border-top: 1px solid #e7e2df;
+
+            margin-top: 45px;
+            padding-top: 25px;
+
+            text-align: center;
+
+            color: #aaa;
+            font-size: 10px;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .search {
+                display: none;
+            }
+
+            .verification-wrapper {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .image-section {
+                min-height: 300px;
+            }
+
+            .form-section {
+                padding: 45px 35px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                height: 65px;
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .nav-right {
+                display: none;
+            }
+
+            .main {
+                padding: 30px 15px;
+            }
+
+            .image-section {
+                min-height: 230px;
+                padding: 30px;
+            }
+
+            .image-section::before {
+                top: 25px;
+                left: 25px;
+                right: 25px;
+                bottom: 25px;
+            }
+
+            .image-content h2 {
+                font-size: 32px;
+            }
+
+            .form-section {
+                padding: 40px 22px;
+            }
+
+            .form-header h1 {
+                font-size: 29px;
+            }
+
+            .otp-inputs {
+                gap: 7px;
+                justify-content: space-between;
+            }
+
+            .otp-input {
+                width: 43px;
+                height: 52px;
+                font-size: 19px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .otp-input {
+                width: 38px;
+                height: 48px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body data-otp-expiry="<%= typeof otpExpiresAt !== 'undefined' && otpExpiresAt ? otpExpiresAt : '' %>">
+
+    <!-- FLASH MESSAGES -->
+
+    <% if (typeof successMessage !== "undefined" && successMessage.length > 0) { %>
+        <div class="alert alert-success">
+            <span>✓</span>
+            <%= successMessage[0] %>
+        </div>
+    <% } %>
+
+    <% if (typeof errorMessage !== "undefined" && errorMessage.length > 0) { %>
+        <div class="alert alert-error">
+            <span>!</span>
+            <%= errorMessage[0] %>
+        </div>
+    <% } %>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            ZEITELLE
+        </a>
+
+        <nav class="nav-links">
+            <a href="/">COLLECTIONS</a>
+            <a href="/">HERITAGE</a>
+            <a href="/">BOUTIQUES</a>
+        </nav>
+
+        <div class="nav-right">
+            <span class="nav-icon">♡</span>
+            <span class="nav-icon">♙</span>
+            <span class="nav-icon">♧</span>
+
+            <input
+                class="search"
+                type="text"
+                placeholder="Search Masterpieces"
+            >
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="verification-wrapper">
+
+            <!-- LEFT PANEL -->
+
+            <section class="image-section">
+
+                <div class="image-content">
+
+                    <div class="image-eyebrow">
+                        THE ZEITELLE EXPERIENCE
+                    </div>
+
+                    <h2>
+                        Every Detail<br>
+                        Matters.
+                    </h2>
+
+                    <div class="gold-line"></div>
+
+                    <p>
+                        A timeless experience begins with a
+                        moment of trust. Verify your email
+                        to become part of the ZEITELLE world.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORM SECTION -->
+
+            <section class="form-section">
+
+                <div class="form-header">
+
+                    <div class="eyebrow">
+                        ACCOUNT VERIFICATION
+                    </div>
+
+                    <h1>
+                        Verify your email
+                    </h1>
+
+                    <p class="form-description">
+                        We have sent a 6-digit verification
+                        code to your registered email address.
+                        Please enter the code below to continue.
+                    </p>
+
+                </div>
+
+
+                <!-- EMAIL INFORMATION -->
+
+                <div class="email-information">
+
+                    <span class="email-label">
+                        VERIFICATION EMAIL SENT TO
+                    </span>
+
+                    <div class="email-address">
+                        <%= email %>
+                    </div>
+
+                </div>
+
+
+                <!-- VERIFY OTP FORM -->
+
+                <form
+                    action="/verify-otp"
+                    method="POST"
+                    id="verifyOtpForm"
+                >
+
+                    <input
+                        type="hidden"
+                        name="email"
+                        value="<%= email %>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="otp"
+                        id="combinedOtp"
+                    >
+
+
+                    <label class="otp-label">
+                        ENTER YOUR 6-DIGIT CODE
+                    </label>
+
+
+                    <div class="otp-inputs">
+
+                        <% for (let i = 0; i < 6; i++) { %>
+
+                            <input
+                                type="text"
+                                class="otp-input"
+                                inputmode="numeric"
+                                maxlength="1"
+                                autocomplete="<%= i === 0 ? 'one-time-code' : 'off' %>"
+                                aria-label="OTP digit <%= i + 1 %>"
+                                required
+                            >
+
+                        <% } %>
+
+                    </div>
+
+
+                    <!-- TIMER -->
+
+                    <div class="timer-section">
+
+                        <span class="timer-text">
+                            Your verification code expires in
+                        </span>
+
+                        <span class="timer" id="otpTimer">
+                            01:00
+                        </span>
+
+                    </div>
+
+
+                    <!-- VERIFY BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="verify-button"
+                        id="verifyButton"
+                        disabled
+                    >
+                        VERIFY ACCOUNT
+                    </button>
+
+                </form>
+
+
+                <!-- RESEND OTP -->
+
+
+                <!-- RESEND OTP -->
+
+                <div class="resend-section">
+
+                    Didn't receive the code?
+
+                    <form
+                        action="/resend-otp"
+                        method="POST"
+                        class="resend-form"
+                        id="resendOtpForm"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="email"
+                            value="<%= email %>"
+                        >
+
+                        <button
+                            type="submit"
+                            class="resend-button"
+                            id="resendButton"
+                        >
+                            RESEND OTP
+                        </button>
+
+                    </form>
+
+                    <div
+                        id="resendMessage"
+                        class="resend-message"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </div>
+
+
+
+                <a href="/signup" class="back-link">
+                    ← Back to create account
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <a href="/" class="logo">
+                    ZEITELLE
+                </a>
+
+                <p class="footer-description">
+                    Defining the intersection of horological
+                    heritage and contemporary luxury for
+                    the modern collector.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>EXPLORE</h3>
+
+                <a href="/">Collections</a>
+                <a href="/">New Arrivals</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>ASSISTANCE</h3>
+
+                <a href="/">Shipping & Returns</a>
+                <a href="/">Contact Us</a>
+                <a href="/">About Us</a>
+                <a href="/">Refer & Earn</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>LEGAL</h3>
+
+                <a href="/">Privacy Policy</a>
+                <a href="/">Terms of Service</a>
+                <a href="/">Our Story</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+            © 2024 Zeitelle. All rights reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+
+
+
+        /* =========================
+           OTP INPUT HANDLING
+        ========================= */
+
+        const otpInputs = document.querySelectorAll(".otp-input");
+
+        const combinedOtp = document.getElementById("combinedOtp");
+
+        const verifyButton = document.getElementById("verifyButton");
+
+        const verifyOtpForm = document.getElementById("verifyOtpForm");
+
+
+        function updateOtpValue() {
+
+            let otp = "";
+
+            otpInputs.forEach(input => {
+                otp += input.value;
+            });
+
+            combinedOtp.value = otp;
+
+            verifyButton.disabled = otp.length !== 6;
+
+        }
+
+
+        otpInputs.forEach((input, index) => {
+
+            input.addEventListener("input", function () {
+
+                this.value = this.value.replace(/\D/g, "").slice(-1);
+
+                if (this.value) {
+                    this.classList.add("filled");
+
+                    if (index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+
+                } else {
+                    this.classList.remove("filled");
+                }
+
+                updateOtpValue();
+
+            });
+
+
+            input.addEventListener("keydown", function (event) {
+
+                if (
+                    event.key === "Backspace" &&
+                    !this.value &&
+                    index > 0
+                ) {
+                    otpInputs[index - 1].focus();
+                    otpInputs[index - 1].value = "";
+                    otpInputs[index - 1].classList.remove("filled");
+
+                    updateOtpValue();
+                }
+
+                if (event.key === "ArrowLeft" && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+
+                if (
+                    event.key === "ArrowRight" &&
+                    index < otpInputs.length - 1
+                ) {
+                    otpInputs[index + 1].focus();
+                }
+
+            });
+
+        });
+
+
+        /* =========================
+           OTP PASTE SUPPORT
+        ========================= */
+
+        otpInputs[0].addEventListener("paste", function (event) {
+
+            event.preventDefault();
+
+            const pastedText = (
+                event.clipboardData || window.clipboardData
+            ).getData("text");
+
+            const digits = pastedText.replace(/\D/g, "").slice(0, 6);
+
+            digits.split("").forEach((digit, index) => {
+
+                otpInputs[index].value = digit;
+
+                otpInputs[index].classList.add("filled");
+
+            });
+
+            updateOtpValue();
+
+            const nextEmpty = [...otpInputs].find(input => !input.value);
+
+            if (nextEmpty) {
+                nextEmpty.focus();
+            } else {
+                otpInputs[5].focus();
+            }
+
+        });
+
+
+        /* =========================
+           FORM VALIDATION
+        ========================= */
+
+        verifyOtpForm.addEventListener("submit", function (event) {
+
+            updateOtpValue();
+
+            if (!/^\d{6}$/.test(combinedOtp.value)) {
+
+                event.preventDefault();
+
+                alert("Please enter the complete 6-digit verification code.");
+
+                return;
+            }
+
+        });
+
+
+/* =========================
+   OTP EXPIRY COUNTDOWN
+========================= */
+
+const otpTimer = document.getElementById("otpTimer");
+
+const otpExpiryValue = document.body.dataset.otpExpiry;
+
+let otpExpiresAt = otpExpiryValue
+    ? Number(otpExpiryValue)
+    : null;
+
+let timerTimeout;
+
+
+function updateTimer() {
+
+    clearTimeout(timerTimeout);
+
+    if (!otpExpiresAt) {
+
+        otpTimer.textContent = "EXPIRED";
+        otpTimer.classList.add("expired");
+
+        return;
+    }
+
+    const remaining = Math.max(
+        0,
+        Math.ceil((otpExpiresAt - Date.now()) / 1000)
+    );
+
+    const minutes = Math.floor(remaining / 60);
+
+    const seconds = remaining % 60;
+
+    otpTimer.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+
+    if (remaining <= 0) {
+
+        otpTimer.textContent = "EXPIRED";
+
+        otpTimer.classList.add("expired");
+
+        return;
+    }
+
+    otpTimer.classList.remove("expired");
+
+    timerTimeout = setTimeout(updateTimer, 1000);
+
+}
+
+
+function startOtpTimer() {
+
+    clearTimeout(timerTimeout);
+
+    updateTimer();
+
+}
+
+
+startOtpTimer();
+
+
+
+
+/* =========================
+   RESEND OTP USING FETCH
+========================= */
+
+const resendOtpForm = document.getElementById("resendOtpForm");
+
+const resendButton = document.getElementById("resendButton");
+
+const resendMessage = document.getElementById("resendMessage");
+
+
+resendOtpForm.addEventListener("submit", async function (event) {
+
+    // Prevent normal form submission
+    event.preventDefault();
+
+    resendButton.disabled = true;
+    resendButton.textContent = "SENDING...";
+
+    resendMessage.textContent = "";
+    resendMessage.className = "resend-message";
+
+    try {
+
+        const formData = new FormData(resendOtpForm);
+
+        const response = await fetch(resendOtpForm.action, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+
+            body: new URLSearchParams(formData)
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Unable to resend OTP."
+            );
+
+        }
+
+        // Display success message
+        resendMessage.textContent =
+        "OTP has been sent successfully to your email address. Please check your inbox.";
+
+        resendMessage.className = "resend-message success";
+
+        // Update OTP expiry time
+        otpExpiresAt = Number(data.otpExpiresAt);
+
+        // Restart countdown
+        startOtpTimer();
+
+        // Clear previous OTP inputs
+        otpInputs.forEach(input => {
+
+            input.value = "";
+
+            input.classList.remove("filled");
+
+        });
+
+        // Update combined OTP
+        updateOtpValue();
+
+        // Focus first OTP input
+        otpInputs[0].focus();
+
+    } catch (error) {
+
+        console.error("Resend OTP error:", error);
+
+        resendMessage.textContent = error.message;
+        resendMessage.className = "resend-message error";
+
+    } finally {
+
+        resendButton.disabled = false;
+        resendButton.textContent = "RESEND OTP";
+
+    }
+
+});
+
+
+
+
+
+        /* =========================
+           FLASH MESSAGE AUTO DISMISS
+        ========================= */
+
+        setTimeout(() => {
+
+            document.querySelectorAll(".alert").forEach(alert => {
+
+                alert.style.opacity = "0";
+
+                setTimeout(() => {
+                    alert.remove();
+                }, 300);
+
+            });
+
+        }, 3000);
+
+
+        /* =========================
+           INITIAL FOCUS
+        ========================= */
+
+        otpInputs[0].focus();
+
+    </script>
+
+</body>
+
+</html>

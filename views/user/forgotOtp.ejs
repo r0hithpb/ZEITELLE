@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Verify OTP | Zeitelle</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f5f0;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 80px;
+            background: #111;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 60px;
+        }
+
+        .logo {
+            font-size: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            min-height: calc(100vh - 80px);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .otp-card {
+            width: 420px;
+            background: white;
+
+            padding: 45px 40px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 10px 40px rgba(0, 0, 0, 0.08);
+
+            text-align: center;
+        }
+
+        .small-title {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #888;
+
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 500;
+
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #777;
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 30px;
+        }
+
+        .email {
+            font-weight: bold;
+            color: #222;
+        }
+
+        /* OTP BOXES */
+
+        .otp-container {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        .otp-input {
+            width: 48px;
+            height: 55px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+            text-align: center;
+
+            font-size: 22px;
+
+            outline: none;
+        }
+
+        .field-error{
+            color: #842029;
+            font-size: 13px;
+            margin-bottom: 15px;
+            min-height: 18px;
+        }
+
+        .otp-input:focus {
+            border-color: #111;
+        }
+
+        /* VERIFY BUTTON */
+
+        .verify-btn {
+            width: 100%;
+
+            padding: 15px;
+
+            border: none;
+
+            background: #111;
+
+            color: white;
+
+            font-size: 13px;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+            border-radius: 5px;
+        }
+
+        .verify-btn:hover {
+            background: #333;
+        }
+
+        /* TIMER */
+
+        .timer {
+            margin-top: 20px;
+
+            font-size: 13px;
+
+            color: #777;
+        }
+
+        #countdown {
+            font-weight: bold;
+            color: #111;
+        }
+
+        /* RESEND */
+
+        .resend {
+            margin-top: 20px;
+
+            font-size: 13px;
+
+            color: #777;
+        }
+
+        .resend button {
+            border: none;
+
+            background: none;
+
+            color: #111;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            text-decoration: underline;
+        }
+
+        .resend button:disabled {
+            color: #aaa;
+
+            cursor: not-allowed;
+        }
+
+        .back-login {
+            display: block;
+
+            margin-top: 25px;
+
+            font-size: 13px;
+
+            color: #555;
+
+            text-decoration: none;
+        }
+
+        @media(max-width:500px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .otp-card {
+                width: 90%;
+
+                padding: 35px 20px;
+            }
+
+            .otp-input {
+                width: 40px;
+                height: 50px;
+            }
+        }
+
+        .alert {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .error-alert {
+            background: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+        }
+
+        .success-alert {
+            background: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            ZEITELLE
+        </a>
+
+        <div class="nav-links">
+
+            <a href="/">
+                COLLECTIONS
+            </a>
+
+            <a href="/">
+                HERITAGE
+            </a>
+
+            <a href="/">
+                BOUTIQUE
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- OTP -->
+
+    <div class="container">
+
+        <div class="otp-card">
+
+            <% if (errorMessage && errorMessage.length > 0) { %>
+            <div class="alert error-alert">
+                <%= errorMessage[0] %>
+            </div>
+            <% } %>
+
+            <% if (successMessage && successMessage.length > 0) { %>
+            <div class="alert success-alert">
+                <%= successMessage[0] %>
+            </div>
+            <% } %>
+
+            <div class="small-title">
+                ACCOUNT SECURITY
+            </div>
+
+            <h1>
+                Verify OTP
+            </h1>
+
+            <p class="description">
+
+                We have sent a 6-digit OTP to
+
+                <span
+                    class="email"
+                    id="emailText">
+                </span>
+
+                <br>
+
+                Enter the OTP below to continue.
+
+            </p>
+
+
+            <!-- FORM -->
+
+            <form
+                action="/verify-forgot-otp"
+                method="POST"
+                id="otpForm"
+                novalidate
+            >
+
+                <!-- EMAIL -->
+
+                <input
+                    type="hidden"
+                    name="email"
+                    id="email"
+                >
+
+
+                <!-- OTP BOXES -->
+
+                <div class="otp-container">
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        class="otp-input"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                    >
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        class="otp-input"
+                        inputmode="numeric"
+                    >
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        class="otp-input"
+                        inputmode="numeric"
+                    >
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        class="otp-input"
+                        inputmode="numeric"
+                    >
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        class="otp-input"
+                        inputmode="numeric"
+                    >
+
+                    <input
+                        type="text"
+                        maxlength="1"
+                        class="otp-input"
+                        inputmode="numeric"
+                    >
+
+                </div>
+
+
+                <!-- THIS IS THE ACTUAL OTP VALUE -->
+
+                <input
+                    type="hidden"
+                    name="otp"
+                    id="otp"
+                >
+
+                <p class="field-error" id="otpError"></p>
+
+
+                <button
+                    type="submit"
+                    class="verify-btn"
+                >
+                    VERIFY OTP
+                </button>
+
+            </form>
+
+
+            <!-- TIMER -->
+
+            <div class="timer">
+
+                OTP expires in
+
+                <span id="countdown">
+                    60
+                </span>
+
+                seconds
+
+            </div>
+
+
+            <!-- RESEND -->
+
+            <div class="resend">
+
+                Didn't receive the OTP?
+
+                    <form
+                        action="/resend-forgot-password-otp"
+                        method="POST"
+                        style="display:inline;"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="email"
+                        id="resendEmail"
+                    >
+
+                    <button
+                        type="submit"
+                        id="resendBtn"
+                        disabled
+                    >
+                        Resend OTP
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <a
+                href="/login"
+                class="back-login"
+            >
+                ← Back to Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <input
+    type="hidden"
+    id="otpExpiry"
+    value="<%= otpExpiresAt %>"
+>
+
+
+<script>
+
+        /*
+        =================================
+        GET EMAIL FROM URL
+        =================================
+        */
+
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get("email");
+
+        document.getElementById("email").value = email;
+        document.getElementById("resendEmail").value = email;
+        document.getElementById("emailText").textContent = email;
+
+
+        /*
+        =================================
+        OTP INPUTS & FOCUS MANAGEMENT
+        =================================
+        */
+
+        const inputs = document.querySelectorAll(".otp-input");
+        const otp = document.getElementById("otp");
+        const otpError = document.getElementById("otpError");
+
+        inputs.forEach((input, index) => {
+
+            input.addEventListener("input", function () {
+                // Keep only numeric characters
+                this.value = this.value.replace(/\D/g, "");
+
+                // Auto-advance to next input
+                if (this.value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+
+                updateOTP();
+            });
+
+            input.addEventListener("keydown", function (event) {
+                // Move backward on Backspace
+                if (event.key === "Backspace" && !this.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+
+        });
+
+
+        /*
+        =================================
+        COMBINE 6 DIGITS
+        =================================
+        */
+
+        function updateOTP() {
+            let value = "";
+            inputs.forEach(input => {
+                value += input.value;
+            });
+
+            otp.value = value;
+
+            if (value.length === 6) {
+                otpError.textContent = "";
+            }
+        }
+
+
+        /*
+        =================================
+        JS FORM VALIDATION & AJAX SUBMIT
+        =================================
+        */
+
+        const otpForm = document.getElementById("otpForm");
+
+        let errorTimer;
+        function showOtpError(message) {
+            otpError.textContent = message;
+            clearTimeout(errorTimer);
+            errorTimer = setTimeout(() => {
+                otpError.textContent = "";
+            }, 3000);
+        }
+
+        otpForm.addEventListener("submit", async function (event) {
+            event.preventDefault(); // Prevents page reload so timer doesn't reset
+
+            const otpVal = otp.value.trim();
+
+            if (otpVal.length === 0) {
+                showOtpError("Please enter the 6-digit OTP.");
+                return;
+            }
+
+            if (otpVal.length < 6) {
+                showOtpError("Please enter all 6 digits.");
+                return;
+            }
+
+            try {
+                const response = await fetch("/verify-forgot-otp", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        otp: otpVal
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    window.location.href = data.redirectUrl || "/reset-password";
+                } else {
+                    showOtpError(data.message || "Invalid OTP entered. Please try again.");
+                }
+            } catch (err) {
+                showOtpError("Wrong OTP entered. Please try again.");
+            }
+        });
+
+
+        /*
+        =================================
+        TIMER USING SERVER OTP EXPIRY
+        =================================
+        */
+
+// Get actual OTP expiry timestamp from the server
+const expiryTimestamp = Number(
+    document.getElementById("otpExpiry").value
+);
+const countdown = document.getElementById("countdown");
+const resendBtn = document.getElementById("resendBtn");
+
+let timer;
+
+function updateTimer() {
+
+    const remainingSeconds = Math.max(
+        0,
+        Math.ceil((expiryTimestamp - Date.now()) / 1000)
+    );
+
+    countdown.textContent = remainingSeconds;
+
+    if (remainingSeconds <= 0) {
+        resendBtn.disabled = false;
+
+        if (timer) {
+            clearInterval(timer);
+        }
+
+        return;
+    }
+
+    resendBtn.disabled = true;
+}
+
+// Update immediately
+updateTimer();
+
+// Update every second
+timer = setInterval(updateTimer, 1000);
+
+
+    </script>
+
+</body>
+
+</html>
