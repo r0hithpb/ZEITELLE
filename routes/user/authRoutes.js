@@ -108,6 +108,7 @@ router.get(
 
         const token = generateToken(req.user._id);
 
+        // Set JWT cookie
         res.cookie("token", token, {
             httpOnly: true,
             secure: false,
@@ -116,7 +117,15 @@ router.get(
             path: "/"
         });
 
-        res.redirect("/");
+        // Clear temporary referral cookie
+        res.clearCookie("referralToken", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/"
+        });
+
+        return res.redirect("/");
     }
 );
 

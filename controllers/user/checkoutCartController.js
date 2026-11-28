@@ -7,6 +7,7 @@ import Coupon from "../../models/couponModel.js";
 import { setMessage } from "../../utils/message.js";
 import { generateOrderId } from "../../services/orderIdService.js";
 import { calculateOrderPricing } from "../../services/orderPricingService.js";
+import { sendOrderConfirmationEmail } from "../../services/emailService.js";
 
 import {
     getWalletByUser,
@@ -24,7 +25,10 @@ import {
 import mongoose from "mongoose";
 import crypto from "crypto";
 import razorpay, {createRazorpayOrder,refundRazorpayPayment} from "../../services/razorpayService.js";
-import { applyOffersToOrderItems } from "../../services/orderOfferService.js";
+import {
+    applyOffersToOrderItems,
+    buildOrderItemPriceFields
+} from "../../services/orderOfferService.js";
 
 
 // ========================================
@@ -670,6 +674,9 @@ export const placeCartCodOrder = async (req, res) => {
 
         console.log("ORDER SAVED SUCCESSFULLY:", order._id);
 
+        // Send order confirmation email (runs in background, never blocks or breaks the order)
+        sendOrderConfirmationEmail(order._id);
+
 
         // 9. Clear cart after successful order creation
         cart.items = [];
@@ -762,10 +769,13 @@ console.log("Selected address:", req.body.selectedAddress);
             throw new Error("Your shopping bag is empty.");
         }
 
-        // 4. Validate products and quantities
+        // 4. Apply active offers (larger of product / category offer)
+        const itemsWithOffers = await applyOffersToOrderItems(cart.items);
+
+        // 4b. Validate products and quantities
         const orderItems = [];
 
-        for (const item of cart.items) {
+        for (const item of itemsWithOffers) {
             const product = item.product;
             const quantity = Number(item.quantity);
             const size = normalizeDiameter(item.size);
@@ -794,14 +804,17 @@ console.log("Selected address:", req.body.selectedAddress);
                 product: product._id,
                 productName: product.productName,
                 image: product.image?.[0] || "",
-                price: Number(product.price),
+
+                // Offer price actually charged + offer snapshot
+                ...buildOrderItemPriceFields(item.offerPricing),
+
                 quantity,
                 size: String(size)
             });
         }
 
         // 5. Validate coupon and calculate final pricing
-        const basePricing = calculateOrderPricing(cart.items);
+        const basePricing = calculateOrderPricing(itemsWithOffers);
 
         let appliedCoupon = null;
         let couponDiscount = 0;
@@ -820,7 +833,7 @@ console.log("Selected address:", req.body.selectedAddress);
         }
 
         const pricing = calculateOrderPricing(
-            cart.items,
+            itemsWithOffers,
             couponDiscount
         );
 
@@ -945,6 +958,9 @@ console.log("Selected address:", req.body.selectedAddress);
 
         orderSaved = true;
 
+        // Send order confirmation email (runs in background, never blocks or breaks the order)
+        sendOrderConfirmationEmail(order._id);
+
         // 8. Clear cart after successful transaction
         cart.items = [];
         await cart.save();
@@ -1004,10 +1020,13 @@ export const createCartRazorpayOrder = async (req, res) => {
             return res.status(400).json({ success: false, message: "Your shopping bag is empty." });
         }
 
+        // Apply active offers (larger of product / category offer)
+        const itemsWithOffers = await applyOffersToOrderItems(cart.items);
+
         // Validate every item and build the order snapshot
         const orderItems = [];
 
-        for (const item of cart.items) {
+        for (const item of itemsWithOffers) {
             const product = item.product;
             const quantity = Number(item.quantity);
             const size = normalizeDiameter(item.size);
@@ -1032,14 +1051,17 @@ export const createCartRazorpayOrder = async (req, res) => {
                 product: product._id,
                 productName: product.productName,
                 image: product.image?.[0] || "",
-                price: Number(product.price),
+
+                // Offer price actually charged + offer snapshot
+                ...buildOrderItemPriceFields(item.offerPricing),
+
                 quantity,
                 size: String(size)
             });
         }
 
         // Calculate base pricing
-        const basePricing = calculateOrderPricing(cart.items);
+        const basePricing = calculateOrderPricing(itemsWithOffers);
 
         // Validate coupon
         const couponCode = req.body.couponCode?.trim();
@@ -1060,7 +1082,7 @@ export const createCartRazorpayOrder = async (req, res) => {
 
         // Calculate final pricing
         const pricing = calculateOrderPricing(
-            cart.items,
+            itemsWithOffers,
             couponDiscount
         );
 
@@ -1329,6 +1351,11 @@ export const verifyCartRazorpayPayment = async (req, res) => {
             } catch (cartError) {
                 console.error("Cart cleanup error after payment:", cartError);
             }
+        }
+
+        // Send order confirmation email only for the first successful verification
+        if (!alreadyPaid) {
+            sendOrderConfirmationEmail(applicationOrderId);
         }
 
         return res.status(200).json({

@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <%- include('partials/adminHead') %>
 </head>
 
 <body>
@@ -19,90 +20,7 @@
 <div class="admin-layout">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="brand-section">
-            <div class="brand">ZEITELLE</div>
-            <div class="admin-label">THE ADMINISTRATOR'S SUITE</div>
-        </div>
-
-        <div class="sidebar-section-label">WORKSPACE</div>
-
-        <nav class="sidebar-nav">
-
-            <a href="/admin/dashboard" class="nav-item">
-                <span class="nav-icon">⌂</span>
-                <span>DASHBOARD</span>
-            </a>
-
-            <a href="/admin/orders" class="nav-item active">
-                <span class="nav-icon">▤</span>
-                <span>ORDERS</span>
-            </a>
-
-            <a href="/admin/users" class="nav-item">
-                <span class="nav-icon">♙</span>
-                <span>CUSTOMERS</span>
-            </a>
-
-            <a href="/admin/products" class="nav-item">
-                <span class="nav-icon">◷</span>
-                <span>INVENTORY</span>
-            </a>
-
-            <a href="/admin/categories" class="nav-item">
-                <span class="nav-icon">◇</span>
-                <span>CATEGORIES</span>
-            </a>
-
-            <a href="#" class="nav-item">
-                <span class="nav-icon">▧</span>
-                <span>COUPONS</span>
-            </a>
-
-            <a href="#" class="nav-item">
-                <span class="nav-icon">✧</span>
-                <span>OFFERS</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-section-label secondary-heading">PREFERENCES</div>
-
-        <nav class="sidebar-secondary">
-
-            <a href="#" class="secondary-item">
-                <span class="secondary-icon">□</span>
-                <span>Inbox</span>
-            </a>
-
-            <a href="#" class="secondary-item">
-                <span class="secondary-icon">⚙</span>
-                <span>Settings</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <a href="#" class="secondary-item">
-                <span class="secondary-icon">?</span>
-                <span>Support</span>
-            </a>
-
-            <a href="#" id="adminLogoutBtn" class="secondary-item">
-                <span class="secondary-icon">↗</span>
-                <span>Logout</span>
-            </a>
-
-            <div class="sidebar-footer">
-                <span class="footer-line"></span>
-                <span>ZEITELLE © 2026</span>
-            </div>
-
-        </div>
-
-    </aside>
+    <%- include('partials/sidebar', { active: 'orders' }) %>
 
 
     <!-- MAIN CONTENT -->
@@ -627,75 +545,6 @@
 </div>
 
 
-<!-- LOGOUT MODAL -->
-<div class="logout-modal-overlay" id="logoutModal">
-
-    <div class="logout-modal">
-
-        <button class="logout-modal-close" id="closeLogoutModal">
-            &times;
-        </button>
-
-        <div class="logout-modal-icon">↗</div>
-
-        <span class="eyebrow">ADMINISTRATION</span>
-
-        <h2>Leaving so soon?</h2>
-
-        <p>
-            Are you sure you want to end your current administrator session?
-        </p>
-
-        <div class="logout-modal-actions">
-
-            <button type="button" class="logout-cancel" id="cancelLogout">
-                Stay Here
-            </button>
-
-            <a href="/admin/logout" class="logout-confirm">
-                Logout
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-
-
-<script>
-
-    const logoutBtn = document.getElementById("adminLogoutBtn");
-    const logoutModal = document.getElementById("logoutModal");
-    const closeLogout = document.getElementById("closeLogoutModal");
-    const cancelLogout = document.getElementById("cancelLogout");
-
-    logoutBtn.addEventListener("click", function(event) {
-        event.preventDefault();
-        logoutModal.classList.add("active");
-    });
-
-    closeLogout.addEventListener("click", function() {
-        logoutModal.classList.remove("active");
-    });
-
-    cancelLogout.addEventListener("click", function() {
-        logoutModal.classList.remove("active");
-    });
-
-    logoutModal.addEventListener("click", function(event) {
-        if (event.target === logoutModal) {
-            logoutModal.classList.remove("active");
-        }
-    });
-
-    document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape") {
-            logoutModal.classList.remove("active");
-        }
-    });
-
-</script>
 
 
 

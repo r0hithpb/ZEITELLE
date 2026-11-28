@@ -3,294 +3,167 @@ import Offer from "../models/offerModel.js";
 import Product from "../models/productModel.js";
 import Category from "../models/categoryModel.js";
 
-const validateOfferDates = (startDate, endDate) => {
-    const start = new Date(startDate);
-    const end = new Date(endDate);
+// ========================================
+// HELPERS
+// ========================================
 
-    if (
-        !startDate ||
-        !endDate ||
-        Number.isNaN(start.getTime()) ||
-        Number.isNaN(end.getTime())
-    ) {
-        throw new Error("Please provide valid offer dates.");
+const normalize = (value) => String(value || "").trim().toLowerCase();
+
+// Date inputs ("YYYY-MM-DD") for the end date mean the END of that day
+const parseDate = (value, endOfDay = false) => {
+    if (!value) return null;
+
+    if (value instanceof Date) return value;
+
+    const text = String(value).trim();
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+        return new Date(`${text}${endOfDay ? "T23:59:59.999" : "T00:00:00"}`);
     }
 
-    if (end <= start) {
-        throw new Error("Offer end date must be after start date.");
-    }
-
-    return { start, end };
+    const date = new Date(text);
+    return Number.isNaN(date.getTime()) ? null : date;
 };
 
-const validateDiscount = (discountPercentage) => {
-    const discount = Number(discountPercentage);
+const validateOfferData = async (data) => {
+    const offerName = String(data.offerName || "").trim();
 
-    if (
-        !Number.isFinite(discount) ||
-        discount < 1 ||
-        discount > 90
-    ) {
+    if (offerName.length < 1 || offerName.length > 100) {
+        throw new Error(
+            "Please enter a valid offer name (maximum 100 characters)."
+        );
+    }
+
+    const offerType = data.offerType === "category" ? "category" : "product";
+
+    const discount = Number(data.discountPercentage);
+
+    if (!Number.isFinite(discount) || discount < 1 || discount > 90) {
         throw new Error("Discount must be between 1% and 90%.");
     }
 
-    return discount;
-};
+    const startDate = parseDate(data.startDate);
+    const endDate = parseDate(data.endDate, true);
 
-const validateProduct = async (productId) => {
-    if (!mongoose.Types.ObjectId.isValid(productId)) {
-        throw new Error("Invalid product selected.");
+    if (!startDate) {
+        throw new Error("Please select a valid start date.");
     }
 
-    const product = await Product.findOne({
-        _id: productId,
-        isDeleted: false
-    });
-
-    if (!product) {
-        throw new Error("Selected product does not exist or is unavailable.");
+    if (!endDate) {
+        throw new Error("Please select a valid end date.");
     }
 
-    return product;
-};
-
-const validateCategory = async (categoryId) => {
-    if (!categoryId || !mongoose.Types.ObjectId.isValid(categoryId)) {
-        throw new Error("Please select a valid category.");
+    if (endDate <= startDate) {
+        throw new Error("End date must be after start date.");
     }
 
-    const category = await Category.findOne({
-        _id: categoryId,
-        isActive: true
-    });
+    let product = null;
+    let category = null;
 
-    if (!category) {
-        throw new Error("Selected category does not exist or is unavailable.");
-    }
+    if (offerType === "product") {
+        if (!mongoose.isValidObjectId(data.product)) {
+            throw new Error("Please select a valid product.");
+        }
 
-    return category;
-};
+        const productExists = await Product.exists({
+            _id: data.product,
+            isDeleted: false
+        });
 
-const validateOfferType = (offerType) => {
-    if (offerType !== "product" && offerType !== "category") {
-        throw new Error("Please select a valid offer type.");
-    }
+        if (!productExists) {
+            throw new Error("The selected product is unavailable.");
+        }
 
-    return offerType;
-};
-
-// One active offer per product, and one active offer per category,
-// for any given period. A product offer and a category offer may overlap:
-// the larger of the two is applied when the price is calculated.
-const checkOverlappingOffer = async ({
-    offerType,
-    product,
-    category,
-    startDate,
-    endDate,
-    excludeOfferId = null
-}) => {
-    const query = {
-        isActive: true,
-        startDate: { $lt: endDate },
-        endDate: { $gt: startDate }
-    };
-
-    if (offerType === "category") {
-        query.offerType = "category";
-        query.category = category;
+        product = data.product;
     } else {
-        query.product = product;
+        if (!mongoose.isValidObjectId(data.category)) {
+            throw new Error("Please select a valid category.");
+        }
+
+        const categoryExists = await Category.exists({
+            _id: data.category
+        });
+
+        if (!categoryExists) {
+            throw new Error("The selected category is unavailable.");
+        }
+
+        category = data.category;
     }
 
-    if (excludeOfferId) {
-        query._id = { $ne: excludeOfferId };
-    }
-
-    const overlappingOffer = await Offer.findOne(query);
-
-    if (overlappingOffer) {
-        throw new Error(
-            offerType === "category"
-                ? "This category already has an active offer during the selected period."
-                : "This product already has an active offer during the selected period."
-        );
-    }
-};
-
-const validateOfferName = (offerName) => {
-    if (
-        typeof offerName !== "string" ||
-        !offerName.trim() ||
-        offerName.trim().length > 100
-    ) {
-        throw new Error("Please enter a valid offer name (maximum 100 characters).");
-    }
-};
-
-// Validates the target (product or category) and returns the fields to store
-const resolveTarget = async ({ offerType, product, category }) => {
-    if (offerType === "category") {
-        await validateCategory(category);
-        return { product: undefined, category };
-    }
-
-    await validateProduct(product);
-    return { product, category: undefined };
-};
-
-export const createOffer = async (offerData) => {
-    const {
+    return {
         offerName,
+        offerType,
         product,
         category,
-        discountPercentage,
+        discountPercentage: discount,
         startDate,
         endDate,
-        isActive = true
-    } = offerData;
+        isActive: data.isActive !== false
+    };
+};
 
-    const offerType = validateOfferType(offerData.offerType || "product");
+// ========================================
+// CRUD
+// ========================================
 
-    validateOfferName(offerName);
+export const createOffer = async (data) => {
+    const clean = await validateOfferData(data);
 
-    if (typeof isActive !== "boolean") {
-        throw new Error("Invalid offer status.");
-    }
-
-    const target = await resolveTarget({ offerType, product, category });
-
-    const discount = validateDiscount(discountPercentage);
-    const dates = validateOfferDates(startDate, endDate);
-
-    if (isActive) {
-        await checkOverlappingOffer({
-            offerType,
-            ...target,
-            startDate: dates.start,
-            endDate: dates.end
-        });
-    }
-
-    const offer = await Offer.create({
-        offerName: offerName.trim(),
-        offerType,
-        ...target,
-        discountPercentage: discount,
-        startDate: dates.start,
-        endDate: dates.end,
-        isActive
+    const offer = new Offer({
+        offerName: clean.offerName,
+        offerType: clean.offerType,
+        discountPercentage: clean.discountPercentage,
+        startDate: clean.startDate,
+        endDate: clean.endDate,
+        isActive: clean.isActive,
+        ...(clean.offerType === "product"
+            ? { product: clean.product }
+            : { category: clean.category })
     });
 
-    return offer;
+    return offer.save();
 };
 
-export const updateOffer = async (offerId, offerData) => {
-    if (!mongoose.Types.ObjectId.isValid(offerId)) {
-        throw new Error("Invalid offer ID.");
-    }
-
-    const offer = await Offer.findById(offerId);
+export const updateOffer = async (id, data) => {
+    const offer = await Offer.findById(id);
 
     if (!offer) {
         throw new Error("Offer not found.");
     }
 
-    const pick = (key, current) =>
-        offerData[key] !== undefined ? offerData[key] : current;
+    const clean = await validateOfferData(data);
 
-    const offerName = pick("offerName", offer.offerName);
-    const offerType = validateOfferType(
-        pick("offerType", offer.offerType || "product")
+    offer.offerName = clean.offerName;
+    offer.offerType = clean.offerType;
+    offer.discountPercentage = clean.discountPercentage;
+    offer.startDate = clean.startDate;
+    offer.endDate = clean.endDate;
+    offer.isActive = clean.isActive;
+
+    // Switching type clears the other target
+    offer.product = clean.offerType === "product" ? clean.product : undefined;
+    offer.category = clean.offerType === "category" ? clean.category : undefined;
+
+    return offer.save();
+};
+
+export const toggleOfferStatus = async (id, isActive) => {
+    const offer = await Offer.findByIdAndUpdate(
+        id,
+        { isActive: Boolean(isActive) },
+        { new: true }
     );
-    const product = pick("product", offer.product);
-    const category = pick("category", offer.category);
-    const discountPercentage = pick("discountPercentage", offer.discountPercentage);
-    const startDate = pick("startDate", offer.startDate);
-    const endDate = pick("endDate", offer.endDate);
-    const isActive = pick("isActive", offer.isActive);
-
-    validateOfferName(offerName);
-
-    if (typeof isActive !== "boolean") {
-        throw new Error("Invalid offer status.");
-    }
-
-    const target = await resolveTarget({ offerType, product, category });
-
-    const discount = validateDiscount(discountPercentage);
-    const dates = validateOfferDates(startDate, endDate);
-
-    if (isActive) {
-        await checkOverlappingOffer({
-            offerType,
-            ...target,
-            startDate: dates.start,
-            endDate: dates.end,
-            excludeOfferId: offer._id
-        });
-    }
-
-    offer.offerName = offerName.trim();
-    offer.offerType = offerType;
-    offer.product = target.product;
-    offer.category = target.category;
-    offer.discountPercentage = discount;
-    offer.startDate = dates.start;
-    offer.endDate = dates.end;
-    offer.isActive = isActive;
-
-    await offer.save();
-
-    return offer;
-};
-
-export const toggleOfferStatus = async (offerId, isActive) => {
-    if (!mongoose.Types.ObjectId.isValid(offerId)) {
-        throw new Error("Invalid offer ID.");
-    }
-
-    if (typeof isActive !== "boolean") {
-        throw new Error("Invalid offer status.");
-    }
-
-    const offer = await Offer.findById(offerId);
 
     if (!offer) {
         throw new Error("Offer not found.");
     }
 
-    if (isActive) {
-        const offerType = offer.offerType || "product";
-
-        await resolveTarget({
-            offerType,
-            product: offer.product,
-            category: offer.category
-        });
-
-        await checkOverlappingOffer({
-            offerType,
-            product: offer.product,
-            category: offer.category,
-            startDate: offer.startDate,
-            endDate: offer.endDate,
-            excludeOfferId: offer._id
-        });
-    }
-
-    offer.isActive = isActive;
-    await offer.save();
-
     return offer;
 };
 
-export const deleteOffer = async (offerId) => {
-    if (!mongoose.Types.ObjectId.isValid(offerId)) {
-        throw new Error("Invalid offer ID.");
-    }
-
-    const offer = await Offer.findByIdAndDelete(offerId);
+export const deleteOffer = async (id) => {
+    const offer = await Offer.findByIdAndDelete(id);
 
     if (!offer) {
         throw new Error("Offer not found.");
@@ -301,20 +174,16 @@ export const deleteOffer = async (offerId) => {
 
 export const getAllOffers = async () => {
     return Offer.find()
-        .populate("product", "productName price orginalPrice isDeleted")
-        .populate("category", "name isActive")
+        .populate("product", "productName")
+        .populate("category", "name")
         .sort({ createdAt: -1 })
         .lean();
 };
 
-export const getOfferById = async (offerId) => {
-    if (!mongoose.Types.ObjectId.isValid(offerId)) {
-        throw new Error("Invalid offer ID.");
-    }
-
-    const offer = await Offer.findById(offerId)
-        .populate("product", "productName price orginalPrice isDeleted")
-        .populate("category", "name isActive")
+export const getOfferById = async (id) => {
+    const offer = await Offer.findById(id)
+        .populate("product", "productName")
+        .populate("category", "name")
         .lean();
 
     if (!offer) {
@@ -324,118 +193,128 @@ export const getOfferById = async (offerId) => {
     return offer;
 };
 
+// ========================================
+// BEST OFFER (LARGER OF PRODUCT / CATEGORY)
+// ========================================
 
+const pickLargest = (offers = []) =>
+    offers.reduce(
+        (best, offer) =>
+            !best || offer.discountPercentage > best.discountPercentage
+                ? offer
+                : best,
+        null
+    );
 
-// Get currently active offers for selected products
-export const getActiveOffersForProducts = async (
-    productIds,
-    now = new Date()
-) => {
-    if (!Array.isArray(productIds) || productIds.length === 0) {
-        return [];
-    }
+/**
+ * Returns Map<productId string, offer> with the best ACTIVE offer
+ * for every product: the larger of the product offer and category offer.
+ * If both are equal, the product-specific offer wins.
+ *
+ * Products must contain at least { _id, category }.
+ */
+export const getBestOffersForProducts = async (products = []) => {
+    const result = new Map();
 
-    return Offer.find({
-        product: { $in: productIds },
+    const validProducts = (products || []).filter(
+        product => product && product._id
+    );
+
+    if (validProducts.length === 0) return result;
+
+    const now = new Date();
+
+    const activeWindow = {
         isActive: true,
         startDate: { $lte: now },
         endDate: { $gte: now }
-    })
-    .select(
-        "offerName product discountPercentage startDate endDate"
-    )
-    .lean();
-};
+    };
 
+    // Category name -> category id (product.category stores the NAME)
+    const categories = await Category.find().select("name").lean();
 
-const normalizeCategoryName = (name) =>
-    String(name || "").trim().toLowerCase();
-
-const pickLargerOffer = (first, second) => {
-    if (!first) return second || null;
-    if (!second) return first;
-
-    // On a tie the first offer (the product offer) wins
-    return Number(second.discountPercentage) > Number(first.discountPercentage)
-        ? second
-        : first;
-};
-
-/**
- * Finds the best (largest) active offer for each product.
- * A product can have a product offer and a category offer at the same time;
- * the one with the larger discount percentage is used.
- *
- * products: array of product objects with _id and category (category name)
- * Returns:  Map of productId (string) -> offer object
- */
-export const getBestOffersForProducts = async (
-    products,
-    now = new Date()
-) => {
-    const bestOffers = new Map();
-
-    if (!Array.isArray(products) || products.length === 0) {
-        return bestOffers;
-    }
-
-    const validProducts = products.filter(product => product?._id);
-
-    const [productOffers, categoryOffers] = await Promise.all([
-        getActiveOffersForProducts(
-            validProducts.map(product => product._id),
-            now
-        ),
-
-        Offer.find({
-            offerType: "category",
-            isActive: true,
-            startDate: { $lte: now },
-            endDate: { $gte: now }
-        })
-            .populate({
-                path: "category",
-                select: "name isActive"
-            })
-            .select("offerName offerType category discountPercentage startDate endDate")
-            .lean()
-    ]);
-
-    const productOfferMap = new Map(
-        productOffers.map(offer => [
-            offer.product.toString(),
-            { ...offer, offerType: "product" }
+    const categoryIdByName = new Map(
+        categories.map(category => [
+            normalize(category.name),
+            category._id.toString()
         ])
     );
 
-    // Best active category offer for each category name
+    const productIds = validProducts.map(product => product._id);
+
+    const categoryIds = [
+        ...new Set(
+            validProducts
+                .map(product => categoryIdByName.get(normalize(product.category)))
+                .filter(Boolean)
+        )
+    ];
+
+    const [productOffers, categoryOffers] = await Promise.all([
+        Offer.find({
+            ...activeWindow,
+            offerType: { $ne: "category" },
+            product: { $in: productIds }
+        }).lean(),
+
+        categoryIds.length
+            ? Offer.find({
+                  ...activeWindow,
+                  offerType: "category",
+                  category: { $in: categoryIds }
+              }).lean()
+            : []
+    ]);
+
+    // Group offers
+    const productOfferMap = new Map();
+    productOffers.forEach(offer => {
+        const key = offer.product.toString();
+        if (!productOfferMap.has(key)) productOfferMap.set(key, []);
+        productOfferMap.get(key).push(offer);
+    });
+
     const categoryOfferMap = new Map();
-
     categoryOffers.forEach(offer => {
-        if (!offer.category || offer.category.isActive === false) {
-            return;
-        }
-
-        const key = normalizeCategoryName(offer.category.name);
-
-        categoryOfferMap.set(
-            key,
-            pickLargerOffer(categoryOfferMap.get(key), offer)
-        );
+        const key = offer.category.toString();
+        if (!categoryOfferMap.has(key)) categoryOfferMap.set(key, []);
+        categoryOfferMap.get(key).push(offer);
     });
 
     validProducts.forEach(product => {
-        const productOffer = productOfferMap.get(product._id.toString()) || null;
+        const productId = product._id.toString();
 
-        const categoryOffer =
-            categoryOfferMap.get(normalizeCategoryName(product.category)) || null;
+        const bestProductOffer = pickLargest(
+            productOfferMap.get(productId)
+        );
 
-        const best = pickLargerOffer(productOffer, categoryOffer);
+        const categoryId = categoryIdByName.get(normalize(product.category));
+
+        const bestCategoryOffer = categoryId
+            ? pickLargest(categoryOfferMap.get(categoryId))
+            : null;
+
+        let best = null;
+
+        if (bestProductOffer && bestCategoryOffer) {
+            best =
+                bestCategoryOffer.discountPercentage >
+                bestProductOffer.discountPercentage
+                    ? bestCategoryOffer
+                    : bestProductOffer;
+        } else {
+            best = bestProductOffer || bestCategoryOffer;
+        }
 
         if (best) {
-            bestOffers.set(product._id.toString(), best);
+            result.set(productId, {
+                _id: best._id,
+                offerName: best.offerName,
+                offerType: best.offerType || "product",
+                discountPercentage: best.discountPercentage
+            });
         }
     });
 
-    return bestOffers;
+    return result;
 };

@@ -1288,3 +1288,36 @@ body {
 #orginalPriceError {
     max-width: 100%;
 }
+
+
+/* ===== Add this at the very bottom of public/css/adminAddProduct.css ===== */
+
+.validation-message {
+    line-height: 1.4;
+}
+
+/* Case-diameter group and image upload area when invalid */
+.diameter-options.has-error {
+    outline: 1px solid #b04a4a;
+    outline-offset: 6px;
+    border-radius: 4px;
+}
+
+.image-upload-area.has-error {
+    border-color: #b04a4a !important;
+}
+
+.image-upload-area .validation-message {
+    text-align: center;
+}
+
+/* Stock rows: message sits under each quantity input */
+.variant-stock-row .validation-message {
+    margin-top: 6px;
+}
+
+/* Disabled submit button while saving */
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

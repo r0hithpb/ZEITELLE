@@ -317,7 +317,14 @@ window.addEventListener("popstate", function () {
                 </h3>
 
                 <p class="product-price">
-                    ₹<%= product.price.toLocaleString("en-IN") %>
+                    ₹<%= Number(product.finalPrice ?? product.price).toLocaleString("en-IN") %>
+
+                    <% if (product.offer) { %>
+                        <small style="text-decoration: line-through; opacity: 0.6;">
+                            ₹<%= Number(product.originalPriceBeforeOffer).toLocaleString("en-IN") %>
+                        </small>
+                        <small><%= product.offer.discountPercentage %>% OFF</small>
+                    <% } %>
                 </p>
 
                 <!-- Clickable View Detail Button -->
@@ -678,7 +685,7 @@ window.addEventListener("popstate", function () {
                 About Us
             </a>
 
-            <a href="#">
+            <a href="/referrals">
                 Refer & Earn
             </a>
 

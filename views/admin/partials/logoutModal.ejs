@@ -1,0 +1,36 @@
+<%# Shared logout confirmation. Included automatically by partials/sidebar.ejs %>
+<div class="zs-modal-overlay" id="zsLogoutModal" aria-hidden="true">
+    <div class="zs-modal" role="dialog" aria-modal="true" aria-labelledby="zsLogoutTitle">
+
+        <button type="button" class="zs-modal-close" data-zs-logout-close aria-label="Close">&times;</button>
+
+        <div class="zs-modal-icon">↗</div>
+
+        <span class="zs-modal-eyebrow">ADMINISTRATION</span>
+
+        <h2 id="zsLogoutTitle">Leaving so soon?</h2>
+
+        <p>Are you sure you want to end your current administrator session?</p>
+
+        <div class="zs-modal-actions">
+            <button type="button" class="zs-modal-cancel" data-zs-logout-close>Stay Here</button>
+            <a href="/admin/logout" class="zs-modal-confirm">Logout</a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    var modal = document.getElementById("zsLogoutModal");
+    if (!modal) return;
+
+    function open(e)  { if (e) e.preventDefault(); modal.classList.add("active");    modal.setAttribute("aria-hidden", "false"); document.body.classList.add("zs-modal-open"); }
+    function close()  { modal.classList.remove("active"); modal.setAttribute("aria-hidden", "true");  document.body.classList.remove("zs-modal-open"); }
+
+    document.querySelectorAll("[data-zs-logout-open]").forEach(function (el) { el.addEventListener("click", open); });
+    modal.querySelectorAll("[data-zs-logout-close]").forEach(function (el) { el.addEventListener("click", close); });
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>

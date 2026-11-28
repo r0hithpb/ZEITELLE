@@ -1,0 +1,239 @@
+/* =========================================
+   ZEITELLE — DASHBOARD SALES CHART
+   Loaded AFTER adminDashboard.css via a
+   <link> in dashboard.ejs.
+   (If you pasted the earlier chart CSS into
+   adminDashboard.css, you can delete it.)
+========================================= */
+
+/* ---------- Card ---------- */
+
+.analytics-card.sales-panel {
+    height: auto;
+    padding-bottom: 30px;
+    border: 1px solid #e8e5dc;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 14px 38px rgba(40, 32, 10, 0.06);
+    overflow: hidden;
+}
+
+.sales-panel .analytics-header {
+    height: auto;
+    padding: 30px 30px 4px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.sp-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #806717;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2.4px;
+}
+
+.sales-panel .analytics-header h2 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.sales-panel .analytics-header p {
+    font-size: 13px;
+    color: #77756c;
+}
+
+
+/* ---------- Controls ---------- */
+
+.sp-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.sp-segment {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    background: #f3f1ea;
+    border-radius: 11px;
+}
+
+.sp-segment .period {
+    height: 30px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #77756c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sp-segment .period:hover {
+    border: none;
+    color: #806717;
+}
+
+.sp-segment .period.active {
+    background: #ffffff;
+    color: #806717;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ---------- Summary tiles ---------- */
+
+.sp-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 24px 30px 6px;
+    border: 1px solid #eeebe2;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #fdfcf8, #faf8f1);
+    overflow: hidden;
+}
+
+.sp-tile {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 22px;
+    border-right: 1px solid #eeebe2;
+}
+
+.sp-tile:last-child {
+    border-right: none;
+}
+
+.sp-tile-label {
+    color: #8c8980;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.sp-tile-value {
+    margin-top: 9px;
+    color: #171717;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.sp-tile.accent .sp-tile-value {
+    color: #806717;
+}
+
+.sp-tile-note {
+    margin-top: 5px;
+    color: #99968e;
+    font-size: 11px;
+}
+
+
+/* ---------- Chart ---------- */
+
+.dashboard-chart-wrap {
+    position: relative;
+    height: 340px;
+    margin: 14px 30px 0;
+}
+
+.dashboard-chart-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+    transition: opacity 0.3s ease;
+}
+
+.dashboard-chart-wrap.loading canvas {
+    opacity: 0.25;
+}
+
+/* Soft shimmer while data loads */
+.dashboard-chart-wrap.loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(240, 233, 214, 0.75) 50%,
+        rgba(255, 255, 255, 0) 80%
+    );
+    background-size: 200% 100%;
+    animation: sp-shimmer 1.2s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes sp-shimmer {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+.dashboard-chart-message {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #85847d;
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+
+    .sp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sp-tile:nth-child(2) {
+        border-right: none;
+    }
+
+    .sp-tile:nth-child(-n + 2) {
+        border-bottom: 1px solid #eeebe2;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .sp-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-tile {
+        border-right: none;
+        border-bottom: 1px solid #eeebe2;
+    }
+
+    .sp-tile:last-child {
+        border-bottom: none;
+    }
+
+    .dashboard-chart-wrap {
+        height: 280px;
+        margin: 14px 14px 0;
+    }
+
+    .sp-stats {
+        margin: 24px 14px 6px;
+    }
+
+    .sales-panel .analytics-header {
+        padding: 24px 14px 4px;
+    }
+}

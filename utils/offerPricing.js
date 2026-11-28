@@ -1,61 +1,47 @@
-export const roundMoney = (value) => {
-    return Math.round(
-        (Number(value) + Number.EPSILON) * 100
-    ) / 100;
-};
+const round2 = (value) => Math.round((Number(value) + Number.EPSILON) * 100) / 100;
 
 /**
- * Calculates the offer price for one product.
- * The offer discount is applied to the current product selling price.
+ * Calculates the offer price for one cart / order item.
+ *
+ * @param {number} unitPrice  Product price stored in the database
+ * @param {number} quantity   Quantity purchased
+ * @param {object|null} offer Best offer from getBestOffersForProducts()
+ *                            ({ _id, offerName, offerType, discountPercentage })
  */
-export const calculateItemOfferPrice = (
-    basePrice,
-    quantity = 1,
-    offer = null
-) => {
-    const unitPrice = Math.max(0, Number(basePrice) || 0);
+export const calculateItemOfferPrice = (unitPrice, quantity = 1, offer = null) => {
+    const price = round2(Number(unitPrice) || 0);
     const qty = Math.max(1, Number(quantity) || 1);
 
-    const originalUnitPrice = roundMoney(unitPrice);
+    const percentage = offer ? Number(offer.discountPercentage) || 0 : 0;
+    const hasOffer = Boolean(offer) && percentage > 0;
 
-    if (!offer || unitPrice <= 0) {
-        return {
-            originalUnitPrice,
-            finalUnitPrice: originalUnitPrice,
-            discountPerUnit: 0,
-            lineSubtotal: roundMoney(unitPrice * qty),
-            lineDiscount: 0,
-            lineTotal: roundMoney(unitPrice * qty),
-            appliedOffer: null
-        };
-    }
+    const discountPerUnit = hasOffer
+        ? Math.min(price, round2((price * percentage) / 100))
+        : 0;
 
-    const percentage = Number(offer.discountPercentage) || 0;
-
-    const discountPerUnit = roundMoney(
-        unitPrice * percentage / 100
-    );
-
-    const finalUnitPrice = roundMoney(
-        Math.max(0, unitPrice - discountPerUnit)
-    );
-
-    const lineSubtotal = roundMoney(unitPrice * qty);
-    const lineDiscount = roundMoney(discountPerUnit * qty);
-    const lineTotal = roundMoney(finalUnitPrice * qty);
+    const finalUnitPrice = round2(price - discountPerUnit);
 
     return {
-        originalUnitPrice,
-        finalUnitPrice,
+        quantity: qty,
+
+        originalUnitPrice: price,
         discountPerUnit,
-        lineSubtotal,
-        lineDiscount,
-        lineTotal,
-        appliedOffer: {
-            _id: offer._id,
-            offerName: offer.offerName,
-            discountPercentage: percentage,
-            offerType: offer.offerType || "product"
-        }
+        finalUnitPrice,
+
+        originalTotal: round2(price * qty),
+        discountTotal: round2(discountPerUnit * qty),
+        finalTotal: round2(finalUnitPrice * qty),
+
+        discountPercentage: hasOffer ? percentage : 0,
+
+        // Saved into the order item (offerName, offerDiscountPercentage, ...)
+        appliedOffer: hasOffer
+            ? {
+                  offerId: offer._id,
+                  offerName: offer.offerName,
+                  offerType: offer.offerType || "product",
+                  discountPercentage: percentage
+              }
+            : null
     };
 };

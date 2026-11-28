@@ -203,7 +203,7 @@ export const sendAdminForgotPasswordOtp = async (req, res) => {
 
 
 
-//Admin forgot OTP page
+
 // Admin forgot OTP page
 export const getAdminForgotOtpPage = async (req, res) => {
 
@@ -219,7 +219,6 @@ export const getAdminForgotOtpPage = async (req, res) => {
         res.set("Expires", "0")
 
 
-        // If admin is already logged in,
         // don't allow access to password recovery pages
         if (req.cookies.adminToken) {
             return res.redirect("/admin/dashboard")

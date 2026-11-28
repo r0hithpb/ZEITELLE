@@ -1,9 +1,10 @@
 import bcrypt from "bcrypt";
 import User from "../../models/userModel.js"
+import Referral from "../../models/referralModel.js";
 import { sendOtpEmail } from "../../services/emailService.js";
 import { generateToken } from "../../utils/jwt.js";
 import { setMessage } from "../../utils/message.js";
-
+import { ensureReferralCredentials } from "../../services/referralService.js";
 
 
 //signup page
@@ -117,7 +118,8 @@ export const sendOtp = async(req,res)=>{
             email,
             password,
             confirmPassword,
-            terms
+            terms,
+            referralCode
         } = req.body
 
 
@@ -131,6 +133,10 @@ export const sendOtp = async(req,res)=>{
         firstName = firstName.trim()
         lastName = lastName.trim()
         email = email.trim().toLowerCase()
+        referralCode = referralCode?.trim().toUpperCase() || "";
+
+        // Get referral token from shared referral link
+        const referralToken = req.cookies?.referralToken || "";
 
         //Validate names
         const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
@@ -170,6 +176,52 @@ export const sendOtp = async(req,res)=>{
             return res.redirect("/signup")
         }
 
+        // Validate referral details
+        let pendingReferralCode = null;
+        let pendingReferralToken = null;
+        let pendingReferralMethod = null;
+
+        if (referralCode) {
+
+            // Manual referral code takes priority
+            const referrer = await User.findOne({
+                referralCode,
+                isVerified: true,
+                isBlocked: false
+            });
+
+            if (!referrer) {
+                setMessage(res, "error", "Invalid referral code.");
+                return res.redirect("/signup");
+            }
+
+            if (referrer.email === email) {
+                setMessage(res, "error", "You cannot use your own referral code.");
+                return res.redirect("/signup");
+            }
+
+            pendingReferralCode = referralCode;
+            pendingReferralMethod = "CODE";
+
+        } else if (referralToken) {
+
+            // Validate referral link token.
+            // An old or invalid link must NEVER block a new customer from
+            // signing up: ignore it and continue without a referral.
+            const referrer = await User.findOne({
+                referralToken,
+                isVerified: true,
+                isBlocked: false
+            });
+
+            if (referrer && referrer.email !== email) {
+                pendingReferralToken = referralToken;
+                pendingReferralMethod = "LINK";
+            } else {
+                res.clearCookie("referralToken", { path: "/" });
+            }
+        }
+
         //Hash pswd
         const hashedPassword = await bcrypt.hash(password, 10)
 
@@ -188,6 +240,9 @@ export const sendOtp = async(req,res)=>{
             existingUser.password = hashedPassword;
             existingUser.otp = otp;
             existingUser.otpExpiresAt = otpExpiresAt
+            existingUser.pendingReferralCode = pendingReferralCode;
+            existingUser.pendingReferralToken = pendingReferralToken;
+            existingUser.pendingReferralMethod = pendingReferralMethod;
 
             user = await existingUser.save()
         }else{
@@ -201,7 +256,10 @@ export const sendOtp = async(req,res)=>{
                 password: hashedPassword,
                 otp,
                 otpExpiresAt,
-                isVerified: false
+                isVerified: false,
+                pendingReferralCode,
+                pendingReferralToken,
+                pendingReferralMethod
             })
         }
 
@@ -340,6 +398,80 @@ export const verifySignupOtp = async (req, res) => {
 
         await user.save();
 
+        // Generate referral code and referral token
+        await ensureReferralCredentials(user);
+
+
+        // Create referral record after successful OTP verification
+        if (user.pendingReferralMethod) {
+
+            try {
+
+                let referrer = null;
+                let usedReferralCode = null;
+
+                if (user.pendingReferralMethod === "CODE") {
+
+                    referrer = await User.findOne({
+                        referralCode: user.pendingReferralCode,
+                        isVerified: true,
+                        isBlocked: false
+                    });
+
+                    usedReferralCode = user.pendingReferralCode;
+
+                } else if (user.pendingReferralMethod === "LINK") {
+
+                    referrer = await User.findOne({
+                        referralToken: user.pendingReferralToken,
+                        isVerified: true,
+                        isBlocked: false
+                    });
+
+                    usedReferralCode = referrer?.referralCode;
+                }
+
+                if (
+                    referrer &&
+                    referrer._id.toString() !== user._id.toString() &&
+                    usedReferralCode
+                ) {
+
+                    const existingReferral = await Referral.findOne({
+                        referredUser: user._id
+                    });
+
+                    if (!existingReferral) {
+
+                        await Referral.create({
+                            referrer: referrer._id,
+                            referredUser: user._id,
+                            referralCode: usedReferralCode,
+                            referralMethod: user.pendingReferralMethod,
+                            status: "PENDING"
+                        });
+
+                    }
+                }
+
+            } catch (referralError) {
+
+                console.error(
+                    "Referral attribution error:",
+                    referralError
+                );
+
+            } finally {
+
+                // Clear temporary referral information
+                user.pendingReferralCode = null;
+                user.pendingReferralToken = null;
+                user.pendingReferralMethod = null;
+
+                await user.save();
+            }
+        }
+
         // Generate JWT
         const token = generateToken(user._id);
 
@@ -349,6 +481,14 @@ export const verifySignupOtp = async (req, res) => {
             secure: false,
             sameSite: "lax",
             maxAge: 24 * 60 * 60 * 1000,
+            path: "/"
+        });
+
+        // Clear temporary referral link cookie
+        res.clearCookie("referralToken", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
             path: "/"
         });
 
@@ -751,7 +891,3 @@ export const postLogin = async(req,res)=>{
         return res.redirect("/login")
     }
 }
-
-
-
-

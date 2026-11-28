@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Not Found | ZEITELLE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: #f7f5f0;
+            color: #29251f;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .not-found-card {
+            width: 100%;
+            max-width: 560px;
+            padding: 55px 45px;
+            background: #fff;
+            border: 1px solid #e8e1d5;
+            text-align: center;
+            box-shadow: 0 15px 45px rgba(45, 37, 25, 0.06);
+        }
+
+        .brand {
+            margin-bottom: 30px;
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            letter-spacing: 5px;
+            color: #a58a55;
+        }
+
+        .error-code {
+            margin-bottom: 6px;
+            font-family: "Playfair Display", serif;
+            font-size: 88px;
+            font-weight: 600;
+            line-height: 1;
+            color: #a58a55;
+        }
+
+        h1 {
+            margin-bottom: 14px;
+            font-family: "Playfair Display", serif;
+            font-size: 30px;
+            font-weight: 600;
+        }
+
+        .description {
+            margin-bottom: 32px;
+            color: #77716a;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #a58a55;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .primary-btn {
+            background: #a58a55;
+            color: #fff;
+        }
+
+        .primary-btn:hover {
+            background: #8d7445;
+        }
+
+        .secondary-btn {
+            background: #fff;
+            color: #8d7445;
+        }
+
+        .secondary-btn:hover {
+            background: #f8f6f1;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #999188;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 480px) {
+            .not-found-card {
+                padding: 40px 22px;
+            }
+
+            .error-code {
+                font-size: 70px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="not-found-card">
+
+        <div class="brand">ZEITELLE</div>
+
+        <div class="error-code">404</div>
+
+        <h1>Order Not Found</h1>
+
+        <p class="description">
+            We couldn't find the order you're looking for.
+            It may not exist, the link may be incorrect,
+            or it may belong to a different account.
+        </p>
+
+        <div class="actions">
+            <a href="/orders/my-orders" class="btn primary-btn">
+                GO TO MY ORDERS
+            </a>
+
+            <a href="/products" class="btn secondary-btn">
+                CONTINUE SHOPPING
+            </a>
+        </div>
+
+        <div class="footer">
+            THANK YOU FOR SHOPPING WITH ZEITELLE
+        </div>
+
+    </main>
+
+</body>
+</html>

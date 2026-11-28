@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -142,7 +141,7 @@
         : price;
 
     const subtotal = offerPricing
-        ? Number(offerPricing.lineTotal)
+        ? Number(offerPricing.finalTotal)
         : price * quantity;
 
     const originalPrice =

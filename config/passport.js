@@ -1,13 +1,11 @@
+
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
-import User from "../models/userModel.js";
 
-console.log("GOOGLE CLIENT ID:", process.env.GOOGLE_CLIENT_ID);
-console.log(
-    "GOOGLE CLIENT SECRET:",
-    process.env.GOOGLE_CLIENT_SECRET ? "FOUND" : "MISSING"
-);
-console.log("GOOGLE CALLBACK:", process.env.GOOGLE_CALLBACK_URL);
+import User from "../models/userModel.js";
+import Referral from "../models/referralModel.js";
+
+import { ensureReferralCredentials } from "../services/referralService.js";
 
 
 passport.use(
@@ -15,13 +13,14 @@ passport.use(
         {
             clientID: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-            callbackURL: process.env.GOOGLE_CALLBACK_URL
+            callbackURL: process.env.GOOGLE_CALLBACK_URL,
+
+            // Allow access to the Express request
+            passReqToCallback: true
         },
 
-        async (accessToken, refreshToken, profile, done) => {
+        async (req, accessToken, refreshToken, profile, done) => {
             try {
-
-                console.log("Google Profile:", profile);
 
                 const email = profile.emails?.[0]?.value;
 
@@ -38,17 +37,18 @@ passport.use(
                     email: email.toLowerCase()
                 });
 
-
-
-                // Existing User
-
-
+                // Existing user
                 if (user) {
+
+
+                    // Prevent blocked users from logging in
+                    if (user.isBlocked) {
+                        return done(null, false);
+                    }
 
                     // Existing Google account
                     if (user.googleId === profile.id) {
 
-                        // Update Google profile image if needed
                         if (!user.profileImage && profileImage) {
                             user.profileImage = profileImage;
                         }
@@ -60,28 +60,19 @@ passport.use(
                         return done(null, user);
                     }
 
-
                     // Existing normal email/password account
                     if (!user.googleId) {
-
                         console.log(
                             "Existing email/password account found."
                         );
 
-
-
                         return done(null, user);
                     }
-
 
                     return done(null, user);
                 }
 
-
-
                 // Create new Google user
-
-
                 user = await User.create({
                     firstName,
                     lastName,
@@ -91,6 +82,48 @@ passport.use(
                     password: null,
                     isVerified: true
                 });
+
+                // Generate referral credentials for the new user
+                await ensureReferralCredentials(user);
+
+                // Check whether the new Google user arrived through a referral link
+                const referralToken = req.cookies?.referralToken;
+
+                if (referralToken) {
+                    try {
+                        const referrer = await User.findOne({
+                            referralToken,
+                            isVerified: true,
+                            isBlocked: false
+                        });
+
+                        if (
+                            referrer &&
+                            referrer._id.toString() !== user._id.toString()
+                        ) {
+                            const existingReferral = await Referral.findOne({
+                                referredUser: user._id
+                            });
+
+                            if (!existingReferral) {
+                                await Referral.create({
+                                    referrer: referrer._id,
+                                    referredUser: user._id,
+                                    referralCode: referrer.referralCode,
+                                    referralMethod: "LINK",
+                                    status: "PENDING"
+                                });
+                            }
+                        }
+                    } catch (referralError) {
+                        console.error(
+                            "Google signup referral attribution error:",
+                            referralError
+                        );
+                    }
+                }
+
+
 
                 console.log(
                     "New Google user created:",
@@ -111,7 +144,6 @@ passport.use(
         }
     )
 );
-
 
 
 export default passport;

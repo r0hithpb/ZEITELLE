@@ -1,5 +1,7 @@
 import Product from "../../models/productModel.js";
 import Cart from "../../models/cartModel.js";
+import { getBestOffersForProducts } from "../../services/offerService.js";
+import { calculateItemOfferPrice } from "../../utils/offerPricing.js";
 
 // Home page
 export const getHomePage = async (req, res) => {
@@ -10,6 +12,24 @@ export const getHomePage = async (req, res) => {
         })
             .sort({ createdAt: -1 })
             .limit(4);
+
+        // Best active offer (larger of product / category offer)
+        const offerMap = await getBestOffersForProducts(newArrivals);
+
+        const newArrivalsWithOffers = newArrivals.map(product => {
+            const pricing = calculateItemOfferPrice(
+                product.price,
+                1,
+                offerMap.get(product._id.toString()) || null
+            );
+
+            return {
+                ...product.toObject(),
+                offer: pricing.appliedOffer,
+                originalPriceBeforeOffer: pricing.originalUnitPrice,
+                finalPrice: pricing.finalUnitPrice
+            };
+        });
 
         // Calculate cart item count
         let cartCount = 0;
@@ -40,7 +60,7 @@ export const getHomePage = async (req, res) => {
 
         // Render home page with cart count
         res.render("user/home", {
-            newArrivals,
+            newArrivals: newArrivalsWithOffers,
             cartCount
         });
 

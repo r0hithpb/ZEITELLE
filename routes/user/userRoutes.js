@@ -27,6 +27,8 @@ import{
 } from "../../controllers/user/productController.js"
 
 import { getWalletPage } from "../../controllers/user/walletController.js"
+import { getReferralDashboard } from "../../controllers/user/referralController.js";
+
 
 import {authMiddleware} from "../../middleware/authMiddleware.js"
 import upload from "../../middleware/uploadMiddleware.js"
@@ -49,6 +51,9 @@ router.get("/profile",authMiddleware,getProfilePage)
 
 //Wallet
 router.get("/wallet", authMiddleware, getWalletPage)
+
+// Referral Dashboard
+router.get("/referrals", authMiddleware, getReferralDashboard);
 
 
 

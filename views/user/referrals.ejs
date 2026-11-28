@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Refer & Earn | ZEITELLE</title>
+
+    <link rel="stylesheet" href="/css/referrals.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="referral-page">
+
+        <!-- Page Header -->
+        <section class="referral-hero">
+
+            <div class="hero-content">
+                <span class="eyebrow">THE ZEITELLE EXPERIENCE</span>
+
+                <h1>Share Elegance.<br><span>Earn Rewards.</span></h1>
+
+                <p>
+                    Great taste is meant to be shared. Invite your friends
+                    to discover ZEITELLE and enjoy exclusive wallet rewards
+                    when they make their first successful purchase.
+                </p>
+
+                <div class="reward-highlight">
+                    <div class="reward-item">
+                        <span class="reward-amount">₹100</span>
+                        <span class="reward-label">YOU RECEIVE</span>
+                    </div>
+
+                    <div class="reward-divider"></div>
+
+                    <div class="reward-item">
+                        <span class="reward-amount">₹50</span>
+                        <span class="reward-label">YOUR FRIEND RECEIVES</span>
+                    </div>
+                </div>
+
+                <p class="reward-note">
+                    Rewards are credited to the ZEITELLE Wallet after your
+                    friend's first qualifying order is delivered.
+                </p>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="decoration-circle"></div>
+                <div class="decoration-inner">
+                    <span class="decoration-small">TIMELESS</span>
+                    <span class="decoration-large">ZEITELLE</span>
+                    <span class="decoration-small">LUXURY IN EVERY SECOND</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Referral Statistics -->
+        <section class="statistics-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">YOUR JOURNEY</span>
+                <h2>Your Referral Statistics</h2>
+                <p>Keep track of your invitations and rewards.</p>
+            </div>
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♧</div>
+                    <span class="stat-label">TOTAL REFERRALS</span>
+                    <h3><%= totalReferrals %></h3>
+                    <span class="stat-description">Friends invited</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✧</div>
+                    <span class="stat-label">QUALIFIED</span>
+                    <h3><%= qualifiedReferrals %></h3>
+                    <span class="stat-description">Successful referrals</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <span class="stat-label">COMPLETED</span>
+                    <h3><%= completedReferrals %></h3>
+                    <span class="stat-description">Completed rewards</span>
+                </div>
+
+                <div class="stat-card reward-stat">
+                    <div class="stat-icon">₹</div>
+                    <span class="stat-label">TOTAL REWARDS</span>
+                    <h3>₹<%= totalRewards %></h3>
+                    <span class="stat-description">Earned in your wallet</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Referral Sharing -->
+        <section class="sharing-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">INVITE YOUR FRIENDS</span>
+                <h2>Your Personal Invitation</h2>
+                <p>Share your unique code or invitation link with friends.</p>
+            </div>
+
+            <div class="sharing-grid">
+
+                <!-- Referral Code -->
+                <div class="sharing-card">
+
+                    <div class="sharing-card-top">
+                        <span class="sharing-number">01</span>
+                        <span class="sharing-tag">REFERRAL CODE</span>
+                    </div>
+
+                    <h3>Share Your Code</h3>
+
+                    <p>
+                        Your personal referral code. Your friends can
+                        enter it while creating their ZEITELLE account.
+                    </p>
+
+                    <div class="copy-field">
+                        <span id="referralCode"><%= referralCode %></span>
+
+                        <button
+                            type="button"
+                            class="copy-button"
+                            data-copy="<%= referralCode %>"
+                        >
+                            COPY CODE
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- Referral Link -->
+                <div class="sharing-card link-card">
+
+                    <div class="sharing-card-top">
+                        <span class="sharing-number">02</span>
+                        <span class="sharing-tag">INVITATION LINK</span>
+                    </div>
+
+                    <h3>Share Your Link</h3>
+
+                    <p>
+                        Send your personal invitation link. Your friend's
+                        referral will be captured when they visit it.
+                    </p>
+
+                    <div class="copy-field">
+                        <span id="referralLink"><%= referralLink %></span>
+
+                        <button
+                            type="button"
+                            class="copy-button"
+                            data-copy="<%= referralLink %>"
+                        >
+                            COPY LINK
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- How It Works -->
+        <section class="steps-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">SIMPLE & REWARDING</span>
+                <h2>How It Works</h2>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Invite</h3>
+                    <p>Share your referral code or personal invitation link.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Join ZEITELLE</h3>
+                    <p>Your friend signs up using your referral code or link.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Earn Rewards</h3>
+                    <p>After their first qualifying order is delivered, rewards are credited to both wallets.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Referral History -->
+        <section class="history-section">
+
+            <div class="section-heading history-heading">
+                <div>
+                    <span class="eyebrow">YOUR INVITATIONS</span>
+                    <h2>Referral History</h2>
+                    <p>See the friends who joined ZEITELLE through you.</p>
+                </div>
+
+                <span class="history-count">
+                    <%= totalReferrals %> REFERRALS
+                </span>
+            </div>
+
+
+            <% if (referrals && referrals.length > 0) { %>
+
+                <div class="table-wrapper">
+
+                    <table class="referral-table">
+
+                        <thead>
+                            <tr>
+                                <th>FRIEND</th>
+                                <th>JOINED DATE</th>
+                                <th>METHOD</th>
+                                <th>STATUS</th>
+                                <th>YOUR REWARD</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% referrals.forEach(referral => { %>
+
+                                <tr>
+
+                                    <td>
+                                        <div class="friend-info">
+                                            <div class="friend-avatar">
+                                                <%= referral.referredUser
+                                                    ? (referral.referredUser.firstName || "U").charAt(0).toUpperCase()
+                                                    : "U" %>
+                                            </div>
+
+                                            <div>
+                                                <strong>
+                                                    <%= referral.referredUser
+                                                        ? `${referral.referredUser.firstName || ""} ${referral.referredUser.lastName || ""}`.trim()
+                                                        : "Customer" %>
+                                                </strong>
+
+                                                <small>
+                                                    <%= referral.referredUser
+                                                        ? referral.referredUser.email
+                                                        : "Account unavailable" %>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <%= new Date(referral.createdAt).toLocaleDateString("en-IN", {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        }) %>
+                                    </td>
+
+                                    <td>
+                                        <span class="method-label">
+                                            <%= referral.referralMethod %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="status-badge status-<%= referral.status.toLowerCase() %>">
+                                            <%= referral.status %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="reward-value">
+                                            <% if (referral.referrerRewardStatus === "CREDITED") { %>
+                                                ₹<%= referral.referrerRewardAmount %>
+                                            <% } else { %>
+                                                <span class="pending-reward">Pending</span>
+                                            <% } %>
+                                        </strong>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">✧</div>
+
+                    <h3>Your referral journey starts here.</h3>
+
+                    <p>
+                        You haven't invited anyone yet. Share your referral
+                        code or link and start earning rewards.
+                    </p>
+
+                </div>
+
+            <% } %>
+
+        </section>
+
+
+        <!-- Footer Note -->
+        <section class="referral-footer">
+            <span>ZEITELLE</span>
+            <p>Every second deserves elegance.</p>
+        </section>
+
+    </main>
+
+
+    <!-- Copy Notification -->
+    <div class="copy-toast" id="copyToast">
+        Copied successfully
+    </div>
+
+
+    <script>
+        const copyButtons = document.querySelectorAll(".copy-button");
+        const copyToast = document.getElementById("copyToast");
+
+        let toastTimer;
+
+        copyButtons.forEach(button => {
+
+            button.addEventListener("click", async () => {
+
+                const text = button.dataset.copy;
+
+                try {
+
+                    await navigator.clipboard.writeText(text);
+
+                    copyToast.textContent = "Copied successfully";
+                    copyToast.classList.add("show");
+
+                    const originalText = button.textContent;
+                    button.textContent = "COPIED";
+
+                    clearTimeout(toastTimer);
+
+                    toastTimer = setTimeout(() => {
+                        copyToast.classList.remove("show");
+                        button.textContent = originalText;
+                    }, 1800);
+
+                } catch (error) {
+
+                    copyToast.textContent = "Unable to copy. Please copy manually.";
+                    copyToast.classList.add("show");
+
+                    clearTimeout(toastTimer);
+
+                    toastTimer = setTimeout(() => {
+                        copyToast.classList.remove("show");
+                    }, 2500);
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

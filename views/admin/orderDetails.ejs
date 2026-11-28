@@ -61,6 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <%- include('partials/adminHead') %>
 </head>
 
 <body>
@@ -68,57 +69,7 @@
 <div class="admin-layout">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <div class="brand-section">
-            <div class="brand">ZEITELLE</div>
-            <div class="admin-label">THE ADMINISTRATOR'S SUITE</div>
-        </div>
-
-        <div class="sidebar-section-label">WORKSPACE</div>
-
-        <nav class="sidebar-nav">
-
-            <a href="/admin/dashboard" class="nav-item">
-                <span class="nav-icon">⌂</span>
-                <span>DASHBOARD</span>
-            </a>
-
-            <a href="/admin/orders" class="nav-item active">
-                <span class="nav-icon">▤</span>
-                <span>ORDERS</span>
-            </a>
-
-            <a href="/admin/users" class="nav-item">
-                <span class="nav-icon">♙</span>
-                <span>CUSTOMERS</span>
-            </a>
-
-            <a href="/admin/products" class="nav-item">
-                <span class="nav-icon">◷</span>
-                <span>INVENTORY</span>
-            </a>
-
-            <a href="/admin/categories" class="nav-item">
-                <span class="nav-icon">◇</span>
-                <span>CATEGORIES</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-            <a href="/admin/logout" class="secondary-item">
-                <span class="secondary-icon">↗</span>
-                <span>Logout</span>
-            </a>
-
-            <div class="sidebar-footer">
-                <span class="footer-line"></span>
-                <span>ZEITELLE © 2026</span>
-            </div>
-        </div>
-
-    </aside>
+    <%- include('partials/sidebar', { active: 'orders' }) %>
 
 
     <!-- MAIN CONTENT -->

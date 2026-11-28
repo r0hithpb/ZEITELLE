@@ -10,6 +10,10 @@ import {
 } from "../../services/couponService.js";
 
 import { calculateOrderPricing } from "../../services/orderPricingService.js";
+import {
+    applyOfferToSingleItem,
+    buildOrderItemPriceFields
+} from "../../services/orderOfferService.js";
 
 import {
     getWalletByUser,
@@ -24,6 +28,7 @@ import Cart from "../../models/cartModel.js";
 import { generateOrderId } from "../../services/orderIdService.js";
 import { generateInvoicePdf } from "../../services/invoiceService.js";
 import { confirmedOrdersFilter } from "../../services/orderVisibilityService.js";
+import { sendOrderConfirmationEmail } from "../../services/emailService.js";
 
 import { createRazorpayOrder, refundRazorpayPayment, fetchRazorpayRefund } from "../../services/razorpayService.js";
 import crypto from "crypto";
@@ -53,6 +58,10 @@ const returnReasons = [
     "Other"
 ];
 
+
+// Shows the 404 "Order Not Found" page
+const renderOrderNotFound = (res) =>
+    res.status(404).render("user/orderNotFound");
 
 const getSingleCouponCode = (couponCode) => {
     if (couponCode === undefined || couponCode === null || couponCode === "") {
@@ -159,23 +168,20 @@ export const getBuyNowCheckout = async (req, res) => {
             user.address[0] ||
             null;
 
+        // Apply the best active offer (larger of product / category offer)
+        const buyNowItem = await applyOfferToSingleItem(product, selectedQuantity);
+
         // Create a single-product checkout item
         const items = [
             {
-                product,
-                quantity: selectedQuantity,
+                ...buyNowItem,
                 size: String(selectedDiameter)
             }
         ];
 
 
         const pricing = calculateOrderPricing(
-            [
-                {
-                    product,
-                    quantity: selectedQuantity
-                }
-            ],
+            [buyNowItem],
             0
         );
 
@@ -307,13 +313,11 @@ export const applyBuyNowCoupon = async (req, res) => {
         }
 
         // 8. Calculate product subtotal using the order pricing service
+        //    (after the best active offer)
+        const buyNowItem = await applyOfferToSingleItem(product, selectedQuantity);
+
         const basePricing = calculateOrderPricing(
-            [
-                {
-                    product,
-                    quantity: selectedQuantity
-                }
-            ],
+            [buyNowItem],
             0
         );
 
@@ -326,12 +330,7 @@ export const applyBuyNowCoupon = async (req, res) => {
 
         // 10. Calculate updated pricing
         const pricing = calculateOrderPricing(
-            [
-                {
-                    product,
-                    quantity: selectedQuantity
-                }
-            ],
+            [buyNowItem],
             couponResult.couponDiscount
         );
 
@@ -428,10 +427,12 @@ export const continueBuyNowCheckout = async (req, res) => {
             return res.status(400).send("Please select a valid delivery address.");
         }
 
+        // Apply the best active offer (larger of product / category offer)
+        const buyNowItem = await applyOfferToSingleItem(product, selectedQuantity);
+
         // Prepare checkout information
         const checkoutItem = {
-            product,
-            quantity: selectedQuantity,
+            ...buyNowItem,
             size: String(selectedDiameter)
         };
 
@@ -442,12 +443,7 @@ export const continueBuyNowCheckout = async (req, res) => {
 
         if (normalizedCouponCode) {
     const basePricing = calculateOrderPricing(
-        [
-            {
-                product,
-                quantity: selectedQuantity
-            }
-        ],
+        [buyNowItem],
         0
     );
 
@@ -463,12 +459,7 @@ export const continueBuyNowCheckout = async (req, res) => {
 
         // Calculate complete order pricing including coupon discount
         const pricing = calculateOrderPricing(
-            [
-                {
-                    product,
-                    quantity: selectedQuantity
-                }
-            ],
+            [buyNowItem],
             couponDiscount
         );
 
@@ -595,18 +586,16 @@ export const placeBuyNowCodOrder = async (req, res) => {
             );
         }
 
+        // Latest offer price (larger of product / category offer)
+        const buyNowItem = await applyOfferToSingleItem(product, selectedQuantity);
+
         // 8. Validate coupon again using the latest database details
         let appliedCoupon = null;
         let couponDiscount = 0;
 
         if (normalizedCouponCode) {
             const basePricing = calculateOrderPricing(
-                [
-                    {
-                        product,
-                        quantity: selectedQuantity
-                    }
-                ],
+                [buyNowItem],
                 0
             );
 
@@ -622,12 +611,7 @@ export const placeBuyNowCodOrder = async (req, res) => {
 
         // 9. Calculate latest pricing
         const pricing = calculateOrderPricing(
-            [
-                {
-                    product,
-                    quantity: selectedQuantity
-                }
-            ],
+            [buyNowItem],
             couponDiscount
         );
 
@@ -643,7 +627,7 @@ export const placeBuyNowCodOrder = async (req, res) => {
                     product: product._id,
                     productName: product.productName,
                     image: product.image?.[0] || "",
-                    price: Number(product.price),
+                    ...buildOrderItemPriceFields(buyNowItem.offerPricing),
                     quantity: selectedQuantity,
                     size: String(selectedDiameter)
                 }
@@ -761,6 +745,9 @@ export const placeBuyNowCodOrder = async (req, res) => {
             );
         }
 
+        // Send order confirmation email (runs in background, never blocks or breaks the order)
+        sendOrderConfirmationEmail(order._id);
+
         // 13. Redirect to order confirmation
         return res.redirect(`/orders/${order._id}/success`);
 
@@ -866,12 +853,15 @@ export const placeBuyNowWalletOrder = async (req, res) => {
             );
         }
 
+        // Latest offer price (larger of product / category offer)
+        const buyNowItem = await applyOfferToSingleItem(product, selectedQuantity);
+
         let appliedCoupon = null;
         let couponDiscount = 0;
 
         if (normalizedCouponCode) {
             const basePricing = calculateOrderPricing(
-                [{ product, quantity: selectedQuantity }],
+                [buyNowItem],
                 0
             );
 
@@ -886,7 +876,7 @@ export const placeBuyNowWalletOrder = async (req, res) => {
         }
 
         const pricing = calculateOrderPricing(
-            [{ product, quantity: selectedQuantity }],
+            [buyNowItem],
             couponDiscount
         );
 
@@ -900,7 +890,7 @@ export const placeBuyNowWalletOrder = async (req, res) => {
                 product: product._id,
                 productName: product.productName,
                 image: product.image?.[0] || "",
-                price: Number(product.price),
+                ...buildOrderItemPriceFields(buyNowItem.offerPricing),
                 quantity: selectedQuantity,
                 size: String(selectedDiameter)
             }],
@@ -1018,6 +1008,9 @@ export const placeBuyNowWalletOrder = async (req, res) => {
         } catch (cartError) {
             console.error("Buy Now wallet cart cleanup error:", cartError);
         }
+
+        // Send order confirmation email (runs in background, never blocks or breaks the order)
+        sendOrderConfirmationEmail(order._id);
 
         return res.redirect(`/orders/${order._id}/success`);
 
@@ -1152,18 +1145,16 @@ export const createBuyNowRazorpayOrder = async (req, res) => {
         }
 
 
+        // Latest offer price (larger of product / category offer)
+        const buyNowItem = await applyOfferToSingleItem(product, selectedQuantity);
+
         // Validate the coupon again using the latest database details
         let appliedCoupon = null;
         let couponDiscount = 0;
 
         if (normalizedCouponCode) {
             const basePricing = calculateOrderPricing(
-                [
-                    {
-                        product,
-                        quantity: selectedQuantity
-                    }
-                ],
+                [buyNowItem],
                 0
             );
 
@@ -1179,12 +1170,7 @@ export const createBuyNowRazorpayOrder = async (req, res) => {
 
         // 9. Calculate pricing using database product details
         const pricing = calculateOrderPricing(
-            [
-                {
-                    product,
-                    quantity: selectedQuantity
-                }
-            ],
+            [buyNowItem],
             couponDiscount
         );
 
@@ -1238,7 +1224,7 @@ export const createBuyNowRazorpayOrder = async (req, res) => {
                     product: product._id,
                     productName: product.productName,
                     image: product.image?.[0] || "",
-                    price: Number(product.price),
+                    ...buildOrderItemPriceFields(buyNowItem.offerPricing),
                     quantity: selectedQuantity,
                     size: String(selectedDiameter)
                 }
@@ -1734,6 +1720,12 @@ export const verifyBuyNowRazorpayPayment = async (req, res) => {
             }
         }
 
+        // Send order confirmation email only for the first successful verification
+        // (alreadyPaid means the email was already sent earlier)
+        if (!alreadyPaid) {
+            sendOrderConfirmationEmail(applicationOrderId);
+        }
+
         return res.status(200).json({
             success: true,
             message: "Payment verified successfully.",
@@ -1789,7 +1781,7 @@ export const getOrderSuccessPage = async (req, res) => {
         const { orderId } = req.params;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         const order = await Order.findOne({
@@ -1798,7 +1790,7 @@ export const getOrderSuccessPage = async (req, res) => {
         }).lean();
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         // Show the success page for paid Razorpay/Wallet orders or placed COD orders.
@@ -1839,7 +1831,7 @@ export const getPaymentFailurePage = async (req, res) => {
         const { orderId } = req.params;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         const order = await Order.findOne({
@@ -1848,7 +1840,7 @@ export const getPaymentFailurePage = async (req, res) => {
         }).lean();
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         // Only unpaid Razorpay orders can show this page
@@ -1963,7 +1955,7 @@ export const getOrderDetails = async (req, res) => {
 
         // Validate MongoDB order ID
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         // Find the order AND verify ownership
@@ -1973,7 +1965,7 @@ export const getOrderDetails = async (req, res) => {
         });
 
         if (!orderDoc) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         // Pick up Razorpay refunds that finished since the last visit
@@ -2389,7 +2381,7 @@ export const getCancelOrderPage = async (req, res) => {
         const { itemIndex } = req.query;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(400).send("Invalid order.");
+            return renderOrderNotFound(res);
         }
 
         const order = await Order.findOne({
@@ -2398,7 +2390,7 @@ export const getCancelOrderPage = async (req, res) => {
         }).lean();
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         if (
@@ -2504,7 +2496,7 @@ export const cancelOrder = async (req, res) => {
         }
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(400).send("Invalid order.");
+            return renderOrderNotFound(res);
         }
 
         await session.withTransaction(async () => {
@@ -2703,7 +2695,7 @@ export const cancelOrderItem = async (req, res) => {
 
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(400).send("Invalid order.");
+            return renderOrderNotFound(res);
         }
 
         const index = Number(itemIndex);
@@ -2952,7 +2944,7 @@ export const getReturnOrderPage = async (req, res) => {
         const { itemIndex } = req.query;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(400).send("Invalid order.");
+            return renderOrderNotFound(res);
         }
 
         const order = await Order.findOne({
@@ -2961,7 +2953,7 @@ export const getReturnOrderPage = async (req, res) => {
         }).lean();
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         if (order.orderStatus !== "DELIVERED") {
@@ -3063,7 +3055,7 @@ export const returnOrder = async (req, res) => {
         }
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(400).send("Invalid order.");
+            return renderOrderNotFound(res);
         }
 
         const order = await Order.findOne({
@@ -3072,7 +3064,7 @@ export const returnOrder = async (req, res) => {
         });
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         if (order.orderStatus !== "DELIVERED") {
@@ -3172,7 +3164,7 @@ export const returnOrderItem = async (req, res) => {
         }
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(400).send("Invalid order.");
+            return renderOrderNotFound(res);
         }
 
         const index = Number(itemIndex);
@@ -3187,7 +3179,7 @@ export const returnOrderItem = async (req, res) => {
         });
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         if (order.orderStatus !== "DELIVERED") {
@@ -3247,7 +3239,7 @@ export const downloadInvoice = async (req, res) => {
         const { orderId } = req.params;
 
         if (!mongoose.Types.ObjectId.isValid(orderId)) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         const order = await Order.findOne({
@@ -3256,7 +3248,7 @@ export const downloadInvoice = async (req, res) => {
         }).lean();
 
         if (!order) {
-            return res.status(404).send("Order not found.");
+            return renderOrderNotFound(res);
         }
 
         return generateInvoicePdf(order, res);

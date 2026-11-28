@@ -218,7 +218,6 @@ export const editCategory = async (req, res) => {
             );
         }
 
-        // Renaming is safe only if it won't disconnect existing products.
         // Existing product category strings must be renamed too.
         const oldName = category.name;
         const oldPattern = `^${escapeRegex(oldName)}$`;

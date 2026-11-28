@@ -247,22 +247,115 @@ body {
 }
 
 
+
+/* =========================================
+   PREMIUM VIEW SALES REPORT BUTTON
+========================================= */
+
 .sales-button {
-    border: none;
+    min-width: 188px;
+    height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    padding: 0 20px;
+
     background: #806717;
-    color: #fff;
-    height: 36px;
-    padding: 0 27px;
+    color: #ffffff;
+
+    border: 1px solid #806717;
+    border-radius: 2px;
+
+    text-decoration: none;
+
+    font-family: "DM Sans", sans-serif;
     font-size: 10px;
-    letter-spacing: 1.2px;
     font-weight: 700;
-    cursor: pointer;
+    letter-spacing: 1.5px;
+
+    white-space: nowrap;
+
+    box-shadow: 0 4px 12px rgba(128, 103, 23, 0.12);
+
+    transition: all 0.3s ease;
 }
 
+/* Arrow icon */
+
+.sales-button::after {
+    content: "↗";
+
+    font-size: 16px;
+    font-weight: 400;
+
+    transition: transform 0.3s ease;
+}
+
+/* Hover */
 
 .sales-button:hover {
     background: #695513;
+    border-color: #695513;
+
+    color: #ffffff;
+
+    box-shadow: 0 7px 18px rgba(128, 103, 23, 0.22);
+
+    transform: translateY(-2px);
 }
+
+.sales-button:hover::after {
+    transform: translate(3px, -3px);
+}
+
+/* Click */
+
+.sales-button:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Keyboard accessibility */
+
+.sales-button:focus-visible {
+    outline: 2px solid #b49a53;
+    outline-offset: 4px;
+}
+
+
+
+/* Dashboard header action alignment */
+
+.page-header > div:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.page-header > div:last-child small {
+    color: #aaa49b;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.page-header > div:last-child h3 {
+    color: #625d53;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 800px) {
+    .page-header > div:last-child {
+        align-items: flex-start;
+    }
+}
+
+
 
 
 /* =========================================
@@ -1008,3 +1101,41 @@ body {
 
 
 
+/* =========================================
+   DASHBOARD SALES CHART
+   Append this to the END of
+   public/css/adminDashboard.css
+========================================= */
+
+.dashboard-chart-wrap {
+    position: relative;
+    height: 330px;
+    margin: 0 30px;
+}
+
+.dashboard-chart-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.dashboard-chart-message {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #777;
+    pointer-events: none;
+}
+
+.period {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.period:hover {
+    border-color: #806717;
+    color: #806717;
+}

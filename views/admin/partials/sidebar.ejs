@@ -1,0 +1,63 @@
+<%# Shared admin sidebar. Pass { active: key } where key is one of: dashboard, orders, sales-report, users, products, categories, coupons, offers %>
+<% const zsActive = (typeof active !== 'undefined') ? active : ''; %>
+<% const zsItems = [
+    { key: 'dashboard',    href: '/admin/dashboard',    icon: '⌂', label: 'DASHBOARD'  },
+    { key: 'orders',       href: '/admin/orders',       icon: '▤', label: 'ORDERS'     },
+    { key: 'sales-report', href: '/admin/sales-report', icon: '▥', label: 'SALES REPORT' },
+    { key: 'users',        href: '/admin/users',        icon: '♙', label: 'CUSTOMERS'  },
+    { key: 'products',     href: '/admin/products',     icon: '◷', label: 'INVENTORY'  },
+    { key: 'categories',   href: '/admin/categories',   icon: '◇', label: 'CATEGORIES' },
+    { key: 'coupons',      href: '/admin/coupons',      icon: '▧', label: 'COUPONS'    },
+    { key: 'offers',       href: '/admin/offers',       icon: '✧', label: 'OFFERS'     }
+]; %>
+
+<aside class="zs-sidebar">
+
+    <div class="zs-brand-section">
+        <a href="/admin/dashboard" class="zs-brand">ZEITELLE</a>
+        <div class="zs-admin-label">THE ADMINISTRATOR'S SUITE</div>
+    </div>
+
+    <div class="zs-section-label">WORKSPACE</div>
+
+    <nav class="zs-nav">
+        <% zsItems.forEach(function (item) { %>
+            <a href="<%= item.href %>"
+               class="zs-nav-item<%= zsActive === item.key ? ' active' : '' %>">
+                <span class="zs-nav-icon"><%= item.icon %></span>
+                <span><%= item.label %></span>
+            </a>
+        <% }) %>
+    </nav>
+
+    <div class="zs-section-label secondary">PREFERENCES</div>
+
+    <nav class="zs-nav-secondary">
+        <a href="#" class="zs-secondary-item">
+            <span class="zs-secondary-icon">□</span>
+            <span>Inbox</span>
+        </a>
+        <a href="#" class="zs-secondary-item">
+            <span class="zs-secondary-icon">⚙</span>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <div class="zs-sidebar-bottom">
+        <a href="#" class="zs-secondary-item">
+            <span class="zs-secondary-icon">?</span>
+            <span>Support</span>
+        </a>
+        <a href="/admin/logout" class="zs-secondary-item" data-zs-logout-open>
+            <span class="zs-secondary-icon">↗</span>
+            <span>Logout</span>
+        </a>
+        <div class="zs-sidebar-footer">
+            <span class="zs-footer-line"></span>
+            <span>ZEITELLE © 2026</span>
+        </div>
+    </div>
+
+</aside>
+
+<%- include('logoutModal') %>

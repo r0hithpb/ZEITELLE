@@ -1407,10 +1407,7 @@
 
                         <div class="product-price">
 
-                            ₹<%= (
-                                Number(item.product.price) *
-                                Number(item.quantity)
-                            ).toLocaleString("en-IN") %>
+                            ₹<%= (item.offerPricing ? Number(item.offerPricing.finalTotal) : Number(item.product.price) * Number(item.quantity)).toLocaleString("en-IN") %>
 
                         </div>
 

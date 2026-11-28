@@ -1,0 +1,222 @@
+.bottom-grid.sellers-grid {
+    align-items: start;
+}
+
+.best-selling-card.sellers-card {
+    min-height: 0;
+    padding-bottom: 12px;
+    border: 1px solid #e8e5dc;
+    border-radius: 16px;
+    box-shadow: 0 14px 38px rgba(40, 32, 10, 0.06);
+    overflow: hidden;
+}
+
+.sellers-heading {
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 30px 30px 18px;
+}
+
+.sellers-heading h2 {
+    font-size: 24px;
+}
+
+.sellers-select {
+    height: 38px;
+    padding: 0 12px;
+    background: #f3f1ea;
+    border: none;
+    border-radius: 10px;
+    color: #806717;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    outline: none;
+}
+
+
+/* ---------- List ---------- */
+
+.sellers-list {
+    padding: 0 30px 10px;
+    transition: opacity 0.25s ease;
+}
+
+.sellers-list.loading {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.sellers-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 92px 120px;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eeebe2;
+}
+
+.sellers-row:last-child {
+    border-bottom: none;
+}
+
+.sellers-head {
+    padding: 4px 0 12px;
+    border-bottom: 1px solid #dedbd0;
+    color: #8c8980;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.sellers-head .seller-units,
+.sellers-head .seller-revenue {
+    font-size: 9px;
+    font-weight: 700;
+    color: #8c8980;
+}
+
+.seller-rank {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f3f1ea;
+    color: #77756c;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.seller-rank.top {
+    background: #806717;
+    color: #ffffff;
+}
+
+.sellers-head .seller-rank {
+    background: none;
+}
+
+.seller-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.seller-thumb,
+.seller-avatar {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+}
+
+.seller-thumb {
+    object-fit: cover;
+    background: #f3f1ea;
+}
+
+.seller-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #efe6cf, #e1d3ac);
+    color: #806717;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.seller-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.seller-name {
+    display: block;
+    overflow: hidden;
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seller-sub {
+    display: block;
+    margin-top: 2px;
+    overflow: hidden;
+    color: #99968e;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.seller-bar {
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: #f1eee6;
+    overflow: hidden;
+}
+
+.seller-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #b49a68, #806717);
+}
+
+.sellers-row .seller-units {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 600;
+    color: #171717;
+}
+
+.sellers-row .seller-revenue {
+    text-align: right;
+    font-size: 14px;
+    font-weight: 600;
+    color: #806717;
+}
+
+.sellers-empty {
+    padding: 60px 20px;
+    text-align: center;
+    color: #85847d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+
+    .sellers-heading {
+        padding: 24px 16px 14px;
+    }
+
+    .sellers-list {
+        padding: 0 16px 10px;
+    }
+
+    .sellers-row {
+        grid-template-columns: 30px minmax(0, 1fr) 56px 88px;
+        gap: 8px;
+    }
+
+    .seller-thumb,
+    .seller-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .seller-sub {
+        display: none;
+    }
+}

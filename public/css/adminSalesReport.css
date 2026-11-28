@@ -1,0 +1,314 @@
+/* ---------- Period filter ---------- */
+
+.sr-filter-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 22px 25px;
+    margin: 29px 0 0;
+}
+
+.sr-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sr-tab {
+    min-width: 108px;
+    height: 40px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--neutral);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.sr-tab:hover {
+    border-color: var(--gold);
+    color: var(--gold-dark);
+}
+
+.sr-tab.active {
+    background: var(--sidebar);
+    border-color: var(--sidebar);
+    color: #fff;
+}
+
+.sr-custom-form {
+    display: none;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.sr-custom-form.open {
+    display: flex;
+}
+
+.sr-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sr-date-field label {
+    color: #8c8980;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.sr-date-field input {
+    height: 42px;
+    min-width: 190px;
+    padding: 0 14px;
+    background: var(--ivory);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    outline: none;
+}
+
+.sr-date-field input:focus {
+    border-color: var(--gold);
+}
+
+.sr-error {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--danger-bg);
+    border: 1px solid #e8cdc9;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* ---------- Summary cards ---------- */
+
+.sr-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.sr-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 23px 25px;
+    min-height: 137px;
+    transition: 0.25s ease;
+}
+
+.sr-stat-card:hover {
+    border-color: #d7c7a5;
+    transform: translateY(-2px);
+}
+
+.sr-stat-card strong {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    word-break: break-word;
+}
+
+.sr-stat-card .stat-description {
+    margin-top: auto;
+}
+
+
+/* ---------- Breakdown ---------- */
+
+.sr-breakdown {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 8px 25px;
+}
+
+.sr-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--neutral);
+}
+
+.sr-breakdown-row strong {
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sr-breakdown-row.total {
+    border-bottom: none;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.sr-breakdown-row.total strong {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    color: var(--gold-dark);
+}
+
+
+/* ---------- Table ---------- */
+
+.sr-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+}
+
+.sr-table thead {
+    background: #fbfaf7;
+}
+
+.sr-table th {
+    padding: 16px 18px;
+    text-align: left;
+    color: #8c8980;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+.sr-table td {
+    padding: 18px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+.sr-table tbody tr:hover {
+    background: #fcfbf8;
+}
+
+.sr-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sr-table .num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.sr-order-link {
+    color: var(--gold-dark);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.sr-order-link:hover {
+    text-decoration: underline;
+}
+
+.sr-customer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sr-customer small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.sr-coupon {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--warning-bg);
+    color: var(--warning);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sr-coupon-amount {
+    margin-top: 5px;
+    color: var(--danger);
+    font-size: 12px;
+}
+
+.sr-none {
+    color: var(--muted);
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+    .sr-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .sr-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .sr-date-field,
+    .sr-date-field input {
+        width: 100%;
+    }
+}
+
+
+/* ---------- Downloads ---------- */
+
+.sr-downloads {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.sr-downloads-label {
+    margin-right: 6px;
+    color: #8c8980;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.sr-download-btn {
+    height: 38px;
+    padding: 0 20px;
+    display: inline-flex;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: 0.25s ease;
+}
+
+.sr-download-btn:hover {
+    background: var(--gold);
+    color: #fff;
+}

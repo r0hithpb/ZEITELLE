@@ -28,6 +28,7 @@
 
 
 
+    <%- include('partials/adminHead') %>
 </head>
 
 
@@ -39,99 +40,7 @@
 
     <!-- ================= SIDEBAR ================= -->
 
-    <aside class="sidebar">
-
-        <div class="brand">
-
-            <h1>ZEITELLE</h1>
-
-            <span>ADMIN HUB</span>
-
-        </div>
-
-
-        <nav class="sidebar-nav">
-
-            <a href="/admin/dashboard">
-
-                <span class="nav-icon">⌂</span>
-
-                <span>DASHBOARD</span>
-
-            </a>
-
-
-            <a href="/admin/orders">
-
-                <span class="nav-icon">◷</span>
-
-                <span>ORDERS</span>
-
-            </a>
-
-
-            <a href="/admin/users">
-
-                <span class="nav-icon">♙</span>
-
-                <span>CUSTOMERS</span>
-
-            </a>
-
-
-            <a
-                href="/admin/products"
-                class="active"
-            >
-
-                <span class="nav-icon">◈</span>
-
-                <span>INVENTORY</span>
-
-            </a>
-
-
-            <a href="/admin/categories">
-
-                <span class="nav-icon">◇</span>
-
-                <span>CATEGORIES</span>
-
-            </a>
-
-
-            <a href="#">
-
-                <span class="nav-icon">%</span>
-
-                <span>COUPONS</span>
-
-            </a>
-
-
-            <a href="#">
-
-                <span class="nav-icon">✦</span>
-
-                <span>OFFERS</span>
-
-            </a>
-
-        </nav>
-
-
-        <div class="sidebar-bottom">
-
-            <button
-                type="button"
-                id="adminLogoutBtn"
-            >
-                LOGOUT
-            </button>
-
-        </div>
-
-    </aside>
+    <%- include('partials/sidebar', { active: 'products' }) %>
 
 
 
@@ -207,6 +116,7 @@
                     action="/admin/products/add"
                     method="POST"
                     enctype="multipart/form-data"
+                    novalidate
                 >
 
 
@@ -250,8 +160,15 @@
                                 id="productName"
                                 name="productName"
                                 placeholder="Enter product name"
-
+                                maxlength="100"
+                                autocomplete="off"
                             >
+
+                            <div
+                                id="productNameError"
+                                class="validation-message"
+                                role="alert"
+                            ></div>
 
                         </div>
 
@@ -295,8 +212,15 @@
         id="otherBrand"
         class="other-brand-input"
         placeholder="Enter brand name"
+        maxlength="50"
         style="display: none;"
     >
+
+    <div
+        id="brandError"
+        class="validation-message"
+        role="alert"
+    ></div>
 
 
     <input
@@ -474,6 +398,12 @@
 
     </div>
 
+    <div
+        id="genderError"
+        class="validation-message"
+        role="alert"
+    ></div>
+
 </div>
 
 
@@ -504,7 +434,7 @@
         >
     </div>
 
-    <div class="validation-message"></div>
+    <div id="priceError" class="validation-message" role="alert"></div>
 
 </div>
 
@@ -755,7 +685,14 @@
                                 name="description"
                                 rows="6"
                                 placeholder="Describe the product, materials, design, features..."
+                                maxlength="2000"
                             ></textarea>
+
+                            <div
+                                id="descriptionError"
+                                class="validation-message"
+                                role="alert"
+                            ></div>
 
                         </div>
 
@@ -787,7 +724,7 @@
 
 
 
-<div class="image-upload-area">
+<div class="image-upload-area" id="imageUploadArea">
 
     <div class="upload-icon">
         +
@@ -819,6 +756,12 @@
     <div
         id="imagePreview"
         class="image-preview"
+    ></div>
+
+    <div
+        id="imageError"
+        class="validation-message"
+        role="alert"
     ></div>
 
     <p class="image-upload-note">
@@ -864,51 +807,6 @@
 
 
 
-<!-- ================= LOGOUT MODAL ================= -->
-
-<div
-    class="modal-overlay"
-    id="logoutModal"
->
-
-    <div class="logout-modal">
-
-        <div class="modal-icon">
-            !
-        </div>
-
-        <h3>
-            Confirm Logout
-        </h3>
-
-        <p>
-            Are you sure you want to logout from the admin panel?
-        </p>
-
-
-        <div class="modal-actions">
-
-            <button
-                type="button"
-                class="modal-cancel"
-                id="cancelLogout"
-            >
-                CANCEL
-            </button>
-
-
-            <a
-                href="/admin/logout"
-                class="modal-confirm"
-            >
-                LOGOUT
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
 
 
 
@@ -1020,67 +918,6 @@
 
 <script>
 
-
-
-
-document.addEventListener("DOMContentLoaded", () => {
-    const sellingPriceInput = document.getElementById("price");
-    const originalPriceInput = document.getElementById("orginalPrice");
-    const originalPriceError = document.getElementById("orginalPriceError");
-    const productForm = document.getElementById("productForm");
-
-    if (
-        !sellingPriceInput ||
-        !originalPriceInput ||
-        !originalPriceError ||
-        !productForm
-    ) {
-        console.error("Price validation elements were not found.");
-        return;
-    }
-
-    function validatePrices() {
-        const sellingPrice = Number(sellingPriceInput.value);
-        const originalPrice = Number(originalPriceInput.value);
-
-        let errorMessage = "";
-
-        if (
-            sellingPriceInput.value.trim() !== "" &&
-            originalPriceInput.value.trim() !== "" &&
-            Number.isFinite(sellingPrice) &&
-            Number.isFinite(originalPrice)
-        ) {
-            if (sellingPrice <= 0) {
-                errorMessage = "Selling price must be greater than zero.";
-            } else if (originalPrice <= sellingPrice) {
-                errorMessage =
-                    "Original price must be greater than the selling price.";
-            }
-        }
-
-        originalPriceError.textContent = errorMessage;
-        originalPriceError.style.display =
-            errorMessage ? "block" : "none";
-
-        originalPriceInput.setCustomValidity(errorMessage);
-
-        return errorMessage === "";
-    }
-
-    sellingPriceInput.addEventListener("input", validatePrices);
-    originalPriceInput.addEventListener("input", validatePrices);
-
-    productForm.addEventListener("submit", (event) => {
-        if (!validatePrices()) {
-            event.preventDefault();
-            originalPriceInput.reportValidity();
-            originalPriceInput.focus();
-        }
-    });
-});
-
-
 /* =========================================================
    IMAGE CROPPING + RESIZING
 ========================================================= */
@@ -1139,8 +976,10 @@ imageInput.addEventListener("change", function () {
     const remainingSlots = MAX_IMAGES - croppedFiles.length;
 
     if (files.length > remainingSlots) {
-        alert(
-            `You can select only ${remainingSlots} more image(s). Maximum is 13.`
+        showImageError(
+            remainingSlots > 0
+                ? `You can add only ${remainingSlots} more image(s). Maximum is 13.`
+                : "Maximum of 13 images reached. Remove an image to add another."
         );
 
         imageInput.value = "";
@@ -1153,7 +992,7 @@ imageInput.addEventListener("change", function () {
     );
 
     if (validFiles.length !== files.length) {
-        alert("Only JPG, PNG and WEBP images are allowed.");
+        showImageError("Only JPG, PNG and WEBP images are allowed.");
     }
 
     selectedFiles = validFiles;
@@ -1322,8 +1161,8 @@ cropConfirmBtn.addEventListener(
 
                     if (!blob) {
 
-                        alert(
-                            "Unable to process this image."
+                        showImageError(
+                            "Unable to process this image. Please try another file."
                         );
 
                         return;
@@ -1442,7 +1281,6 @@ function addImagePreview(file) {
 
         removeButton.addEventListener("click", function (event) {
             event.preventDefault();
-            console.log("ADD PRODUCT BUTTON CLICKED");
             event.stopPropagation();
 
             const index = croppedFiles.indexOf(file);
@@ -1489,6 +1327,9 @@ function updateImageInput() {
 
     imageInput.files =
         dataTransfer.files;
+
+    // Re-check the image count inline
+    if (window.onImagesChanged) window.onImagesChanged();
 
 }
 
@@ -1537,6 +1378,8 @@ cropCancelBtn.addEventListener(
         imageInput.value = "";
 
         imagePreview.innerHTML = "";
+
+        if (window.onImagesChanged) window.onImagesChanged();
 
     }
 );
@@ -1598,46 +1441,6 @@ document.addEventListener(
 );
 
 
-
-
-
-/* =========================================================
-   LOGOUT MODAL
-========================================================= */
-
-const logoutBtn =
-    document.getElementById("adminLogoutBtn");
-
-const logoutModal =
-    document.getElementById("logoutModal");
-
-const cancelLogout =
-    document.getElementById("cancelLogout");
-
-
-logoutBtn.addEventListener("click", function () {
-
-    logoutModal.classList.add("show");
-
-});
-
-
-cancelLogout.addEventListener("click", function () {
-
-    logoutModal.classList.remove("show");
-
-});
-
-
-logoutModal.addEventListener("click", function (event) {
-
-    if (event.target === logoutModal) {
-
-        logoutModal.classList.remove("show");
-
-    }
-
-});
 
 
 
@@ -1904,6 +1707,7 @@ function renderSelectedDiameters() {
 
         // Refresh stock section when no diameters are selected
         renderVariantStockInputs();
+        if (window.onDiametersChanged) window.onDiametersChanged();
         return;
     }
 
@@ -1940,6 +1744,7 @@ function renderSelectedDiameters() {
 
     // IMPORTANT: Generate quantity inputs for selected diameters
     renderVariantStockInputs();
+    if (window.onDiametersChanged) window.onDiametersChanged();
 }
 
 
@@ -2038,609 +1843,652 @@ renderSelectedDiameters();
 
 
 /* =========================================================
-   FORM VALIDATION
+   INLINE FORM VALIDATION
+   - Errors appear directly under each field
+   - Errors stay until the field is fixed (no auto-hide)
+   - Fields validate on blur, then live while typing
+   - Submit validates everything and jumps to the first error
 ========================================================= */
 
-const productForm =
-    document.getElementById("productForm");
+(function () {
+    "use strict";
 
-    console.log("Product form found:", productForm);
+    const form = document.getElementById("productForm");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const $ = id => document.getElementById(id);
 
-productForm.addEventListener("submit", function (event) {
-    console.log("ADD PRODUCT BUTTON CLICKED");
+    const fields = {
+        productName: $("productName"),
+        otherBrand: $("otherBrand"),
+        category: $("categorySelect"),
+        gender: $("gender"),
+        price: $("price"),
+        originalPrice: $("orginalPrice"),
+        waterSelect: $("waterResistanceSelect"),
+        waterCustom: $("customWaterResistance"),
+        warrantySelect: $("warrantyPeriodSelect"),
+        warrantyCustom: $("customWarrantyPeriod"),
+        description: $("description")
+    };
 
-    // Keep your existing validation code here.
-});
+    const imageError = $("imageError");
+    const imageUploadArea = $("imageUploadArea");
 
+    // Field id -> id of the element that shows its message
+    const ERROR_IDS = {
+        productName: "productNameError",
+        otherBrand: "brandError",
+        categorySelect: "categoryError",
+        gender: "genderError",
+        price: "priceError",
+        orginalPrice: "orginalPriceError",
+        waterResistanceSelect: "waterResistanceError",
+        customWaterResistance: "waterResistanceError",
+        warrantyPeriodSelect: "warrantyError",
+        customWarrantyPeriod: "warrantyError",
+        description: "descriptionError"
+    };
 
-productForm.addEventListener("submit", function (event) {
+    const MIN_IMAGES = 3;
+    const MAX_IMAGES = 13;
 
-    event.preventDefault();
-
-
-    let isValid = true;
-
-
-    /* ---------------------------------------------
-       GET VALUES
-    --------------------------------------------- */
-
-    const productName =
-        document.getElementById("productName");
-
-    const categorySelect =
-        document.getElementById("categorySelect");
-
-    const price =
-        document.getElementById("price");
-
-    const stock =
-        document.getElementById("stock");
-
-    const description =
-        document.getElementById("description");
-
-    const gender = document.getElementById("gender")
-
-    /* ---------------------------------------------
-       CLEAR PREVIOUS ERRORS
-    --------------------------------------------- */
-
-    document
-        .querySelectorAll(".validation-message")
-        .forEach(error => {
-
-            error.classList.remove("show");
-            error.textContent = "";
-
-        });
+    let submitAttempted = false;
+    let isSubmitting = false;
 
 
-    document
-        .querySelectorAll(".input-error")
-        .forEach(input => {
+    /* ---------------------------------------------------------
+       HELPERS
+    --------------------------------------------------------- */
 
-            input.classList.remove("input-error");
+    function getErrorElement(field) {
+        const id = ERROR_IDS[field.id];
 
-        });
-
-
-
-    /* =================================================
-       PRODUCT NAME
-    ================================================= */
-
-    if (productName.value.trim() === "") {
-
-        showError(
-            productName,
-            "Please enter the product name."
-        );
-
-        isValid = false;
-
-    }
-    else if (productName.value.trim().length < 2) {
-
-        showError(
-            productName,
-            "Product name must contain at least 2 characters."
-        );
-
-        isValid = false;
-
-    }
-
-
-
-    /* =================================================
-       BRAND
-    ================================================= */
-
-    if (brandSelect.value === "OTHER") {
-
-        if (otherBrand.value.trim() === "") {
-
-            showError(
-                otherBrand,
-                "Please enter the brand name."
-            );
-
-            isValid = false;
-
-        }
-        else if (otherBrand.value.trim().length < 2) {
-
-            showError(
-                otherBrand,
-                "Brand name must contain at least 2 characters."
-            );
-
-            isValid = false;
-
-        }
-        else {
-
-            brandInput.value =
-                otherBrand.value.trim();
-
+        if (id) {
+            return $(id);
         }
 
-    }
-    else {
-
-        brandInput.value = "ZEITELLE";
-
-    }
-
-
-
-
-
-
-    /* =================================================
-   CASE DIAMETERS VALIDATION
-================================================= */
-
-const selectedCaseDiameters = getDiameterCheckboxes()
-    .filter(input => input.checked)
-    .map(input => Number(input.value));
-
-if (selectedCaseDiameters.length === 0) {
-    diameterError.textContent =
-        "Please select at least one case diameter.";
-
-    diameterError.classList.add("show");
-
-    diameterOptions.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-    isValid = false;
-} else {
-    diameterError.textContent = "";
-    diameterError.classList.remove("show");
-}
-
-
-
-
-
-
-
-    /* =================================================
-       CATEGORY
-    ================================================= */
-
-if (!categorySelect.value) {
-
-    showError(
-        categorySelect,
-        "Please select a category."
-    );
-
-    isValid = false;
-
-}
-
-
-/* =================================================
-   GENDER
-================================================= */
-
-if (gender.value === "") {
-
-    showError(
-        gender,
-        "Please select a gender."
-    );
-
-    isValid = false;
-
-}
-
-
-
-
-
-
-
-
-/* =================================================
-   WATER RESISTANCE
-================================================= */
-
-
-const waterResistanceValue = Number(waterResistanceInput.value);
-
-if (waterResistanceInput.value.trim() === "") {
-    showError(
-        waterResistanceSelect,
-        "Please select or enter water resistance."
-    );
-    isValid = false;
-} else if (
-    !Number.isFinite(waterResistanceValue) ||
-    waterResistanceValue <= 0 ||
-    waterResistanceValue > 10000
-) {
-    showError(
-        waterResistanceSelect,
-        "Water resistance must be between 1 and 10000 meters."
-    );
-    isValid = false;
-}
-
-
-/* =================================================
-   WARRANTY PERIOD
-================================================= */
-
-if (warrantyPeriodInput.value.trim() === "") {
-
-    showError(
-        warrantyPeriodSelect,
-        "Please select or enter a warranty period."
-    );
-
-    isValid = false;
-
-}
-
-
-    /* =================================================
-       PRICE
-    ================================================= */
-
-    const priceValue =
-        Number(price.value);
-
-
-    if (price.value === "") {
-
-        showError(
-            price,
-            "Please enter the product price."
+        // Dynamic fields (stock inputs): message directly below the field
+        let element = field.parentElement.querySelector(
+            ":scope > .validation-message"
         );
 
-        isValid = false;
+        if (!element) {
+            element = document.createElement("div");
+            element.className = "validation-message";
+            element.setAttribute("role", "alert");
+            field.insertAdjacentElement("afterend", element);
+        }
 
+        return element;
     }
 
-    else if (priceValue <= 0) {
+    // Shows (or clears, when message is empty) the error for a field.
+    // Returns true when the field is valid.
+    function setError(field, message) {
+        const element = getErrorElement(field);
 
-        showError(
-            price,
-            "Price must be greater than 0."
+        if (message) {
+            field.classList.add("input-error");
+            field.setAttribute("aria-invalid", "true");
+            element.textContent = message;
+            element.classList.add("show");
+        } else {
+            field.classList.remove("input-error");
+            field.removeAttribute("aria-invalid");
+            element.textContent = "";
+            element.classList.remove("show");
+        }
+
+        return !message;
+    }
+
+    function isWholeNumber(value) {
+        return Number.isInteger(value);
+    }
+
+    function hasMoreThanTwoDecimals(value) {
+        return Math.abs(value * 100 - Math.round(value * 100)) > 1e-6;
+    }
+
+
+    /* ---------------------------------------------------------
+       FIELD VALIDATORS (each returns true when valid)
+    --------------------------------------------------------- */
+
+    function validateProductName() {
+        const value = fields.productName.value.trim();
+        let message = "";
+
+        if (!value) {
+            message = "Please enter the product name.";
+        } else if (value.length < 2) {
+            message = "Product name must contain at least 2 characters.";
+        } else if (value.length > 100) {
+            message = "Product name cannot exceed 100 characters.";
+        } else if (!/[A-Za-z0-9]/.test(value)) {
+            message = "Product name must contain letters or numbers.";
+        }
+
+        return setError(fields.productName, message);
+    }
+
+
+    function validateBrand() {
+        if (brandSelect.value !== "OTHER") {
+            brandInput.value = "ZEITELLE";
+            return setError(fields.otherBrand, "");
+        }
+
+        const value = fields.otherBrand.value.trim();
+        let message = "";
+
+        if (!value) {
+            message = "Please enter the brand name.";
+        } else if (value.length < 2) {
+            message = "Brand name must contain at least 2 characters.";
+        } else if (value.length > 50) {
+            message = "Brand name cannot exceed 50 characters.";
+        } else if (!/[A-Za-z0-9]/.test(value)) {
+            message = "Brand name must contain letters or numbers.";
+        }
+
+        if (!message) {
+            brandInput.value = value;
+        }
+
+        return setError(fields.otherBrand, message);
+    }
+
+
+    function validateDiameters() {
+        const count = getDiameterCheckboxes()
+            .filter(input => input.checked)
+            .length;
+
+        const message = count === 0
+            ? "Please select at least one case diameter."
+            : "";
+
+        diameterError.textContent = message;
+        diameterError.classList.toggle("show", Boolean(message));
+        diameterOptions.classList.toggle("has-error", Boolean(message));
+
+        return !message;
+    }
+
+
+    function validateCategory() {
+        return setError(
+            fields.category,
+            fields.category.value ? "" : "Please select a category."
         );
-
-        isValid = false;
-
     }
 
-    else if (!Number.isFinite(priceValue)) {
 
-        showError(
-            price,
-            "Please enter a valid price."
+    function validateGender() {
+        return setError(
+            fields.gender,
+            fields.gender.value ? "" : "Please select a gender."
         );
-
-        isValid = false;
-
     }
 
 
+    function validatePrice() {
+        const raw = fields.price.value.trim();
+        const value = Number(raw);
+        let message = "";
 
-/* =================================================
-   ORIGINAL PRICE
-================================================= */
+        if (!raw) {
+            message = "Please enter the selling price.";
+        } else if (!Number.isFinite(value)) {
+            message = "Please enter a valid price.";
+        } else if (value <= 0) {
+            message = "Selling price must be greater than 0.";
+        } else if (value > 10000000) {
+            message = "Selling price cannot exceed 1,00,00,000.";
+        } else if (hasMoreThanTwoDecimals(value)) {
+            message = "Price can have at most 2 decimal places.";
+        }
 
-const originalPrice =
-    document.getElementById("orginalPrice");
-
-const originalPriceValue =
-    originalPrice.value.trim() === ""
-        ? null
-        : Number(originalPrice.value);
-
-if (originalPriceValue !== null) {
-
-    if (
-        !Number.isFinite(originalPriceValue) ||
-        originalPriceValue <= 0
-    ) {
-
-        showError(
-            originalPrice,
-            "Original price must be greater than 0."
-        );
-
-        isValid = false;
-
+        return setError(fields.price, message);
     }
 
-    else if (
-        Number.isFinite(priceValue) &&
-        priceValue > 0 &&
-        originalPriceValue <= priceValue
-    ) {
 
-        showError(
-            originalPrice,
-            "Original price must be greater than the selling price."
-        );
+    function validateOriginalPrice() {
+        const raw = fields.originalPrice.value.trim();
 
-        isValid = false;
+        // Optional field
+        if (!raw) {
+            return setError(fields.originalPrice, "");
+        }
 
-    }
+        const original = Number(raw);
+        const selling = Number(fields.price.value);
+        const sellingIsValid =
+            fields.price.value.trim() !== "" &&
+            Number.isFinite(selling) &&
+            selling > 0;
 
-}
+        let message = "";
 
-
-
-
-
-/* =================================================
-   STOCK BY CASE DIAMETER VALIDATION
-================================================= */
-
-const variantStockInputs =
-    variantStockContainer.querySelectorAll(
-        'input[name^="variantStock["]'
-    );
-
-if (variantStockInputs.length === 0) {
-
-    variantStockError.textContent =
-        "Please select at least one case diameter.";
-
-    variantStockError.classList.add("show");
-
-    isValid = false;
-
-} else {
-
-    variantStockError.textContent = "";
-    variantStockError.classList.remove("show");
-
-    variantStockInputs.forEach(input => {
-
-        const quantity = Number(input.value);
-
-        if (input.value.trim() === "") {
-
-            showError(
-                input,
-                "Please enter the stock quantity."
-            );
-
-            isValid = false;
-
+        if (!Number.isFinite(original)) {
+            message = "Please enter a valid original price.";
+        } else if (original <= 0) {
+            message = "Original price must be greater than 0.";
+        } else if (original > 10000000) {
+            message = "Original price cannot exceed 1,00,00,000.";
+        } else if (hasMoreThanTwoDecimals(original)) {
+            message = "Price can have at most 2 decimal places.";
+        } else if (sellingIsValid && original <= selling) {
+            message = "Original price must be greater than the selling price.";
         } else if (
-            !Number.isInteger(quantity) ||
-            quantity < 0
+            sellingIsValid &&
+            Math.round(((original - selling) / original) * 100) > 99
         ) {
-
-            showError(
-                input,
-                "Stock must be a non-negative whole number."
-            );
-
-            isValid = false;
-
+            message = "Discount cannot exceed 99%. Check the original price.";
         }
 
-    });
-}
-
-
-
-
-    /* =================================================
-       DESCRIPTION
-    ================================================= */
-
-    if (description.value.trim() === "") {
-
-        showError(
-            description,
-            "Please enter a product description."
-        );
-
-        isValid = false;
-
-    }
-
-    else if (
-        description.value.trim().length < 10
-    ) {
-
-        showError(
-            description,
-            "Description must contain at least 10 characters."
-        );
-
-        isValid = false;
-
+        return setError(fields.originalPrice, message);
     }
 
 
+    function validateStockInput(input) {
+        const raw = input.value.trim();
+        const value = Number(raw);
+        let message = "";
 
-    /* =================================================
-       FINAL RESULT
-    ================================================= */
+        if (!raw) {
+            message = "Please enter the stock quantity.";
+        } else if (!isWholeNumber(value) || value < 0) {
+            message = "Stock must be a non-negative whole number.";
+        } else if (value > 100000) {
+            message = "Stock cannot exceed 100,000 units.";
+        }
 
-
-
-/* =========================================================
-   FINAL RESULT
-========================================================= */
-
-if (isValid) {
-    console.log("All validations passed. Submitting form...");
-    productForm.submit();
-} else {
-    console.error("Form submission blocked. Check these fields:");
-
-    console.table(
-        [...productForm.querySelectorAll(".input-error")].map(input => ({
-            field: input.name || input.id,
-            value: input.value,
-            message:
-                input.parentElement.querySelector(".validation-message")
-                    ?.textContent?.trim() || "Validation failed"
-        }))
-    );
-
-    console.log(
-        "Visible validation messages:",
-        [...productForm.querySelectorAll(".validation-message.show")]
-            .map(element => element.textContent.trim())
-            .filter(Boolean)
-    );
-}
-
-}); // IMPORTANT: closes the submit event listener
-
-/* =========================================================
-   SHOW ERROR
-========================================================= */
-
-function showError(input, message) {
-    input.classList.add("input-error");
-
-    let errorElement;
-
-    if (input.id === "waterResistanceSelect") {
-        errorElement = document.getElementById("waterResistanceError");
-    } else if (input.id === "warrantyPeriodSelect") {
-        errorElement = document.getElementById("warrantyError");
-    } else if (input.id === "categorySelect") {
-        errorElement = document.getElementById("categoryError");
-    } else {
-        errorElement =
-            input.parentElement.querySelector(".validation-message");
+        return setError(input, message);
     }
 
-    if (!errorElement) {
-        errorElement = document.createElement("div");
-        errorElement.className = "validation-message";
-        input.parentElement.appendChild(errorElement);
+
+    function validateStock() {
+        const inputs = Array.from(
+            variantStockContainer.querySelectorAll(
+                'input[name^="variantStock["]'
+            )
+        );
+
+        if (inputs.length === 0) {
+            variantStockError.textContent =
+                "Please select at least one case diameter.";
+            variantStockError.classList.add("show");
+            return false;
+        }
+
+        variantStockError.textContent = "";
+        variantStockError.classList.remove("show");
+
+        let valid = true;
+
+        inputs.forEach(input => {
+            if (!validateStockInput(input)) {
+                valid = false;
+            }
+        });
+
+        return valid;
     }
 
-    errorElement.textContent = message;
-    errorElement.classList.add("show");
 
-    setTimeout(() => {
-        errorElement.classList.remove("show");
-        input.classList.remove("input-error");
-    }, 3000);
-}
+    function validateWaterResistance() {
+        if (fields.waterSelect.value !== "custom") {
+            setError(fields.waterCustom, "");
 
-
-
-
-/* =========================================================
-   SHOW ERROR
-========================================================= */
-
-
-
-function showError(input, message) {
-
-    input.classList.add("input-error");
-
-    let errorElement;
-
-    if (input.id === "waterResistanceSelect") {
-
-        errorElement = document.getElementById(
-            "waterResistanceError"
-        );
-
-    }else if(input.id === "warrantyPeriodSelect") {
-
-    errorElement = document.getElementById(
-        "warrantyError"
-    );
-
-
-
-    }else if (input.id === "categorySelect") {
-
-        errorElement = document.getElementById(
-            "categoryError"
-        );
-
-    } else {
-
-        errorElement =
-            input.parentElement.querySelector(
-                ".validation-message"
+            return setError(
+                fields.waterSelect,
+                fields.waterSelect.value
+                    ? ""
+                    : "Please select water resistance."
             );
+        }
 
+        setError(fields.waterSelect, "");
+
+        const raw = fields.waterCustom.value.trim();
+        const value = Number(raw);
+        let message = "";
+
+        if (!raw) {
+            message = "Please enter water resistance in meters.";
+        } else if (!isWholeNumber(value) || value < 1 || value > 10000) {
+            message =
+                "Water resistance must be a whole number between 1 and 10000 meters.";
+        }
+
+        return setError(fields.waterCustom, message);
     }
 
-    if (!errorElement) {
 
-        errorElement = document.createElement("div");
-        errorElement.className = "validation-message";
-        input.parentElement.appendChild(errorElement);
+    function validateWarranty() {
+        if (fields.warrantySelect.value !== "custom") {
+            setError(fields.warrantyCustom, "");
 
+            return setError(
+                fields.warrantySelect,
+                fields.warrantySelect.value
+                    ? ""
+                    : "Please select a warranty period."
+            );
+        }
+
+        setError(fields.warrantySelect, "");
+
+        const value = fields.warrantyCustom.value.trim();
+        let message = "";
+
+        if (!value) {
+            message = "Please enter the warranty period.";
+        } else if (value.length < 2) {
+            message = "Warranty period must contain at least 2 characters.";
+        } else if (value.length > 30) {
+            message = "Warranty period cannot exceed 30 characters.";
+        } else if (!/[A-Za-z0-9]/.test(value)) {
+            message = "Warranty period must contain letters or numbers.";
+        }
+
+        return setError(fields.warrantyCustom, message);
     }
 
-    errorElement.textContent = message;
-    errorElement.classList.add("show");
 
-    setTimeout(() => {
+    function validateDescription() {
+        const value = fields.description.value.trim();
+        let message = "";
 
-        errorElement.classList.remove("show");
-        input.classList.remove("input-error");
+        if (!value) {
+            message = "Please enter a product description.";
+        } else if (value.length < 10) {
+            message = "Description must contain at least 10 characters.";
+        } else if (value.length > 2000) {
+            message = "Description cannot exceed 2000 characters.";
+        }
 
-    }, 3000);
-
-}
-
+        return setError(fields.description, message);
+    }
 
 
+    function validateImages() {
+        const count = croppedFiles.length;
+        let message = "";
+
+        if (count === 0) {
+            message = `Please upload at least ${MIN_IMAGES} product images.`;
+        } else if (count < MIN_IMAGES) {
+            message =
+                `Please upload at least ${MIN_IMAGES} images ` +
+                `(${count} added so far).`;
+        } else if (count > MAX_IMAGES) {
+            message = `You can upload a maximum of ${MAX_IMAGES} images.`;
+        }
+
+        imageError.textContent = message;
+        imageError.classList.toggle("show", Boolean(message));
+        imageUploadArea.classList.toggle("has-error", Boolean(message));
+
+        return !message;
+    }
 
 
-/* =========================================================
-   REMOVE ERROR WHILE TYPING
-========================================================= */
+    /* ---------------------------------------------------------
+       IMAGE MESSAGES (used by the cropper code above)
+    --------------------------------------------------------- */
 
-document
-    .querySelectorAll(
-        "input, textarea, select"
-    )
-    .forEach(input => {
+    window.showImageError = function (message) {
+        imageError.textContent = message;
+        imageError.classList.add("show");
+        imageUploadArea.classList.add("has-error");
+    };
 
-        input.addEventListener(
-            "input",
-            function () {
+    // Called whenever the list of cropped images changes
+    window.onImagesChanged = function () {
+        if (submitAttempted || imageError.classList.contains("show")) {
+            validateImages();
+        }
+    };
 
-                this.classList.remove(
-                    "input-error"
-                );
+    // Called whenever the selected case diameters change
+    window.onDiametersChanged = function () {
+        if (submitAttempted || diameterError.classList.contains("show")) {
+            validateDiameters();
+        }
 
+        if (
+            variantStockError.classList.contains("show") &&
+            variantStockContainer.querySelector('input[name^="variantStock["]')
+        ) {
+            variantStockError.textContent = "";
+            variantStockError.classList.remove("show");
+        }
+    };
+
+
+    /* ---------------------------------------------------------
+       LIVE VALIDATION WIRING
+    --------------------------------------------------------- */
+
+    // Text / number / textarea: validate on blur, then live while typing
+    function bindTextField(field, validator, onInputExtra) {
+        let touched = false;
+
+        field.addEventListener("blur", () => {
+            touched = true;
+            validator(field);
+        });
+
+        field.addEventListener("input", () => {
+            if (
+                touched ||
+                submitAttempted ||
+                field.classList.contains("input-error")
+            ) {
+                validator(field);
             }
-        );
 
-
-        input.addEventListener(
-            "change",
-            function () {
-
-                this.classList.remove(
-                    "input-error"
-                );
-
+            if (onInputExtra) {
+                onInputExtra();
             }
-        );
+        });
+    }
 
+    // Select: validate as soon as a choice is made
+    function bindSelect(field, validator) {
+        field.addEventListener("change", () => validator(field));
+    }
+
+    bindTextField(fields.productName, validateProductName);
+    bindTextField(fields.otherBrand, validateBrand);
+    bindTextField(fields.description, validateDescription);
+    bindTextField(fields.price, validatePrice, () => {
+        // Original price depends on the selling price
+        if (fields.originalPrice.value.trim() !== "") {
+            validateOriginalPrice();
+        }
     });
-    
+    bindTextField(fields.originalPrice, validateOriginalPrice);
+    bindTextField(fields.waterCustom, validateWaterResistance);
+    bindTextField(fields.warrantyCustom, validateWarranty);
+
+    bindSelect(fields.category, validateCategory);
+    bindSelect(fields.gender, validateGender);
+
+    // Water resistance / warranty selects: choosing "custom" should not
+    // show an error before the admin has had a chance to type
+    fields.waterSelect.addEventListener("change", () => {
+        if (fields.waterSelect.value === "custom") {
+            setError(fields.waterSelect, "");
+            setError(fields.waterCustom, "");
+        } else {
+            validateWaterResistance();
+        }
+    });
+
+    fields.warrantySelect.addEventListener("change", () => {
+        if (fields.warrantySelect.value === "custom") {
+            setError(fields.warrantySelect, "");
+            setError(fields.warrantyCustom, "");
+        } else {
+            validateWarranty();
+        }
+    });
+
+    // Brand select: clear any old brand error when switching
+    brandSelect.addEventListener("change", () => {
+        setError(fields.otherBrand, "");
+    });
+
+    // Stock inputs are created dynamically, so use event delegation
+    variantStockContainer.addEventListener("input", event => {
+        const input = event.target;
+
+        if (!input.matches('input[name^="variantStock["]')) return;
+
+        if (
+            submitAttempted ||
+            input.classList.contains("input-error") ||
+            input.dataset.touched === "true"
+        ) {
+            validateStockInput(input);
+        }
+    });
+
+    variantStockContainer.addEventListener("focusout", event => {
+        const input = event.target;
+
+        if (!input.matches('input[name^="variantStock["]')) return;
+
+        input.dataset.touched = "true";
+        validateStockInput(input);
+    });
+
+    // Custom diameter box: clear its message while the admin types
+    customDiameter.addEventListener("input", () => {
+        if (getDiameterCheckboxes().some(input => input.checked)) {
+            diameterError.textContent = "";
+            diameterError.classList.remove("show");
+        }
+    });
+
+
+    /* ---------------------------------------------------------
+       KEYBOARD RESTRICTIONS FOR NUMBER FIELDS
+    --------------------------------------------------------- */
+
+    form.addEventListener("keydown", event => {
+        const target = event.target;
+
+        if (!target.matches('input[type="number"]')) return;
+
+        // No exponent / sign characters in any number field
+        if (["e", "E", "+", "-"].includes(event.key)) {
+            event.preventDefault();
+            return;
+        }
+
+        // Whole-number-only fields: no decimal point either
+        if (
+            event.key === "." &&
+            target.matches(
+                '#customDiameter, #customWaterResistance, input[name^="variantStock["]'
+            )
+        ) {
+            event.preventDefault();
+        }
+    });
+
+
+    /* ---------------------------------------------------------
+       SUBMIT: validate everything, focus the first error
+    --------------------------------------------------------- */
+
+    form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        if (isSubmitting) return;
+
+        submitAttempted = true;
+
+        // Listed in the same order as they appear on the page
+        const checks = [
+            { valid: validateProductName(), focus: fields.productName },
+            {
+                valid: validateBrand(),
+                focus: fields.otherBrand
+            },
+            {
+                valid: validateDiameters(),
+                focus: diameterOptions.querySelector("input") || diameterOptions
+            },
+            { valid: validateCategory(), focus: fields.category },
+            { valid: validateGender(), focus: fields.gender },
+            { valid: validatePrice(), focus: fields.price },
+            { valid: validateOriginalPrice(), focus: fields.originalPrice },
+            {
+                valid: validateStock(),
+                focus:
+                    variantStockContainer.querySelector(
+                        "input.input-error"
+                    ) || variantStockContainer
+            },
+            {
+                valid: validateWaterResistance(),
+                focus:
+                    fields.waterSelect.value === "custom"
+                        ? fields.waterCustom
+                        : fields.waterSelect
+            },
+            {
+                valid: validateWarranty(),
+                focus:
+                    fields.warrantySelect.value === "custom"
+                        ? fields.warrantyCustom
+                        : fields.warrantySelect
+            },
+            { valid: validateDescription(), focus: fields.description },
+            { valid: validateImages(), focus: imageUploadArea }
+        ];
+
+        const firstInvalid = checks.find(check => !check.valid);
+
+        if (firstInvalid) {
+            const target = firstInvalid.focus;
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            if (typeof target.focus === "function" && target.tagName) {
+                target.focus({ preventScroll: true });
+            }
+
+            return;
+        }
+
+        // Everything is valid: submit once
+        isSubmitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "ADDING PRODUCT...";
+
+        form.submit();
+    });
+
+    // Restore the button if the browser restores this page from cache
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) {
+            isSubmitting = false;
+            submitButton.disabled = false;
+            submitButton.textContent = "ADD PRODUCT";
+        }
+    });
+
+})();
 
 </script>
 

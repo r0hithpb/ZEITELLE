@@ -23,6 +23,7 @@
     src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"
     ></script>
 
+    <%- include('partials/adminHead') %>
 </head>
 
 
@@ -33,61 +34,7 @@
      ADMIN SIDEBAR
 ========================================================= -->
 
-<aside class="sidebar">
-
-    <div class="sidebar-logo">
-        ZEITELLE
-    </div>
-
-
-    <nav class="sidebar-nav">
-
-        <a href="/admin/dashboard">
-            Dashboard
-        </a>
-
-        <a href="/admin/orders">
-            Orders
-        </a>
-
-        <a href="/admin/users">
-            Customers
-        </a>
-
-        <a
-            href="/admin/products"
-            class="active"
-        >
-            Inventory
-        </a>
-
-        <a href="/admin/categories">
-            Categories
-        </a>
-
-        <a href="/admin/coupons">
-            Coupons
-        </a>
-
-        <a href="/admin/offers">
-            Offers
-        </a>
-
-    </nav>
-
-
-    <div class="sidebar-bottom">
-
-        <button
-            type="button"
-            id="logoutButton"
-        >
-            Logout
-        </button>
-
-    </div>
-
-</aside>
+    <%- include('partials/sidebar', { active: 'products' }) %>
 
 
 
@@ -926,52 +873,6 @@
 
 
 
-<!-- =========================================================
-     LOGOUT MODAL
-========================================================= -->
-
-<div
-    class="logout-modal"
-    id="logoutModal"
->
-
-    <div class="logout-box">
-
-        <h3>
-            Logout
-        </h3>
-
-        <p>
-            Are you sure you want to logout from the admin panel?
-        </p>
-
-
-        <div class="logout-actions">
-
-            <button
-                type="button"
-                id="cancelLogout"
-            >
-                Cancel
-            </button>
-
-
-            <form
-                action="/admin/logout"
-                method="POST"
-            >
-
-                <button type="submit">
-                    Logout
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</div>
 
 
 
@@ -2280,48 +2181,6 @@ diameterCheckboxes.forEach(checkbox => {
 syncDiameterInputs();
 
 
-
-
-
-
-
-/* =========================================================
-   LOGOUT MODAL
-========================================================= */
-
-const logoutButton =
-    document.getElementById("logoutButton");
-
-const logoutModal =
-    document.getElementById("logoutModal");
-
-const cancelLogout =
-    document.getElementById("cancelLogout");
-
-
-logoutButton.addEventListener("click", function () {
-
-    logoutModal.classList.add("show");
-
-});
-
-
-cancelLogout.addEventListener("click", function () {
-
-    logoutModal.classList.remove("show");
-
-});
-
-
-logoutModal.addEventListener("click", function (event) {
-
-    if (event.target === logoutModal) {
-
-        logoutModal.classList.remove("show");
-
-    }
-
-});
 
 
 

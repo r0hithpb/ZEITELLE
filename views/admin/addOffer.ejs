@@ -51,47 +51,14 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
         rel="stylesheet"
     >
+    <%- include('partials/adminHead') %>
 </head>
 
 <body>
 
 <div class="admin-layout">
 
-    <aside class="sidebar">
-
-        <a href="/admin/dashboard" class="brand">
-            <span class="brand-name">ZEITELLE</span>
-            <span class="brand-caption">ADMINISTRATION</span>
-        </a>
-
-        <div class="sidebar-label">WORKSPACE</div>
-
-        <nav class="sidebar-nav">
-
-            <a href="/admin/dashboard" class="nav-link">⌂ Dashboard</a>
-            <a href="/admin/orders" class="nav-link">▤ Orders</a>
-            <a href="/admin/users" class="nav-link">♙ Customers</a>
-            <a href="/admin/products" class="nav-link">◷ Inventory</a>
-            <a href="/admin/categories" class="nav-link">▦ Categories</a>
-            <a href="/admin/coupons" class="nav-link">◇ Coupons</a>
-            <a href="/admin/offers" class="nav-link active">✧ Offers</a>
-
-        </nav>
-
-        <div class="sidebar-bottom">
-
-            <div class="sidebar-note">
-                TIMELESS DESIGN.<br>
-                EXCEPTIONAL DETAIL.
-            </div>
-
-            <button type="button" class="logout-link" id="logoutButton">
-                ↗ &nbsp; Sign out
-            </button>
-
-        </div>
-
-    </aside>
+    <%- include('partials/sidebar', { active: 'offers' }) %>
 
     <main class="main-content">
 

@@ -895,6 +895,30 @@
             </p>
 
 
+            <!-- =====================
+                REFERRAL CODE
+            ====================== -->
+
+            <div class="form-group">
+
+                <label>
+                    REFERRAL CODE (OPTIONAL)
+                </label>
+
+                <input
+                    type="text"
+                    name="referralCode"
+                    id="referralCode"
+                    placeholder="Enter referral code"
+                    value="<%= typeof referralCode !== 'undefined' ? referralCode : '' %>"
+                    autocomplete="off"
+                >
+
+                <small class="field-error" data-error="referralCode"></small>
+
+            </div>
+
+
 
             <!-- =====================
                  TERMS

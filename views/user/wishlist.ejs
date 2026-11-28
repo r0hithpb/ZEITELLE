@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -168,7 +167,7 @@
                         (typeof product.images === "string" ? product.images : "");
 
                     const originalPrice = Number(product.orginalPrice || 0);
-                    const sellingPrice = Number(product.price || 0);
+                    const sellingPrice = Number(product.finalPrice ?? product.price ?? 0);
                     const hasDiscount = originalPrice > sellingPrice && sellingPrice > 0;
 
                     const availableSizes = Array.isArray(product.caseDiameters)
@@ -264,7 +263,7 @@
 
                             <div class="watch-price">
                                 <span class="selling-price">
-                                    ₹<%= formatPrice(product.price) %>
+                                    ₹<%= formatPrice(sellingPrice) %>
                                 </span>
 
                                 <% if (hasDiscount) { %>

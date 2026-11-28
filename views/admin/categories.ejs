@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,102 +11,69 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <%- include('partials/adminHead') %>
 </head>
 
 <body>
+
 <div class="admin-layout">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <a href="/admin/dashboard" class="brand">
-            <span class="brand-name">ZEITELLE</span>
-            <span class="brand-caption">ADMINISTRATION</span>
-        </a>
+    <%- include('partials/sidebar', { active: 'categories' }) %>
 
-        <div class="sidebar-label">WORKSPACE</div>
-
-        <nav class="sidebar-nav">
-            <a href="/admin/dashboard" class="nav-link">
-                <span class="nav-icon">⌂</span> Dashboard
-            </a>
-
-            <a href="/admin/orders" class="nav-link">
-                <span class="nav-icon">▤</span> Orders
-            </a>
-
-            <a href="/admin/users" class="nav-link">
-                <span class="nav-icon">♙</span> Customers
-            </a>
-
-            <a href="/admin/products" class="nav-link">
-                <span class="nav-icon">◷</span> Inventory
-            </a>
-
-            <a href="/admin/categories" class="nav-link active">
-                <span class="nav-icon">▦</span> Categories
-            </a>
-
-            <a href="/admin/coupons" class="nav-link">
-                <span class="nav-icon">◇</span> Coupons
-            </a>
-
-            <a href="/admin/offers" class="nav-link">
-                <span class="nav-icon">✧</span> Offers
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="sidebar-note">
-                TIMELESS DESIGN.<br>
-                EXCEPTIONAL DETAIL.
-            </div>
-
-            <button type="button" class="logout-link" id="logoutButton">
-                ↗ &nbsp; Sign out
-            </button>
-        </div>
-    </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+        <!-- TOPBAR -->
         <header class="topbar">
-            <div>
-                <div class="breadcrumb">Administration / Catalog</div>
-                <div class="topbar-title">Category Management</div>
+
+            <div class="breadcrumb">
+                <span>ADMINISTRATION</span>
+                <span class="breadcrumb-divider">/</span>
+                <strong>CATEGORIES</strong>
             </div>
 
-            <div class="admin-chip">
-                <span class="admin-dot"></span>
-                Administrator
+            <div class="topbar-right">
+                <span class="admin-indicator"></span>
+                <span class="admin-account-label">ADMINISTRATOR</span>
             </div>
+
         </header>
 
-        <section class="page-content">
 
-            <!-- PAGE HEADING -->
-            <div class="page-heading">
-                <div>
-                    <p class="eyebrow">PRODUCT ORGANIZATION</p>
-                    <h1>Categories</h1>
+        <div class="page-container">
 
-                    <p class="page-description">
-                        Manage the movements that define the ZEITELLE collection.
+            <!-- PAGE HEADER -->
+            <section class="page-header">
+
+                <div class="page-heading-content">
+                    <span class="eyebrow">PRODUCT ORGANIZATION</span>
+
+                    <h1>Collection Categories<span>.</span></h1>
+
+                    <p>
+                        Organize the movements that define the ZEITELLE
+                        collection and manage their availability.
                     </p>
                 </div>
 
-                <button
-                    class="primary-button"
-                    type="button"
-                    id="focusAddCategory"
-                >
-                    <span>＋</span> Add category
-                </button>
-            </div>
+                <div class="page-header-note">
+                    <span class="note-label">CATALOG MANAGEMENT</span>
+                    <span class="note-value">CATEGORY DIRECTORY</span>
+
+                    <button type="button" class="add-category-button" id="focusAddCategory">
+                        <span>＋</span>
+                        ADD CATEGORY
+                    </button>
+                </div>
+
+            </section>
+
+
+            <div class="section-divider"></div>
+
 
             <!-- SERVER MESSAGE -->
             <% if (typeof message !== 'undefined' && message) { %>
@@ -116,62 +82,74 @@
                 </div>
             <% } %>
 
-            <!-- STATISTICS -->
-            <div class="stats-grid">
 
-                <div class="stat-card">
+            <!-- CATEGORY STATISTICS -->
+            <section class="category-stats">
+
+                <div class="category-stat-card">
                     <div class="stat-top">
                         <span class="stat-label">TOTAL CATEGORIES</span>
-                        <span class="stat-icon">▦</span>
+                        <span class="stat-icon">◇</span>
                     </div>
 
-                    <div class="stat-number"><%= totalCategories %></div>
-                    <div class="stat-caption">Movement types in catalog</div>
+                    <div class="stat-bottom">
+                        <strong><%= totalCategories %></strong>
+                        <span class="stat-description">Movement types in catalog</span>
+                    </div>
                 </div>
 
-                <div class="stat-card">
+                <div class="category-stat-card">
                     <div class="stat-top">
-                        <span class="stat-label">ACTIVE</span>
-                        <span class="stat-icon status-icon">●</span>
+                        <span class="stat-label">ACTIVE CATEGORIES</span>
+                        <span class="stat-icon active-stat-icon">●</span>
                     </div>
 
-                    <div class="stat-number"><%= activeCategories %></div>
-                    <div class="stat-caption">Available for selection</div>
+                    <div class="stat-bottom">
+                        <strong><%= activeCategories %></strong>
+                        <span class="stat-description">Available for selection</span>
+                    </div>
                 </div>
 
-                <div class="stat-card">
+                <div class="category-stat-card">
                     <div class="stat-top">
-                        <span class="stat-label">INACTIVE</span>
-                        <span class="stat-icon muted-icon">○</span>
+                        <span class="stat-label">INACTIVE CATEGORIES</span>
+                        <span class="stat-icon inactive-stat-icon">○</span>
                     </div>
 
-                    <div class="stat-number"><%= inactiveCategories %></div>
-                    <div class="stat-caption">Currently disabled</div>
+                    <div class="stat-bottom">
+                        <strong><%= inactiveCategories %></strong>
+                        <span class="stat-description">Currently disabled</span>
+                    </div>
                 </div>
 
-            </div>
+            </section>
 
-            <!-- CATEGORY CONTENT -->
-            <div class="content-grid">
+
+            <!-- MAIN CATEGORY CONTENT -->
+            <section class="category-content-grid">
 
                 <!-- ADD CATEGORY PANEL -->
-                <section class="panel add-panel">
+                <section class="content-panel add-category-panel">
 
                     <div class="panel-heading">
                         <div>
-                            <p class="eyebrow">NEW ENTRY</p>
-                            <h2>Add a category</h2>
+                            <span class="eyebrow">NEW ENTRY</span>
+                            <h2>Create a category</h2>
+                            <p>Introduce a new movement to your catalog.</p>
                         </div>
 
-                        <span class="heading-symbol">✧</span>
+                        <span class="panel-heading-symbol">✧</span>
                     </div>
+
 
                     <form
                         action="/admin/categories/add"
                         method="POST"
                         id="addCategoryForm"
                     >
+
                         <div class="form-group">
+
                             <label for="categoryName">
                                 Category name <span>*</span>
                             </label>
@@ -183,16 +161,19 @@
                                 maxlength="60"
                                 placeholder="e.g. Automatic"
                                 autocomplete="off"
-                                value="<%= formData?.name || '' %>"
+                                value="<%= typeof formData !== 'undefined' ? (formData.name || '') : '' %>"
                                 required
                             >
 
                             <small>
-                                Use a clear, recognizable movement name.
+                                Use a clear and recognizable movement name.
                             </small>
+
                         </div>
 
+
                         <div class="form-group">
+
                             <label for="categoryDescription">
                                 Description
                             </label>
@@ -203,79 +184,80 @@
                                 maxlength="300"
                                 rows="4"
                                 placeholder="A short description of this movement category..."
-                            ></textarea>
+                            ><%= typeof formData !== 'undefined' ? (formData.description || '') : '' %></textarea>
 
-                            <small>Optional. Maximum 300 characters.</small>
+                            <small>
+                                Optional. Maximum 300 characters.
+                            </small>
+
                         </div>
 
-                        <button
-                            type="submit"
-                            class="primary-button full-button"
-                        >
-                            Create category <span>→</span>
+
+                        <button type="submit" class="create-category-button">
+                            <span>CREATE CATEGORY</span>
+                            <span class="button-arrow">→</span>
                         </button>
+
                     </form>
 
-                    <!-- COMMON MOVEMENTS -->
+
+                    <!-- CATEGORY SUGGESTIONS -->
                     <div class="suggestions">
-                        <div class="suggestions-title">
-                            COMMON MOVEMENTS
-                        </div>
+
+                        <span class="suggestions-title">COMMON MOVEMENTS</span>
 
                         <div class="suggestion-chips">
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-name="Quartz"
-                            >QUARTZ</button>
 
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-name="Mechanical"
-                            >MECHANICAL</button>
+                            <button type="button" class="suggestion-chip" data-name="Quartz">
+                                QUARTZ
+                            </button>
 
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-name="Automatic"
-                            >AUTOMATIC</button>
+                            <button type="button" class="suggestion-chip" data-name="Mechanical">
+                                MECHANICAL
+                            </button>
 
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-name="Solar"
-                            >SOLAR</button>
+                            <button type="button" class="suggestion-chip" data-name="Automatic">
+                                AUTOMATIC
+                            </button>
 
-                            <button
-                                type="button"
-                                class="suggestion-chip"
-                                data-name="Spring Drive"
-                            >SPRING DRIVE</button>
+                            <button type="button" class="suggestion-chip" data-name="Solar">
+                                SOLAR
+                            </button>
+
+                            <button type="button" class="suggestion-chip" data-name="Spring Drive">
+                                SPRING DRIVE
+                            </button>
+
                         </div>
+
                     </div>
 
                 </section>
 
+
                 <!-- CATEGORY TABLE PANEL -->
-                <section class="panel table-panel">
+                <section class="content-panel category-table-panel">
 
-                    <div class="table-heading">
+                    <div class="table-panel-heading">
+
                         <div>
-                            <p class="eyebrow">YOUR CATALOG</p>
+                            <span class="eyebrow">YOUR CATALOG</span>
                             <h2>All categories</h2>
+                            <p>Manage your collection's movement categories.</p>
                         </div>
 
-                        <div class="table-count">
-                            <%= categories.length %> entries
-                        </div>
+                        <span class="entry-count">
+                            <%= categories.length %> ENTRIES
+                        </span>
+
                     </div>
+
 
                     <!-- SEARCH AND FILTER -->
                     <div class="table-toolbar">
 
                         <div class="search-box">
-                            <span>⌕</span>
+                            <span class="search-icon">⌕</span>
 
                             <input
                                 id="categorySearch"
@@ -285,10 +267,7 @@
                             >
                         </div>
 
-                        <select
-                            id="statusFilter"
-                            aria-label="Filter by status"
-                        >
+                        <select id="statusFilter" aria-label="Filter categories by status">
                             <option value="all">All statuses</option>
                             <option value="active">Active</option>
                             <option value="inactive">Inactive</option>
@@ -296,10 +275,12 @@
 
                     </div>
 
-                    <!-- TABLE -->
+
+                    <!-- CATEGORY TABLE -->
                     <div class="table-scroll">
 
-                        <table>
+                        <table class="category-table">
+
                             <thead>
                                 <tr>
                                     <th>CATEGORY</th>
@@ -311,7 +292,6 @@
 
                             <tbody id="categoryTableBody">
 
-                                <!-- EXISTING CATEGORIES -->
                                 <% categories.forEach(category => { %>
 
                                     <tr
@@ -320,7 +300,6 @@
                                         data-status="<%= category.isActive ? 'active' : 'inactive' %>"
                                     >
 
-                                        <!-- CATEGORY NAME -->
                                         <td>
                                             <div class="category-cell">
 
@@ -339,30 +318,27 @@
                                                     </span>
 
                                                 </div>
+
                                             </div>
                                         </td>
 
-                                        <!-- PRODUCT COUNT -->
+
                                         <td>
                                             <span class="product-count">
                                                 <%= category.productCount %>
                                             </span>
-
-                                            <span class="product-count-label">
-                                                products
-                                            </span>
+                                            <span class="product-count-label">products</span>
                                         </td>
 
-                                        <!-- STATUS -->
+
                                         <td>
                                             <span class="status-pill <%= category.isActive ? 'active' : 'inactive' %>">
                                                 <span class="status-dot"></span>
-
                                                 <%= category.isActive ? 'Active' : 'Inactive' %>
                                             </span>
                                         </td>
 
-                                        <!-- ACTIONS -->
+
                                         <td>
                                             <div class="action-buttons">
 
@@ -376,18 +352,17 @@
                                                     data-description="<%= category.description || '' %>"
                                                 >✎</button>
 
+
                                                 <form
                                                     action="/admin/categories/toggle/<%= category._id %>"
                                                     method="POST"
                                                     class="inline-form"
                                                 >
-                                                    <button
-                                                        type="submit"
-                                                        class="text-action"
-                                                    >
+                                                    <button type="submit" class="text-action">
                                                         <%= category.isActive ? 'Deactivate' : 'Activate' %>
                                                     </button>
                                                 </form>
+
 
                                                 <form
                                                     action="/admin/categories/delete/<%= category._id %>"
@@ -410,64 +385,58 @@
 
                                 <% }) %>
 
-                                <!-- FIXED EMPTY STATE ROW -->
 
-<!-- EMPTY STATE ROW -->
-<tr id="emptyRow" class="empty-row">
-    <td colspan="4" class="empty-state">
-        <div class="empty-symbol">◇</div>
-        <strong>No categories found</strong>
-        <span>Add a category or adjust your search.</span>
-    </td>
-</tr>
-
+                                <!-- EMPTY STATE -->
+                                <tr id="emptyRow" class="empty-row">
+                                    <td colspan="4">
+                                        <div class="empty-state">
+                                            <span class="empty-symbol">◇</span>
+                                            <strong>No categories found</strong>
+                                            <span>Add a category or adjust your search.</span>
+                                        </div>
+                                    </td>
+                                </tr>
 
                             </tbody>
+
                         </table>
 
                     </div>
 
-                    <!-- TABLE FOOTER -->
-                    <div class="table-footer">
-                        <span>
-                            Category counts exclude soft-deleted products.
-                        </span>
 
+                    <div class="table-footer">
+                        <span>Category counts exclude soft-deleted products.</span>
                         <span>ZEITELLE · CATALOG</span>
                     </div>
 
                 </section>
 
-            </div>
+            </section>
 
-            <!-- PAGE FOOTER -->
+
+            <!-- FOOTER -->
             <footer class="page-footer">
                 <span>© <%= new Date().getFullYear() %> ZEITELLE</span>
                 <span>CRAFTED FOR TIMELESS LIVING</span>
             </footer>
 
-        </section>
+        </div>
+
     </main>
+
 </div>
+
 
 <!-- EDIT CATEGORY MODAL -->
 <div class="modal-overlay" id="editModal" aria-hidden="true">
 
-    <div
-        class="modal-card"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="editModalTitle"
-    >
-        <button
-            type="button"
-            class="modal-close"
-            id="closeEditModal"
-            aria-label="Close"
-        >×</button>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
 
-        <p class="eyebrow">CATEGORY DETAILS</p>
+        <button type="button" class="modal-close" id="closeEditModal" aria-label="Close">
+            ×
+        </button>
 
+        <span class="eyebrow">CATEGORY DETAILS</span>
         <h2 id="editModalTitle">Edit category</h2>
 
         <p class="modal-description">
@@ -491,9 +460,7 @@
             </div>
 
             <div class="form-group">
-                <label for="editCategoryDescription">
-                    Description
-                </label>
+                <label for="editCategoryDescription">Description</label>
 
                 <textarea
                     id="editCategoryDescription"
@@ -504,74 +471,34 @@
             </div>
 
             <div class="modal-actions">
-                <button
-                    type="button"
-                    class="secondary-button"
-                    id="cancelEdit"
-                >
+
+                <button type="button" class="secondary-button" id="cancelEdit">
                     Cancel
                 </button>
 
                 <button type="submit" class="primary-button">
                     Save changes →
                 </button>
+
             </div>
 
         </form>
+
     </div>
+
 </div>
 
 
 
 
-<!-- LOGOUT CONFIRMATION MODAL -->
-<div class="modal-overlay" id="logoutModal" aria-hidden="true">
-
-    <div class="modal-card logout-card" role="dialog" aria-modal="true">
-
-        <div class="logout-symbol">↗</div>
-
-        <p class="eyebrow">ADMINISTRATION</p>
-
-        <h2>Sign out?</h2>
-
-        <p class="modal-description">
-            Are you sure you want to leave your admin session?
-        </p>
-
-        <div class="modal-actions">
-
-            <button
-                type="button"
-                class="secondary-button"
-                id="cancelLogout"
-            >
-                Stay here
-            </button>
-
-            <form action="/admin/logout" method="POST">
-                <button type="submit" class="primary-button">
-                    Sign out
-                </button>
-            </form>
-
-        </div>
-    </div>
-</div>
-
-
-
-// <!-- DELETE CONFIRMATION MODAL -->
+<!-- DELETE CATEGORY MODAL -->
 <div class="modal-overlay" id="deleteModal" aria-hidden="true">
 
-    <div class="modal-card delete-confirm-card"
-         role="dialog"
-         aria-modal="true">
+    <div class="modal-card confirmation-card" role="dialog" aria-modal="true">
 
         <div class="delete-confirm-symbol">!</div>
 
-        <p class="eyebrow">CONFIRM DELETION</p>
-
+        <span class="eyebrow">CONFIRM DELETION</span>
         <h2>Are you sure?</h2>
 
         <p class="modal-description">
@@ -582,362 +509,216 @@
 
         <div class="modal-actions">
 
-            <button type="button"
-                    class="secondary-button"
-                    id="cancelDelete">
+            <button type="button" class="secondary-button" id="cancelDelete">
                 Cancel
             </button>
 
-            <button type="button"
-                    class="primary-button delete-confirm-button"
-                    id="confirmDelete">
+            <button type="button" class="primary-button delete-confirm-button" id="confirmDelete">
                 Yes, Delete
             </button>
 
         </div>
 
     </div>
+
 </div>
 
 
 <script>
-
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ========================================
-    // ELEMENT REFERENCES
-    // ========================================
+    // ELEMENTS
+    const categorySearch = document.getElementById("categorySearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const rows = [...document.querySelectorAll(".category-row")];
+    const emptyRow = document.getElementById("emptyRow");
 
-    const categorySearch =
-        document.getElementById("categorySearch");
+    const categoryName = document.getElementById("categoryName");
+    const addCategoryForm = document.getElementById("addCategoryForm");
 
-    const statusFilter =
-        document.getElementById("statusFilter");
+    const editModal = document.getElementById("editModal");
+    const logoutModal = document.getElementById("logoutModal");
+    const deleteModal = document.getElementById("deleteModal");
 
-    const rows = [
-        ...document.querySelectorAll(".category-row")
-    ];
+    const editForm = document.getElementById("editCategoryForm");
+    const deleteCategoryName = document.getElementById("deleteCategoryName");
 
-    const emptyRow =
-        document.getElementById("emptyRow");
-
-    const categoryName =
-        document.getElementById("categoryName");
-
-
-    // ========================================
-    // MODAL REFERENCES
-    // DECLARE ALL BEFORE USING THEM
-    // ========================================
-
-    const editModal =
-        document.getElementById("editModal");
-
-    const logoutModal =
-        document.getElementById("logoutModal");
-
-    const deleteModal =
-        document.getElementById("deleteModal");
-
-    const editForm =
-        document.getElementById("editCategoryForm");
-
-    const deleteCategoryName =
-        document.getElementById("deleteCategoryName");
-
-    const cancelDelete =
-        document.getElementById("cancelDelete");
-
-    const confirmDelete =
-        document.getElementById("confirmDelete");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
 
     let selectedDeleteForm = null;
 
 
-    // ========================================
-    // COMMON MODAL FUNCTIONS
-    // ========================================
-
+    // MODAL FUNCTIONS
     function openModal(modal) {
-
         if (!modal) return;
 
         modal.classList.add("show");
         modal.setAttribute("aria-hidden", "false");
-
         document.body.classList.add("modal-open");
     }
 
     function closeModal(modal) {
-
         if (!modal) return;
 
         modal.classList.remove("show");
         modal.setAttribute("aria-hidden", "true");
 
-        if (
-            !document.querySelector(".modal-overlay.show")
-        ) {
+        if (!document.querySelector(".modal-overlay.show")) {
             document.body.classList.remove("modal-open");
         }
     }
 
 
-    // ========================================
     // ADD CATEGORY BUTTON
-    // ========================================
+    document.getElementById("focusAddCategory").addEventListener("click", () => {
+        categoryName.focus();
 
-    document
-        .getElementById("focusAddCategory")
-        .addEventListener("click", () => {
-
-            categoryName.focus();
-
-            categoryName.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
+        categoryName.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
         });
+    });
 
 
-    // ========================================
     // SEARCH AND STATUS FILTER
-    // ========================================
-
     function filterCategories() {
-
-        const query =
-            categorySearch.value.trim().toLowerCase();
-
+        const query = categorySearch.value.trim().toLowerCase();
         const status = statusFilter.value;
 
         let visibleCount = 0;
 
-        rows.forEach((row) => {
-
+        rows.forEach(row => {
             const name = row.dataset.name || "";
             const rowStatus = row.dataset.status || "";
 
-            const matchesName =
-                name.includes(query);
+            const matchesName = name.includes(query);
+            const matchesStatus = status === "all" || rowStatus === status;
 
-            const matchesStatus =
-                status === "all" ||
-                rowStatus === status;
-
-            const visible =
-                matchesName && matchesStatus;
+            const visible = matchesName && matchesStatus;
 
             row.style.display = visible ? "" : "none";
 
-            if (visible) {
-                visibleCount++;
-            }
+            if (visible) visibleCount++;
         });
 
-        emptyRow.style.display =
-            visibleCount === 0 ? "" : "none";
+        emptyRow.style.display = visibleCount === 0 ? "" : "none";
     }
 
-    categorySearch.addEventListener(
-        "input",
-        filterCategories
-    );
+    categorySearch.addEventListener("input", filterCategories);
+    statusFilter.addEventListener("change", filterCategories);
 
-    statusFilter.addEventListener(
-        "change",
-        filterCategories
-    );
-
-    // Apply filter when page initially loads.
     filterCategories();
 
 
-    // ========================================
     // SUGGESTION CHIPS
-    // ========================================
-
-    document
-        .querySelectorAll(".suggestion-chip")
-        .forEach((button) => {
-
-            button.addEventListener("click", () => {
-
-                categoryName.value =
-                    button.dataset.name;
-
-                categoryName.focus();
-            });
+    document.querySelectorAll(".suggestion-chip").forEach(button => {
+        button.addEventListener("click", () => {
+            categoryName.value = button.dataset.name;
+            categoryName.focus();
         });
+    });
 
 
-    // ========================================
     // ADD CATEGORY VALIDATION
-    // ========================================
+    addCategoryForm.addEventListener("submit", event => {
+        const name = categoryName.value.trim();
 
-    document
-        .getElementById("addCategoryForm")
-        .addEventListener("submit", (event) => {
+        if (!name) {
+            event.preventDefault();
+            categoryName.focus();
+            return;
+        }
 
-            const name =
-                categoryName.value.trim();
+        categoryName.value = name;
+    });
 
-            if (!name) {
 
-                event.preventDefault();
-                categoryName.focus();
+    // EDIT CATEGORY
+    document.querySelectorAll(".edit-button").forEach(button => {
+        button.addEventListener("click", () => {
 
-                return;
-            }
+            editForm.action =
+                "/admin/categories/edit/" +
+                encodeURIComponent(button.dataset.id);
 
-            categoryName.value = name;
+            document.getElementById("editCategoryName").value =
+                button.dataset.name;
+
+            document.getElementById("editCategoryDescription").value =
+                button.dataset.description;
+
+            openModal(editModal);
+
+            document.getElementById("editCategoryName").focus();
         });
-
-
-    // ========================================
-    // EDIT CATEGORY MODAL
-    // ========================================
+    });
 
     function closeEditModal() {
         closeModal(editModal);
     }
 
-    document
-        .querySelectorAll(".edit-button")
-        .forEach((button) => {
-
-            button.addEventListener("click", () => {
-
-                editForm.action =
-                    "/admin/categories/edit/" +
-                    encodeURIComponent(button.dataset.id);
-
-                document.getElementById(
-                    "editCategoryName"
-                ).value = button.dataset.name;
-
-                document.getElementById(
-                    "editCategoryDescription"
-                ).value = button.dataset.description;
-
-                openModal(editModal);
-
-                document.getElementById(
-                    "editCategoryName"
-                ).focus();
-            });
-        });
-
-    document
-        .getElementById("closeEditModal")
-        .addEventListener("click", closeEditModal);
-
-    document
-        .getElementById("cancelEdit")
-        .addEventListener("click", closeEditModal);
+    document.getElementById("closeEditModal").addEventListener("click", closeEditModal);
+    document.getElementById("cancelEdit").addEventListener("click", closeEditModal);
 
 
-    // ========================================
-    // LOGOUT CONFIRMATION MODAL
-    // ========================================
+    // LOGOUT
+    document.getElementById("logoutButton")?.addEventListener("click", () => {
+        openModal(logoutModal);
+    });
 
-    document
-        .getElementById("logoutButton")
-        .addEventListener("click", () => {
-
-            openModal(logoutModal);
-        });
-
-    document
-        .getElementById("cancelLogout")
-        .addEventListener("click", () => {
-
-            closeModal(logoutModal);
-        });
-
-
-    // ========================================
-    // DELETE CONFIRMATION MODAL
-    // ========================================
-
-    // OPEN DELETE MODAL
-
-    document
-        .querySelectorAll(".delete-form")
-        .forEach((form) => {
-
-            form.addEventListener("submit", (event) => {
-
-                event.preventDefault();
-
-                selectedDeleteForm = form;
-
-                deleteCategoryName.textContent =
-                    `"${form.dataset.name}"`;
-
-                openModal(deleteModal);
-            });
-        });
-
-
-    // CANCEL DELETE
-
-    cancelDelete.addEventListener("click", () => {
-
-        closeModal(deleteModal);
-
-        selectedDeleteForm = null;
+    document.getElementById("cancelLogout")?.addEventListener("click", () => {
+        closeModal(logoutModal);
     });
 
 
-    // CONFIRM DELETE
+    // DELETE CATEGORY
+    document.querySelectorAll(".delete-form").forEach(form => {
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+
+            selectedDeleteForm = form;
+
+            deleteCategoryName.textContent =
+                '"' + form.dataset.name + '"';
+
+            openModal(deleteModal);
+        });
+    });
+
+    cancelDelete.addEventListener("click", () => {
+        closeModal(deleteModal);
+        selectedDeleteForm = null;
+    });
 
     confirmDelete.addEventListener("click", () => {
-
-        if (!selectedDeleteForm) {
-            return;
-        }
+        if (!selectedDeleteForm) return;
 
         const formToSubmit = selectedDeleteForm;
-
         selectedDeleteForm = null;
 
         closeModal(deleteModal);
-
-        // Submit only after confirmation.
         formToSubmit.submit();
     });
 
 
-    // ========================================
-    // CLOSE MODALS ON OUTSIDE CLICK
-    // ========================================
+    // CLOSE MODALS WHEN CLICKING OUTSIDE
+    [editModal, logoutModal, deleteModal].filter(Boolean).forEach(modal => {
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                closeModal(modal);
 
-    [editModal, logoutModal, deleteModal]
-        .forEach((modal) => {
-
-            modal.addEventListener("click", (event) => {
-
-                if (event.target === modal) {
-
-                    closeModal(modal);
-
-                    if (modal === deleteModal) {
-                        selectedDeleteForm = null;
-                    }
+                if (modal === deleteModal) {
+                    selectedDeleteForm = null;
                 }
-            });
+            }
         });
+    });
 
 
-    // ========================================
-    // CLOSE MODALS WITH ESCAPE
-    // ========================================
-
-    document.addEventListener("keydown", (event) => {
-
+    // ESCAPE KEY
+    document.addEventListener("keydown", event => {
         if (event.key === "Escape") {
-
             closeModal(editModal);
             closeModal(logoutModal);
             closeModal(deleteModal);
@@ -947,37 +728,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // ========================================
     // AUTO DISMISS ALERTS
-    // ========================================
-
-    const alerts =
-        document.querySelectorAll(".notice");
-
-    alerts.forEach((alert) => {
-
+    document.querySelectorAll(".notice").forEach(alert => {
         setTimeout(() => {
-
-            alert.style.transition =
-                "opacity 0.4s ease, transform 0.4s ease";
-
+            alert.style.transition = "opacity .4s ease, transform .4s ease";
             alert.style.opacity = "0";
             alert.style.transform = "translateY(-10px)";
 
-            setTimeout(() => {
-                alert.remove();
-            }, 400);
-
+            setTimeout(() => alert.remove(), 400);
         }, 3000);
     });
 
-});
 
-
-
-
-
-    // Clean query parameters after displaying the message.
+    // CLEAN QUERY PARAMETERS AFTER DISPLAYING MESSAGE
     if (window.location.search) {
         window.history.replaceState(
             {},
@@ -986,7 +749,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-
+});
 </script>
 
 </body>

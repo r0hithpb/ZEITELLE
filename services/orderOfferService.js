@@ -1,10 +1,7 @@
 import { getBestOffersForProducts } from "./offerService.js";
 import { calculateItemOfferPrice } from "../utils/offerPricing.js";
 
-/**
- * Attach the best active offer (product or category, whichever is larger) to cart items.
- * Does not modify the original product prices in the database.
- */
+
 export const applyOffersToOrderItems = async (items) => {
     if (!Array.isArray(items) || items.length === 0) {
         return [];
@@ -41,3 +38,37 @@ export const applyOffersToOrderItems = async (items) => {
         };
     });
 };
+
+
+export const applyOfferToSingleItem = async (product, quantity) => {
+    const offerMap = await getBestOffersForProducts([product]);
+
+    const offer = offerMap.get(String(product._id)) || null;
+
+    const offerPricing = calculateItemOfferPrice(
+        product.price,
+        quantity,
+        offer
+    );
+
+    return {
+        product,
+        quantity: offerPricing.quantity,
+        offerPricing
+    };
+};
+
+
+export const buildOrderItemPriceFields = (offerPricing) => ({
+    // Final price after the offer (what the customer is charged)
+    price: offerPricing.finalUnitPrice,
+
+    // Price before the offer
+    priceBeforeOffer: offerPricing.originalUnitPrice,
+
+    // Offer snapshot
+    offerName: offerPricing.appliedOffer?.offerName || "",
+    offerDiscountPercentage:
+        offerPricing.appliedOffer?.discountPercentage || 0,
+    offerDiscountPerUnit: offerPricing.discountPerUnit
+});

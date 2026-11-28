@@ -5,6 +5,7 @@ import User from "../../models/userModel.js";
 import { confirmedOrdersFilter } from "../../services/orderVisibilityService.js";
 
 import { creditWallet } from "../../services/walletService.js";
+import { processReferralReward } from "../../services/referralService.js";
 import {
     round2,
     getReturnRefundAmount,
@@ -641,6 +642,15 @@ export const updateOrderStatus = async (req, res) => {
 
             await order.save({ session });
         });
+
+        // A reward problem must never block the status update.
+        if (newStatus === "DELIVERED") {
+            try {
+                await processReferralReward(id);
+            } catch (referralError) {
+                console.error("Referral reward error:", referralError);
+            }
+        }
 
         // Successful update: return to the same filtered page.
         return res.redirect(

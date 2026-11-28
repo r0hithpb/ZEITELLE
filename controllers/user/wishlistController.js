@@ -1,8 +1,9 @@
-
 import mongoose from "mongoose";
 import Wishlist from "../../models/wishlistModel.js";
 import Product from "../../models/productModel.js";
 import { setMessage } from "../../utils/message.js";
+import { getBestOffersForProducts } from "../../services/offerService.js";
+import { calculateItemOfferPrice } from "../../utils/offerPricing.js";
 
 // DISPLAY WISHLIST PAGE
 export const getWishlist = async (req, res) => {
@@ -11,10 +12,10 @@ export const getWishlist = async (req, res) => {
             user: req.userId
         }).populate({
             path: "products.product",
-            select: "productName brand price orginalPrice image isDeleted caseDiameters variants"
+            select: "productName brand category price orginalPrice image isDeleted caseDiameters variants"
         });
 
-        const products = (wishlist?.products || [])
+        const wishlistProducts = (wishlist?.products || [])
             .filter(entry =>
                 entry.product && entry.product.isDeleted !== true
             )
@@ -22,6 +23,23 @@ export const getWishlist = async (req, res) => {
                 ...entry.product.toObject(),
                 size: entry.size
             }));
+
+        // Best active offer (larger of product / category offer)
+        const offerMap = await getBestOffersForProducts(wishlistProducts);
+
+        const products = wishlistProducts.map(product => {
+            const pricing = calculateItemOfferPrice(
+                product.price,
+                1,
+                offerMap.get(product._id.toString()) || null
+            );
+
+            return {
+                ...product,
+                offer: pricing.appliedOffer,
+                finalPrice: pricing.finalUnitPrice
+            };
+        });
 
         return res.render("user/wishlist", {
             wishlist: wishlist || { products: [] },

@@ -25,6 +25,43 @@ const userSchema = new mongoose.Schema(
             trim : true
         },
 
+        referralCode: {
+            type: String,
+            unique: true,
+            sparse: true,
+            uppercase: true,
+            trim: true,
+            default: null
+        },
+
+
+        referralToken: {
+            type: String,
+            unique: true,
+            sparse: true,
+            trim: true
+        },
+
+        pendingReferralCode: {
+            type: String,
+            default: null,
+            uppercase: true,
+            trim: true
+        },
+
+
+        pendingReferralToken: {
+            type: String,
+            default: null,
+            trim: true
+        },
+
+        pendingReferralMethod: {
+            type: String,
+            enum: ["LINK", "CODE", null],
+            default: null
+        },
+
         password: {
             type: String,
             required: false 
