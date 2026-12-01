@@ -120,48 +120,232 @@ window.addEventListener("popstate", function () {
 
 
 
-<!-- =====================================================
-     HERO SECTION
-===================================================== -->
 
-<section class="hero">
+<!-- =========================================
+     ZEITELLE — AUTOMATIC PRODUCT HERO SLIDER
+========================================= -->
 
-    <div class="hero-overlay"></div>
+<section class="hero-showcase" id="heroShowcase">
 
+    <div class="hero-showcase-content">
 
-    <div class="hero-content">
-
-        <p class="small-heading">
-            THE ART OF TIME
-        </p>
-
+        <p class="hero-kicker">THE ART OF FINE WATCHMAKING</p>
 
         <h1>
-            Where Time Becomes
+            Explore More
             <br>
-            Eternal
+            <em>Masterpieces.</em>
         </h1>
 
-
-        <p class="hero-description">
-
-            Discover the high-complication masterpieces
-            of Zeitelle. Each piece is a symphony of gold,
-            sapphire and centuries of horological artistry.
-
+        <p class="hero-intro">
+            Discover exceptional timepieces where timeless
+            elegance meets the art of precision.
         </p>
 
-
-        <a
-            href="#collections"
-            class="primary-button"
-        >
-            EXPLORE THE MASTERPIECES
+        <a href="/products" class="hero-explore-button">
+            EXPLORE COLLECTION
+            <span>↗</span>
         </a>
+
+        <div class="hero-slider-controls">
+
+            <button type="button" id="heroPrevious" aria-label="Previous product">
+                ←
+            </button>
+
+            <div class="hero-slider-indicators" id="heroIndicators">
+
+                <% newArrivals.forEach((product, index) => { %>
+                    <button
+                        type="button"
+                        class="hero-indicator <%= index === 0 ? 'active' : '' %>"
+                        data-slide="<%= index %>"
+                        aria-label="Show product <%= index + 1 %>"
+                    ></button>
+                <% }) %>
+
+            </div>
+
+            <button type="button" id="heroNext" aria-label="Next product">
+                →
+            </button>
+
+        </div>
+
+        <p class="hero-slide-counter">
+            <span id="heroCurrentNumber">01</span>
+            <span class="counter-divider">/</span>
+            <span id="heroTotalNumber"><%= String(newArrivals.length).padStart(2, "0") %></span>
+        </p>
+
+    </div>
+
+
+    <div class="hero-showcase-visual">
+
+        <div class="hero-gold-circle"></div>
+
+        <div class="hero-image-stage">
+
+            <% newArrivals.forEach((product, index) => { %>
+
+                <div
+                    class="hero-product-slide <%= index === 0 ? 'active' : '' %>"
+                    data-index="<%= index %>"
+                >
+
+                    <% if (product.image && product.image.length > 0) { %>
+
+                        <a
+                            href="/products/<%= product._id %>"
+                            class="hero-product-image-link"
+                        >
+
+                            <img
+                                src="<%= product.image[0] %>"
+                                alt="<%= product.productName %>"
+                                class="hero-product-image"
+                                loading="<%= index === 0 ? 'eager' : 'lazy' %>"
+                            >
+
+                        </a>
+
+                    <% } else { %>
+
+                        <div class="hero-no-image">
+                            ZEITELLE
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+
+        <div class="hero-product-caption">
+
+            <% newArrivals.forEach((product, index) => { %>
+
+                <div
+                    class="hero-caption-slide <%= index === 0 ? 'active' : '' %>"
+                    data-caption="<%= index %>"
+                >
+
+                    <p class="hero-caption-category">
+                        <%= product.category || "ZEITELLE COLLECTION" %>
+                    </p>
+
+                    <h2>
+                        <%= product.productName %>
+                    </h2>
+
+                    <p class="hero-caption-price">
+                        ₹<%= Number(product.finalPrice ?? product.price).toLocaleString("en-IN") %>
+                    </p>
+
+                    <a href="/products/<%= product._id %>">
+                        DISCOVER THIS TIMEPIECE ↗
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        </div>
 
     </div>
 
 </section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const slides = document.querySelectorAll(".hero-product-slide");
+    const captions = document.querySelectorAll(".hero-caption-slide");
+    const indicators = document.querySelectorAll(".hero-indicator");
+
+    const previousButton = document.getElementById("heroPrevious");
+    const nextButton = document.getElementById("heroNext");
+
+    const currentNumber = document.getElementById("heroCurrentNumber");
+    const showcase = document.getElementById("heroShowcase");
+
+    if (!slides.length) return;
+
+    let currentIndex = 0;
+    let sliderTimer;
+
+    function showSlide(index) {
+
+        currentIndex = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === currentIndex);
+        });
+
+        captions.forEach((caption, i) => {
+            caption.classList.toggle("active", i === currentIndex);
+        });
+
+        indicators.forEach((indicator, i) => {
+            indicator.classList.toggle("active", i === currentIndex);
+        });
+
+        currentNumber.textContent = String(currentIndex + 1).padStart(2, "0");
+    }
+
+    function nextSlide() {
+        showSlide(currentIndex + 1);
+    }
+
+    function previousSlide() {
+        showSlide(currentIndex - 1);
+    }
+
+    function startSlider() {
+        stopSlider();
+
+        if (slides.length > 1) {
+            sliderTimer = setInterval(nextSlide, 5000);
+        }
+    }
+
+    function stopSlider() {
+        clearInterval(sliderTimer);
+    }
+
+    nextButton?.addEventListener("click", function () {
+        nextSlide();
+        startSlider();
+    });
+
+    previousButton?.addEventListener("click", function () {
+        previousSlide();
+        startSlider();
+    });
+
+    indicators.forEach((indicator, index) => {
+
+        indicator.addEventListener("click", function () {
+            showSlide(index);
+            startSlider();
+        });
+
+    });
+
+    showcase?.addEventListener("mouseenter", stopSlider);
+    showcase?.addEventListener("mouseleave", startSlider);
+
+    showSlide(0);
+    startSlider();
+
+});
+</script>
+
 
 
 
@@ -357,8 +541,10 @@ window.addEventListener("popstate", function () {
     <div class="heritage-image">
 
         <img
-            src="/images/heritage.jpg"
-            alt="Watchmaking Heritage"
+            src="https://res.cloudinary.com/pfazur1b/image/upload/v1796029007/Precision_Watchmaking_at_the_Workshop_Bench.png"
+            alt="Master watchmaker carefully assembling a precision mechanical watch"
+            class="heritage-image"
+            loading="lazy"
         >
 
     </div>
@@ -426,136 +612,167 @@ window.addEventListener("popstate", function () {
 
 
 
-<!-- =====================================================
-     FEATURED COLLECTION
-===================================================== -->
 
-<section class="featured-section">
+<!-- =========================================
+     ZEITELLE — THE ZENITH OF COLLECTION
+     DYNAMIC FEATURED PRODUCT
+========================================= -->
 
+<section class="zenith-section" id="zenith">
 
-    <div class="featured-heading">
+    <!-- SECTION HEADING -->
 
-        <p class="section-label">
-            MASTERPIECES
+    <div class="zenith-heading">
+
+        <p class="zenith-eyebrow">
+            THE ZEITELLE SELECTION
         </p>
 
         <h2>
             The Zenith of Collection
         </h2>
 
-        <p>
-            Exceptional timepieces created for those
-            who appreciate horological excellence.
+        <p class="zenith-subtitle">
+            Exceptional timepieces selected for their craftsmanship,
+            distinctive character and timeless elegance.
         </p>
+
+        <div class="zenith-heading-line"></div>
 
     </div>
 
 
+    <% if (featuredProduct) { %>
 
-    <div class="featured-content">
+        <!-- FEATURED PRODUCT CONTENT -->
+
+        <div class="zenith-featured-layout">
+
+            <!-- LEFT: ACTUAL PRODUCT IMAGE -->
+
+            <div class="zenith-product-visual">
+
+                <div class="zenith-image-background"></div>
+
+                <div class="zenith-image-frame">
+
+                    <% if (featuredProduct.image && featuredProduct.image.length > 0) { %>
+
+                        <img
+                            src="<%= featuredProduct.image[0] %>"
+                            alt="<%= featuredProduct.productName %>"
+                            class="zenith-product-image"
+                            loading="lazy"
+                        >
+
+                    <% } else { %>
+
+                        <div class="zenith-image-placeholder">
+                            ZEITELLE
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+                <div class="zenith-image-caption">
+                    <span>ZEITELLE</span>
+                    <span>TIMELESS BY DESIGN</span>
+                </div>
+
+            </div>
 
 
-        <div class="featured-image">
+            <!-- RIGHT: PRODUCT INFORMATION -->
 
-            <img
-                src="/images/featured.jpg"
-                alt="Luxury Watch"
-            >
+            <div class="zenith-product-information">
+
+                <p class="zenith-product-label">
+                    <span class="zenith-label-line"></span>
+                    FEATURED TIMEPIECE
+                </p>
+
+
+                <h3 class="zenith-product-name">
+                    <%= featuredProduct.productName %>
+                </h3>
+
+
+                <div class="zenith-product-divider"></div>
+
+
+                <p class="zenith-product-description">
+                    <%= featuredProduct.description || "Discover exceptional craftsmanship and timeless sophistication in this distinctive ZEITELLE timepiece." %>
+                </p>
+
+
+                <div class="zenith-product-price-block">
+
+                    <p class="zenith-price-label">
+                        INVESTMENT IN TIMELESS ELEGANCE
+                    </p>
+
+                    <p class="zenith-product-price">
+                        ₹<%= Number(featuredProduct.price).toLocaleString("en-IN") %>
+                    </p>
+
+                </div>
+
+
+                <div class="zenith-stock-status">
+
+                    <% if (featuredProduct.stock > 0) { %>
+
+                        <span class="zenith-stock-dot"></span>
+
+                        <span>
+                            AVAILABLE IN COLLECTION
+                        </span>
+
+                    <% } %>
+
+                </div>
+
+
+                <a href="/products/<%= featuredProduct._id %>" class="zenith-product-button">
+                    EXPLORE THIS TIMEPIECE
+                    <span>↗</span>
+                </a>
+
+
+                <p class="zenith-bottom-note">
+                    CRAFTED TO BE REMEMBERED.
+                </p>
+
+            </div>
 
         </div>
 
+    <% } else { %>
 
-        <div class="featured-text">
+        <!-- EMPTY STATE -->
 
-            <p class="section-label">
-                LIMITED EDITION
-            </p>
+        <div class="zenith-empty-state">
 
-
-            <h2>
-                The Celestial
-                <br>
-                Perpetual Calendar
-            </h2>
-
+            <h3>A New Masterpiece Awaits</h3>
 
             <p>
-
-                A marvel of micro-mechanics featuring
-                a perpetual calendar, moon phase and
-                leap-year indication.
-
+                Our featured collection is being carefully curated.
+                Please explore our available timepieces.
             </p>
 
-
-            <p>
-
-                Crafted in platinum and finished with
-                exceptional attention to detail.
-
-            </p>
-
-
-            <p class="featured-price">
-                ₹1,25,00,000
-            </p>
-
-
-            <a
-                href="#"
-                class="dark-button"
-            >
-                REQUEST PRIVATE CONSULTATION
+            <a href="/products" class="zenith-product-button">
+                EXPLORE COLLECTION
+                <span>↗</span>
             </a>
 
         </div>
 
-    </div>
+    <% } %>
 
 </section>
 
 
-
-<!-- =====================================================
-     IMAGE GALLERY
-===================================================== -->
-
-<section
-    class="gallery"
-    id="boutique"
->
-
-
-    <div class="gallery-large">
-
-        <img
-            src="/images/gallery1.jpg"
-            alt="Zeitelle Collection"
-        >
-
-    </div>
-
-
-    <div class="gallery-small">
-
-        <img
-            src="/images/gallery2.jpg"
-            alt="Watchmaking"
-        >
-
-        <img
-            src="/images/gallery3.jpg"
-            alt="Luxury Watch"
-        >
-
-        <img
-            src="/images/gallery4.jpg"
-            alt="Watch Workshop"
-        >
-
-    </div>
-
-</section>
 
 
 
@@ -653,7 +870,7 @@ window.addEventListener("popstate", function () {
                 EXPLORE
             </h3>
 
-            <a href="#collections">
+            <a href="/products">
                 Collections
             </a>
 
@@ -673,15 +890,15 @@ window.addEventListener("popstate", function () {
                 ASSISTANCE
             </h3>
 
-            <a href="#">
+            <a href="/orders/my-orders">
                 Shipping & Returns
             </a>
 
-            <a href="#">
+            <a href="/contact">
                 Contact Us
             </a>
 
-            <a href="#">
+            <a href="/about-us">
                 About Us
             </a>
 
@@ -701,15 +918,15 @@ window.addEventListener("popstate", function () {
                 LEGAL
             </h3>
 
-            <a href="#">
+            <a href="/privacy-policy">
                 Privacy Policy
             </a>
 
-            <a href="#">
+            <a href="/terms-of-service">
                 Terms of Service
             </a>
 
-            <a href="#">
+            <a href="/our-story">
                 Our Story
             </a>
 
@@ -728,17 +945,19 @@ window.addEventListener("popstate", function () {
 
         <div>
 
-            <a href="#">
+            <a href="/terms-of-service">
                 LEGAL
             </a>
 
-            <a href="#">
+            <a href="/privacy-policy">
                 PRIVACY POLICY
             </a>
 
-            <a href="#">
+            <a href="privacy-policy#cookies">
                 COOKIES
             </a>
+
+            <a href="/our-story" class="dark-button">READ OUR HERITAGE</a>
 
         </div>
 

@@ -1,4 +1,5 @@
 import { getWalletByUser } from "../../services/walletService.js";
+import { processSignupReferralReward, REFERRAL_REWARDS } from "../../services/referralService.js";
 
 const TRANSACTIONS_PER_PAGE = 10;
 
@@ -8,7 +9,27 @@ const TRANSACTIONS_PER_PAGE = 10;
 
 export const getWalletPage = async (req, res) => {
     try {
+        // Safety net: if this customer joined through a referral and the
+        // reward is still waiting, pay it now (safe to repeat, never double pays)
+        try {
+            await processSignupReferralReward(req.userId);
+        } catch (referralError) {
+            console.error("[REFERRAL] Wallet page settle error:", referralError);
+        }
+
         const wallet = await getWalletByUser(req.userId);
+
+        // Total money this customer received through Refer & Earn
+        // (both the referrer reward and the welcome reward)
+        const referralEarnings = Math.round(
+            (wallet?.transactions || [])
+                .filter(txn =>
+                    txn.type === "CREDIT" &&
+                    String(txn.reference || "").startsWith("REFERRAL-")
+                )
+                .reduce((total, txn) => total + Number(txn.amount || 0), 0)
+            * 100
+        ) / 100;
 
         // Newest transaction first
         const allTransactions = [...(wallet?.transactions || [])].reverse();
@@ -27,6 +48,8 @@ export const getWalletPage = async (req, res) => {
 
         return res.render("user/wallet", {
             balance: Number(wallet?.balance) || 0,
+            referralEarnings,
+            referralRewards: REFERRAL_REWARDS,
             transactions: allTransactions.slice(start, start + TRANSACTIONS_PER_PAGE),
             totalTransactions: allTransactions.length,
             currentPage: page,

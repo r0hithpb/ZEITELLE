@@ -19,6 +19,7 @@ import {
 import cloudinary from "../../config/cloudinary.js"
 
 import { setMessage } from "../../utils/message.js"
+import { lookupPincode } from "../../services/pincodeService.js"
 
 
 // Redirect back to checkout only when the request came from checkout
@@ -111,7 +112,8 @@ export const updateProfile = async (req, res) => {
             error.message || "Failed to update profile"
         );
 
-        return res.redirect("/profile");
+        // Send the user back to the edit form so they can correct it
+        return res.redirect("/profile/edit");
     }
 };
 
@@ -556,3 +558,48 @@ export const uploadProfileImage = async (req, res) => {
     }
 };
 
+
+
+// GET /api/pincode/:pincode
+// Used by the address form to check a PIN code while the user types.
+export const checkPincode = async (req, res) => {
+
+    const pincode = String(req.params.pincode || "").trim();
+
+    if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+        return res.status(400).json({
+            success: false,
+            valid: false,
+            message: "Enter a valid 6-digit PIN code (the first digit cannot be 0)."
+        });
+    }
+
+    try {
+        const info = await lookupPincode(pincode);
+
+        if (!info.valid) {
+            return res.json({
+                success: true,
+                valid: false,
+                message: "This PIN code does not exist. Please enter a valid Indian PIN code."
+            });
+        }
+
+        return res.json({
+            success: true,
+            valid: true,
+            pincode: info.pincode,
+            state: info.state,
+            district: info.district,
+            areas: info.areas
+        });
+
+    } catch (error) {
+        return res.status(503).json({
+            success: false,
+            valid: false,
+            unavailable: true,
+            message: error.message || "Unable to verify the PIN code right now."
+        });
+    }
+};

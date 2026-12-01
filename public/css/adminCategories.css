@@ -1680,3 +1680,39 @@ body.modal-open {
     }
 
 }
+
+/* ===== FORM VALIDATION ===== */
+.form-group .field-error {
+    display: none;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red);
+}
+
+.form-group.has-error .field-error {
+    display: block;
+}
+
+.form-group.has-error input,
+.form-group.has-error textarea {
+    border-color: var(--red);
+    background: var(--red-bg);
+}
+
+.form-group.is-valid input,
+.form-group.is-valid textarea {
+    border-color: var(--green);
+}
+
+.form-group .char-counter {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    text-align: right;
+    color: var(--muted);
+}
+
+.form-group .char-counter.limit {
+    color: var(--red);
+}

@@ -1,11 +1,13 @@
-
 import passport from "passport";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 
 import User from "../models/userModel.js";
 import Referral from "../models/referralModel.js";
 
-import { ensureReferralCredentials } from "../services/referralService.js";
+import {
+    ensureReferralCredentials,
+    processSignupReferralReward
+} from "../services/referralService.js";
 
 
 passport.use(
@@ -114,6 +116,9 @@ passport.use(
                                     status: "PENDING"
                                 });
                             }
+
+                            // Pay the signup rewards: credits both wallets right away
+                            await processSignupReferralReward(user._id);
                         }
                     } catch (referralError) {
                         console.error(

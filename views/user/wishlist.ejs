@@ -20,9 +20,10 @@
     >
 
     <link rel="stylesheet" href="/css/wishlist.css">
+    <link rel="stylesheet" href="/css/accountLayout.css">
 </head>
 
-<body>
+<body class="acct-body">
 
     <%
         const wishlistProducts = Array.isArray(products) ? products : [];
@@ -32,102 +33,28 @@
             });
     %>
 
-    <!-- Announcement strip -->
-    <div class="luxury-strip">
-        <span class="strip-line"></span>
-        <span>THE ART OF TIMELESSNESS</span>
-        <span class="strip-line"></span>
-    </div>
+    <%- include('accountHeader') %>
 
-    <!-- Navigation -->
-    <header class="wishlist-header">
-        <a href="/" class="brand-logo" aria-label="ZEITELLE Home">
-            <span class="brand-name">ZEITELLE</span>
-            <span class="brand-caption">TIMEPIECES · EST. WITH PURPOSE</span>
-        </a>
+<div class="acct-page">
 
-        <nav class="header-nav" aria-label="Main navigation">
-            <a href="/products">COLLECTIONS</a>
-            <a href="/profile">MY ACCOUNT</a>
-            <a href="/cart" class="bag-link">
-                MY BAG
-                <% if (typeof cartCount !== "undefined" && cartCount > 0) { %>
-                    <span class="bag-count"><%= cartCount %></span>
-                <% } %>
-            </a>
-        </nav>
+    <%- include('accountSidebar', { active: 'wishlist' }) %>
 
-        <a href="/wishlist" class="header-heart" aria-label="Wishlist">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/>
-            </svg>
-        </a>
-    </header>
+    <main class="acct-main">
 
-    <main>
-
-        <!-- Editorial hero -->
-        <section class="wishlist-hero">
-
-            <div class="hero-copy">
-                <div class="eyebrow">
-                    <span class="eyebrow-line"></span>
-                    YOUR PERSONAL EDITION
-                </div>
-
-                <h1>
-                    Kept close.<br>
-                    <em>Chosen forever.</em>
-                </h1>
-
-                <p class="hero-description">
-                    A considered collection of timepieces that speak to
-                    your taste, your moments, and your own sense of time.
-                </p>
-
-                <div class="hero-bottom">
-                    <span class="hero-index">01 — YOUR COLLECTION</span>
-                    <span class="hero-count">
-                        <%= wishlistProducts.length %>
-                        <%= wishlistProducts.length === 1 ? "TIMEPIECE" : "TIMEPIECES" %>
-                    </span>
-                </div>
-            </div>
-
-            <div class="hero-art" aria-hidden="true">
-                <div class="hero-art-glow"></div>
-                <div class="hero-art-circle circle-one"></div>
-                <div class="hero-art-circle circle-two"></div>
-
-                <div class="hero-art-center">
-                    <span class="roman roman-xii">XII</span>
-                    <span class="roman roman-iii">III</span>
-                    <span class="roman roman-vi">VI</span>
-                    <span class="roman roman-ix">IX</span>
-
-                    <span class="dial-hand hand-hour"></span>
-                    <span class="dial-hand hand-minute"></span>
-                    <span class="dial-pin"></span>
-                </div>
-
-                <span class="hero-art-caption">A MOMENT, MADE YOURS</span>
-            </div>
-
-        </section>
-
-        <!-- Breadcrumb -->
-        <div class="wishlist-breadcrumb">
-            <a href="/">HOME</a>
-            <span>/</span>
-            <span>MY WISHLIST</span>
-        </div>
-
-        <!-- Collection heading -->
-        <section class="collection-heading">
+        <!-- Page heading (same style as the other account pages) -->
+        <div class="acct-heading wishlist-top">
             <div>
-                <span class="section-kicker">PERSONALLY SELECTED</span>
-                <h2>Your <em>private collection</em></h2>
-                <p>Exceptional pieces, saved for the right moment.</p>
+                <p class="acct-eyebrow">YOUR ZEITELLE ACCOUNT</p>
+                <h1 class="acct-title">MY WISHLIST</h1>
+                <p class="acct-subtitle">
+                    <% if (wishlistProducts.length > 0) { %>
+                        <%= wishlistProducts.length %>
+                        <%= wishlistProducts.length === 1 ? "timepiece" : "timepieces" %>
+                        saved for the right moment.
+                    <% } else { %>
+                        Save the timepieces you love and find them here later.
+                    <% } %>
+                </p>
             </div>
 
             <% if (wishlistProducts.length > 0) { %>
@@ -135,7 +62,7 @@
                     DISCOVER MORE <span>↗</span>
                 </a>
             <% } %>
-        </section>
+        </div>
 
         <!-- Flash messages -->
         <% if (typeof successMessage !== "undefined" && successMessage && successMessage.length) { %>
@@ -397,20 +324,9 @@
             <span class="signature-caption">ZEITELLE · BEYOND THE MOMENT</span>
         </section>
 
-    </main>
+        </main>
 
-    <!-- Footer -->
-    <footer class="wishlist-footer">
-        <a href="/" class="footer-brand">ZEITELLE</a>
-
-        <span class="footer-copy">
-            © <%= new Date().getFullYear() %> ZEITELLE. ALL RIGHTS RESERVED.
-        </span>
-
-        <a href="/products" class="footer-back">
-            EXPLORE TIMEPIECES ↗
-        </a>
-    </footer>
+</div>
 
 </body>
 </html>

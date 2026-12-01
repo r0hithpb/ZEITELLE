@@ -3,8 +3,46 @@ import bcrypt from "bcrypt";
 import { randomInt } from "node:crypto";
 import { sendOtpEmail } from "../emailService.js";
 import cloudinary from "../../config/cloudinary.js";
+import { lookupPincode, canonicalState } from "../pincodeService.js";
 
 
+
+
+
+// Validate a person's name (first name / last name)
+// Allowed: letters only, with single spaces between words.
+// Not allowed: underscores, numbers, symbols, leading/trailing/double spaces.
+const validatePersonName = (value, label) => {
+
+    // Trim and collapse repeated spaces: "John   Doe" -> "John Doe"
+    const name = String(value ?? "").trim().replace(/\s+/g, " ");
+
+    if (!name) {
+        throw new Error(`${label} is required.`);
+    }
+
+    if (name.includes("_")) {
+        throw new Error(`${label} cannot contain an underscore (_).`);
+    }
+
+    if (name.length < 3) {
+        throw new Error(`${label} must be at least 3 characters.`);
+    }
+
+    if (name.length > 30) {
+        throw new Error(`${label} cannot exceed 30 characters.`);
+    }
+
+    if (/\d/.test(name)) {
+        throw new Error(`${label} cannot contain numbers.`);
+    }
+
+    if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(name)) {
+        throw new Error(`${label} can only contain letters and single spaces.`);
+    }
+
+    return name;
+};
 
 
 
@@ -22,6 +60,31 @@ const validateIndianPincode = (pincode) => {
     }
 
     return cleanPincode;
+};
+
+
+
+// Check the PIN code really exists (India Post API) and belongs to the chosen state
+const verifyPincodeWithApi = async (pincode, state) => {
+
+    // Throws a friendly error if the PIN service cannot be reached
+    const info = await lookupPincode(pincode);
+
+    if (!info.valid) {
+        throw new Error(
+            "This PIN code does not exist. Please enter a valid Indian PIN code."
+        );
+    }
+
+    const selectedState = canonicalState(state);
+
+    if (info.state && selectedState && info.state !== selectedState) {
+        throw new Error(
+            `PIN code ${pincode} belongs to ${info.state}, not ${state}.`
+        );
+    }
+
+    return info;
 };
 
 
@@ -176,8 +239,9 @@ export const updateUserProfile = async (
         throw new Error("User not found");
     }
 
-    user.firstName = firstName;
-    user.lastName = lastName;
+    // Validate names before saving (throws a readable error if invalid)
+    user.firstName = validatePersonName(firstName, "First name");
+    user.lastName = validatePersonName(lastName, "Last name");
     user.phone = phone;
 
     await user.save();
@@ -203,6 +267,9 @@ export const addUserAddress = async (userId, addressData) => {
     const validPhone = validateIndianPhone(phone);
 
     const validPincode = validateIndianPincode(pincode);
+
+    // Reject PIN codes that do not exist (India Post API)
+    await verifyPincodeWithApi(validPincode, state);
 
     const user = await User.findById(userId);
 
@@ -277,6 +344,9 @@ export const updateUserAddress = async (
     const validPhone = validateIndianPhone(phone);
 
     const validPincode = validateIndianPincode(pincode);
+
+    // Reject PIN codes that do not exist (India Post API)
+    await verifyPincodeWithApi(validPincode, state);
 
     const user = await User.findById(userId);
 

@@ -1,4 +1,3 @@
-
 import Category from "../../models/categoryModel.js";
 import Product from "../../models/productModel.js";
 
@@ -17,6 +16,9 @@ const escapeRegex = (value) =>
 // Keep category names consistent with existing product category strings.
 const normalizeName = (value) =>
     String(value || "").trim().replace(/\s+/g, " ");
+
+// Letters/numbers first, then letters, numbers, space, & ' . -
+const NAME_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} &'.\-]*$/u;
 
 // Seed standard categories and discover existing product categories.
 async function syncExistingCategories() {
@@ -123,18 +125,39 @@ export const addCategory = async (req, res) => {
             req.body.description || ""
         ).trim();
 
+        const redirectWithError = (message) => {
+            const params = new URLSearchParams({
+                type: "error",
+                message,
+                name,
+                description
+            });
+
+            return res.redirect(`/admin/categories?${params.toString()}`);
+        };
+
         if (!name) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Category name is required.")
-            );
+            return redirectWithError("Category name is required.");
         }
 
-        if (name.length > 60 || description.length > 300) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Please check the field length limits.")
-            );
+        if (name.length < 2) {
+            return redirectWithError("Category name must be at least 2 characters.");
+        }
+
+        if (name.length > 60) {
+            return redirectWithError("Category name cannot exceed 60 characters.");
+        }
+
+        if (!/\p{L}/u.test(name)) {
+            return redirectWithError("Category name must contain at least one letter.");
+        }
+
+        if (!NAME_PATTERN.test(name)) {
+            return redirectWithError("Only letters, numbers, spaces and & ' . - are allowed.");
+        }
+
+        if (description.length > 300) {
+            return redirectWithError("Description cannot exceed 300 characters.");
         }
 
         const normalizedName = name.toLowerCase();

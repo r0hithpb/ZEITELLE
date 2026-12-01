@@ -146,9 +146,10 @@
                         action="/admin/categories/add"
                         method="POST"
                         id="addCategoryForm"
+                        novalidate
                     >
 
-                        <div class="form-group">
+                        <div class="form-group" id="nameGroup">
 
                             <label for="categoryName">
                                 Category name <span>*</span>
@@ -162,8 +163,9 @@
                                 placeholder="e.g. Automatic"
                                 autocomplete="off"
                                 value="<%= typeof formData !== 'undefined' ? (formData.name || '') : '' %>"
-                                required
                             >
+
+                            <small class="field-error" id="nameError"></small>
 
                             <small>
                                 Use a clear and recognizable movement name.
@@ -172,7 +174,7 @@
                         </div>
 
 
-                        <div class="form-group">
+                        <div class="form-group" id="descriptionGroup">
 
                             <label for="categoryDescription">
                                 Description
@@ -185,6 +187,10 @@
                                 rows="4"
                                 placeholder="A short description of this movement category..."
                             ><%= typeof formData !== 'undefined' ? (formData.description || '') : '' %></textarea>
+
+                            <span class="char-counter" id="descriptionCounter">0 / 300</span>
+
+                            <small class="field-error" id="descriptionError"></small>
 
                             <small>
                                 Optional. Maximum 300 characters.
@@ -621,16 +627,106 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ADD CATEGORY VALIDATION
-    addCategoryForm.addEventListener("submit", event => {
-        const name = categoryName.value.trim();
+    const categoryDescription = document.getElementById("categoryDescription");
+    const nameGroup = document.getElementById("nameGroup");
+    const descriptionGroup = document.getElementById("descriptionGroup");
+    const nameError = document.getElementById("nameError");
+    const descriptionError = document.getElementById("descriptionError");
+    const descriptionCounter = document.getElementById("descriptionCounter");
+
+    // Existing category names (lowercase) taken from the table rows
+    const existingNames = rows.map(row => row.dataset.name);
+
+    // Letters/numbers first, then letters, numbers, space, & ' . -
+    const NAME_PATTERN = /^[\p{L}\p{N}][\p{L}\p{N} &'.\-]*$/u;
+
+    function setFieldState(group, errorEl, message) {
+        if (message) {
+            group.classList.add("has-error");
+            group.classList.remove("is-valid");
+            errorEl.textContent = message;
+        } else {
+            group.classList.remove("has-error");
+            group.classList.add("is-valid");
+            errorEl.textContent = "";
+        }
+    }
+
+    function validateName() {
+        // Collapse extra spaces: "Spring    Drive" -> "Spring Drive"
+        const name = categoryName.value.trim().replace(/\s+/g, " ");
+        let message = "";
 
         if (!name) {
+            message = "Category name is required.";
+        } else if (name.length < 2) {
+            message = "Category name must be at least 2 characters.";
+        } else if (name.length > 60) {
+            message = "Category name cannot exceed 60 characters.";
+        } else if (!/\p{L}/u.test(name)) {
+            message = "Category name must contain at least one letter.";
+        } else if (!NAME_PATTERN.test(name)) {
+            message = "Only letters, numbers, spaces and & ' . - are allowed.";
+        } else if (existingNames.includes(name.toLowerCase())) {
+            message = "This category already exists.";
+        }
+
+        setFieldState(nameGroup, nameError, message);
+        return !message;
+    }
+
+    function validateDescription() {
+        const description = categoryDescription.value.trim();
+        let message = "";
+
+        descriptionCounter.textContent = categoryDescription.value.length + " / 300";
+        descriptionCounter.classList.toggle("limit", categoryDescription.value.length >= 300);
+
+        if (description.length > 300) {
+            message = "Description cannot exceed 300 characters.";
+        } else if (description && !/[\p{L}\p{N}]/u.test(description)) {
+            message = "Description must contain letters or numbers.";
+        }
+
+        setFieldState(descriptionGroup, descriptionError, message);
+
+        // Optional field: don't show green border when empty
+        if (!description && !message) {
+            descriptionGroup.classList.remove("is-valid");
+        }
+
+        return !message;
+    }
+
+    // Live validation
+    categoryName.addEventListener("input", validateName);
+    categoryName.addEventListener("blur", validateName);
+    categoryDescription.addEventListener("input", validateDescription);
+    categoryDescription.addEventListener("blur", validateDescription);
+
+    // Re-validate after clicking a suggestion chip
+    document.querySelectorAll(".suggestion-chip").forEach(button => {
+        button.addEventListener("click", validateName);
+    });
+
+    // Initial counter (also handles values restored after a server error)
+    descriptionCounter.textContent = categoryDescription.value.length + " / 300";
+
+    // Validate on submit
+    addCategoryForm.addEventListener("submit", event => {
+        const nameOk = validateName();
+        const descriptionOk = validateDescription();
+
+        if (!nameOk || !descriptionOk) {
             event.preventDefault();
-            categoryName.focus();
+
+            (!nameOk ? categoryName : categoryDescription).focus();
             return;
         }
 
-        categoryName.value = name;
+        // Send the cleaned values to the server
+        categoryName.value = categoryName.value.trim().replace(/\s+/g, " ");
+        categoryDescription.value = categoryDescription.value.trim();
     });
 
 

@@ -1,4 +1,3 @@
-
 /* =========================================================
    ZEITELLE — PRIVATE WISHLIST
    Luxury editorial design system
@@ -1542,4 +1541,43 @@ main {
 
 .remove-button:hover svg {
     transform: scale(1.12);
+}
+
+/* =========================================================
+   SHARED ACCOUNT LAYOUT OVERRIDES
+   (wishlist now lives inside the common account shell)
+========================================================= */
+
+.wishlist-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.wishlist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.empty-wishlist {
+    margin-top: 10px;
+}
+
+.wishlist-signature {
+    margin-top: 60px;
+}
+
+@media (max-width: 700px) {
+    .wishlist-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .wishlist-grid {
+        grid-template-columns: 1fr;
+    }
 }

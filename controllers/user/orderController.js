@@ -1876,6 +1876,9 @@ export const getPaymentFailurePage = async (req, res) => {
 // USER: MY ORDERS + SEARCH ORDER / PRODUCT
 // ========================================
 
+// Number of orders shown on each page of "My Orders"
+const MY_ORDERS_PER_PAGE = 5;
+
 export const getMyOrders = async (req, res) => {
     try {
         const search = String(req.query.search || "")
@@ -1884,10 +1887,12 @@ export const getMyOrders = async (req, res) => {
 
         // Always restrict results to the logged-in user, and hide orders
         // whose online payment was never completed
-        const filter = {
+        const baseFilter = {
             user: req.userId,
             ...confirmedOrdersFilter
         };
+
+        const filter = { ...baseFilter };
 
         if (search) {
             const escapedSearch = search.replace(
@@ -1911,21 +1916,38 @@ export const getMyOrders = async (req, res) => {
             ];
         }
 
-        const [orders, totalOrders] = await Promise.all([
-            Order.find(filter)
-                .sort({ createdAt: -1 })
-                .lean(),
-
-            Order.countDocuments({
-                user: req.userId,
-                ...confirmedOrdersFilter
-            })
+        // totalOrders    = all of the user's orders (used for the empty state)
+        // filteredCount  = orders matching the current search (used for paging)
+        const [totalOrders, filteredCount] = await Promise.all([
+            Order.countDocuments(baseFilter),
+            Order.countDocuments(filter)
         ]);
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(filteredCount / MY_ORDERS_PER_PAGE)
+        );
+
+        // Clamp the requested page so ?page=999 or ?page=abc never breaks
+        const currentPage = Math.min(
+            totalPages,
+            Math.max(1, parseInt(req.query.page, 10) || 1)
+        );
+
+        const orders = await Order.find(filter)
+            .sort({ createdAt: -1, _id: -1 })
+            .skip((currentPage - 1) * MY_ORDERS_PER_PAGE)
+            .limit(MY_ORDERS_PER_PAGE)
+            .lean();
 
         return res.render("user/myOrders", {
             orders,
             search,
-            totalOrders
+            totalOrders,
+            filteredCount,
+            currentPage,
+            totalPages,
+            ordersPerPage: MY_ORDERS_PER_PAGE
         });
 
     } catch (error) {

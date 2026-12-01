@@ -4,7 +4,10 @@ import Referral from "../../models/referralModel.js";
 import { sendOtpEmail } from "../../services/emailService.js";
 import { generateToken } from "../../utils/jwt.js";
 import { setMessage } from "../../utils/message.js";
-import { ensureReferralCredentials } from "../../services/referralService.js";
+import {
+    ensureReferralCredentials,
+    processSignupReferralReward
+} from "../../services/referralService.js";
 
 
 //signup page
@@ -206,8 +209,6 @@ export const sendOtp = async(req,res)=>{
         } else if (referralToken) {
 
             // Validate referral link token.
-            // An old or invalid link must NEVER block a new customer from
-            // signing up: ignore it and continue without a referral.
             const referrer = await User.findOne({
                 referralToken,
                 isVerified: true,
@@ -221,6 +222,10 @@ export const sendOtp = async(req,res)=>{
                 res.clearCookie("referralToken", { path: "/" });
             }
         }
+
+        console.log(
+            `[REFERRAL] Signup form for ${email}: code typed = "${referralCode || ""}", link cookie = ${referralToken ? "yes" : "no"}, saved method = ${pendingReferralMethod || "NONE"}`
+        );
 
         //Hash pswd
         const hashedPassword = await bcrypt.hash(password, 10)
@@ -264,11 +269,15 @@ export const sendOtp = async(req,res)=>{
         }
 
 
-await sendOtpEmail(email, otp);
+        // Send OTP email. If sending fails, tell the user clearly
+        try {
+            await sendOtpEmail(email, otp);
+        } catch (mailError) {
+            console.error("Signup OTP email could not be sent:", mailError.message);
 
-
-
-
+            setMessage(res, "error", "We could not send the verification email. Please check your email address and try again.")
+            return res.redirect("/signup")
+        }
 
         //Success message
         setMessage(res, "success", "Verification code sent successfully. Please check your email.")
@@ -279,7 +288,14 @@ await sendOtpEmail(email, otp);
 
     }catch(error){
 
-        console.error("Signup OTP error:",error)
+        console.error("Signup OTP error:", error)
+
+        // Duplicate key (for example an old null referralCode index problem)
+        if (error.code === 11000) {
+            console.error("Duplicate key details:", error.keyValue)
+            setMessage(res, "error", "Unable to create your account right now. Please try again.")
+            return res.redirect("/signup")
+        }
 
         setMessage(res, "error", "Unable to send verification code. Please try again.")
         return res.redirect("/signup")
@@ -365,15 +381,6 @@ export const verifySignupOtp = async (req, res) => {
             return res.redirect("/login");
         }
 
-        // DEBUG: Check OTP values
-        console.log("========== OTP VERIFICATION DEBUG ==========");
-        console.log("Submitted Email:", cleanEmail);
-        console.log("Submitted OTP:", cleanOtp);
-        console.log("Database OTP:", user.otp);
-        console.log("OTP Expiry:", user.otpExpiresAt);
-        console.log("Current Time:", new Date());
-        console.log("OTP Match:", user.otp === cleanOtp);
-        console.log("============================================");
 
         // Check OTP match
         if (!user.otp || user.otp !== cleanOtp) {
@@ -401,6 +408,10 @@ export const verifySignupOtp = async (req, res) => {
         // Generate referral code and referral token
         await ensureReferralCredentials(user);
 
+
+        console.log(
+            `[REFERRAL] OTP verified for ${user.email}. Saved referral method: ${user.pendingReferralMethod || "NONE (no code was saved at signup)"}`
+        );
 
         // Create referral record after successful OTP verification
         if (user.pendingReferralMethod) {
@@ -453,6 +464,27 @@ export const verifySignupOtp = async (req, res) => {
 
                     }
                 }
+
+                if (!referrer) {
+                    console.log(
+                        "[REFERRAL] Referrer not found, blocked or not verified. Referral skipped."
+                    );
+                }
+
+                // Pay the signup rewards: credits both wallets right away
+                // (does nothing when REFERRAL_REWARD_TRIGGER=DELIVERY)
+                console.log(
+                    `[REFERRAL] ${user.email} verified. Method: ${user.pendingReferralMethod}`
+                );
+
+                const rewarded = await processSignupReferralReward(user._id);
+
+                console.log(
+                    "[REFERRAL] Result:",
+                    rewarded
+                        ? `status ${rewarded.status}, referrer ${rewarded.referrerRewardStatus}, new user ${rewarded.referredRewardStatus}`
+                        : "nothing paid (no pending referral, or trigger is DELIVERY)"
+                );
 
             } catch (referralError) {
 

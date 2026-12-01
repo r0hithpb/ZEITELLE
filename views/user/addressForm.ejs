@@ -382,7 +382,20 @@
 
         }
 
-    </style>
+    
+        /* PIN code live status */
+        .pincode-status {
+            font-size: 11px;
+            margin-top: 6px;
+            line-height: 1.4;
+            color: #6b665e;
+        }
+
+        .pincode-status.ok {
+            color: #47765b;
+        }
+
+</style>
 
 </head>
 
@@ -711,6 +724,8 @@
 
                         <p class="validation-error" id="pincodeError"></p>
 
+                        <p class="pincode-status" id="pincodeStatus"></p>
+
                     </div>
 
 
@@ -829,7 +844,7 @@
 
         addressForm.addEventListener(
             "submit",
-            function (event) {
+            async function (event) {
 
                 event.preventDefault();
 
@@ -1172,6 +1187,58 @@
 
 
                 /* =====================================
+                   PINCODE MUST EXIST (India Post API)
+                ===================================== */
+
+                const submitButton =
+                    addressForm.querySelector('button[type="submit"]');
+
+                if (submitButton) submitButton.disabled = true;
+
+                setPincodeStatus("Checking PIN code...");
+
+                const check = await verifyPincode(pincode);
+
+                if (submitButton) submitButton.disabled = false;
+
+                if (!check.valid) {
+
+                    setPincodeStatus("");
+
+                    showFieldError(
+                        "pincode",
+                        "pincodeError",
+                        check.message
+                    );
+
+                    document
+                        .getElementById("pincode")
+                        .focus();
+
+                    return;
+                }
+
+
+                if (check.state && check.state !== state) {
+
+                    setPincodeStatus("");
+
+                    showFieldError(
+                        "pincode",
+                        "pincodeError",
+                        "PIN code " + pincode + " belongs to " +
+                        check.state + ". Please select the correct state."
+                    );
+
+                    document
+                        .getElementById("pincode")
+                        .focus();
+
+                    return;
+                }
+
+
+                /* =====================================
                    ALL VALID
                 ===================================== */
 
@@ -1212,6 +1279,146 @@
 
         });
 
+    });
+
+
+
+    /* =========================================
+       LIVE PIN CODE CHECK (India Post API,
+       called through our own server)
+    ========================================= */
+
+    const pincodeInput = document.getElementById("pincode");
+    const pincodeStatus = document.getElementById("pincodeStatus");
+    const stateSelect = document.getElementById("state");
+    const cityInput = document.getElementById("city");
+
+    const pincodeCache = {};
+    let pincodeTimer = null;
+
+
+    function setPincodeStatus(message, type) {
+
+        pincodeStatus.textContent = message || "";
+
+        pincodeStatus.classList.toggle("ok", type === "ok");
+    }
+
+
+    // Returns { valid, state, district, message }
+    async function verifyPincode(pin) {
+
+        if (pincodeCache[pin]) {
+            return pincodeCache[pin];
+        }
+
+        try {
+
+            const response = await fetch(
+                "/api/pincode/" + encodeURIComponent(pin),
+                { headers: { Accept: "application/json" } }
+            );
+
+            const data = await response.json();
+
+            // PIN service is down: do not accept the address
+            if (data.unavailable) {
+                return {
+                    valid: false,
+                    message: data.message ||
+                        "Unable to verify the PIN code right now. Please try again."
+                };
+            }
+
+            const result = data.valid
+                ? {
+                    valid: true,
+                    state: data.state,
+                    district: data.district
+                }
+                : {
+                    valid: false,
+                    message: data.message ||
+                        "This PIN code does not exist. Please enter a valid Indian PIN code."
+                };
+
+            pincodeCache[pin] = result;
+
+            return result;
+
+        } catch (error) {
+
+            return {
+                valid: false,
+                message: "Unable to verify the PIN code right now. Please check your connection and try again."
+            };
+        }
+    }
+
+
+    pincodeInput.addEventListener("input", function () {
+
+        // Digits only
+        pincodeInput.value = pincodeInput.value.replace(/\D/g, "");
+
+        const pin = pincodeInput.value;
+
+        clearTimeout(pincodeTimer);
+        setPincodeStatus("");
+
+        if (pin.length !== 6) return;
+
+        if (pin.charAt(0) === "0") {
+
+            showFieldError(
+                "pincode",
+                "pincodeError",
+                "Invalid Indian PIN code. The first digit cannot be 0."
+            );
+
+            return;
+        }
+
+        setPincodeStatus("Checking PIN code...");
+
+        pincodeTimer = setTimeout(async function () {
+
+            const result = await verifyPincode(pin);
+
+            // User changed the PIN while we were checking
+            if (pincodeInput.value !== pin) return;
+
+            if (!result.valid) {
+
+                setPincodeStatus("");
+
+                showFieldError(
+                    "pincode",
+                    "pincodeError",
+                    result.message
+                );
+
+                return;
+            }
+
+            setPincodeStatus(
+                "✓ Valid PIN code - " + result.district + ", " + result.state,
+                "ok"
+            );
+
+            // Auto-select the matching state
+            if (result.state) {
+                stateSelect.value = result.state;
+                clearFieldError("state", "stateError");
+            }
+
+            // Auto-fill city only when it is still empty
+            if (!cityInput.value.trim() && result.district) {
+                cityInput.value = result.district;
+                clearFieldError("city", "cityError");
+            }
+
+        }, 300);
     });
 
 </script>

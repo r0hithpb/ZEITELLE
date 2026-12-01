@@ -1,43 +1,125 @@
-<aside class="account-sidebar">
+<%# SHARED ACCOUNT SIDEBAR + LOGOUT MODAL. Include with: include('accountSidebar', { active: 'orders' }). Keys: overview, orders, wishlist, addresses, wallet, referrals, settings -%>
+<%
+    const acctActive = (typeof active !== "undefined" && active) ? active : "";
+    const acctLinks = [
+        { key: "overview",  label: "Account Overview", href: "/profile" },
+        { key: "orders",    label: "My Orders",        href: "/orders/my-orders" },
+        { key: "wishlist",  label: "My Wishlist",      href: "/wishlist" },
+        { key: "addresses", label: "Addresses",        href: "/profile#addresses" },
+        { key: "wallet",    label: "Wallet",           href: "/wallet" },
+        { key: "referrals", label: "Refer & Earn",     href: "/referrals" },
+        { key: "settings",  label: "Account Settings", href: "/profile/edit" }
+    ];
+%>
 
-    <div class="sidebar-title">
-        MY ACCOUNT
-    </div>
+<aside class="acct-sidebar">
 
-    <nav class="sidebar-nav">
+    <div class="acct-sidebar-title">My Account</div>
 
-        <a href="/profile" class="sidebar-link">
-            <span>Account Overview</span>
-        </a>
+    <ul class="acct-sidebar-menu">
 
-        <a href="/orders" class="sidebar-link">
-            <span>My Orders</span>
-        </a>
+        <% acctLinks.forEach(function (link) { %>
+            <li>
+                <a
+                    href="<%= link.href %>"
+                    data-acct-key="<%= link.key %>"
+                    class="<%= acctActive === link.key ? 'active' : '' %>"
+                    <% if (acctActive === link.key) { %>aria-current="page"<% } %>
+                >
+                    <%= link.label %>
+                </a>
+            </li>
+        <% }); %>
 
-        <a href="/wishlist" class="sidebar-link">
-            <span>Wishlist</span>
-        </a>
+        <li>
+            <a href="/logout" class="acct-logout-link" onclick="openAcctLogoutModal(event)">
+                Logout
+            </a>
+        </li>
 
-        <a href="/profile#addresses" class="sidebar-link">
-            <span>Addresses</span>
-        </a>
-
-        <a href="/wallet" class="sidebar-link">
-            <span>Wallet</span>
-        </a>
-
-        <a href="/coupons" class="sidebar-link">
-            <span>My Coupons</span>
-        </a>
-
-        <a href="/profile/edit" class="sidebar-link">
-            <span>Account Settings</span>
-        </a>
-
-        <a href="/logout" class="sidebar-link logout-link">
-            <span>Logout</span>
-        </a>
-
-    </nav>
+    </ul>
 
 </aside>
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div id="acctLogoutModal" class="acct-modal" aria-hidden="true">
+
+    <div class="acct-modal-content" role="dialog" aria-modal="true" aria-labelledby="acctLogoutTitle">
+
+        <button type="button" class="acct-modal-close" onclick="closeAcctLogoutModal()" aria-label="Close">
+            &times;
+        </button>
+
+        <div class="acct-modal-icon">↪</div>
+
+        <h2 id="acctLogoutTitle">Logout?</h2>
+
+        <p>Are you sure you want to logout from your ZEITELLE account?</p>
+
+        <div class="acct-modal-actions">
+            <button type="button" class="acct-btn-cancel" onclick="closeAcctLogoutModal()">
+                Cancel
+            </button>
+
+            <a href="/logout" class="acct-btn-confirm">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    (function () {
+
+        var modal = document.getElementById("acctLogoutModal");
+
+        window.openAcctLogoutModal = function (event) {
+            if (event) { event.preventDefault(); }
+            if (modal) {
+                modal.classList.add("active");
+                modal.setAttribute("aria-hidden", "false");
+            }
+        };
+
+        window.closeAcctLogoutModal = function () {
+            if (modal) {
+                modal.classList.remove("active");
+                modal.setAttribute("aria-hidden", "true");
+            }
+        };
+
+        if (modal) {
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) { window.closeAcctLogoutModal(); }
+            });
+        }
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") { window.closeAcctLogoutModal(); }
+        });
+
+        // Highlight "Addresses" when the profile page is opened with #addresses
+        function syncAddressesLink() {
+            var overview  = document.querySelector('.acct-sidebar-menu [data-acct-key="overview"]');
+            var addresses = document.querySelector('.acct-sidebar-menu [data-acct-key="addresses"]');
+
+            if (!overview || !addresses) { return; }
+
+            if (overview.classList.contains("active") && window.location.hash === "#addresses") {
+                overview.classList.remove("active");
+                addresses.classList.add("active");
+            } else if (addresses.classList.contains("active") && window.location.hash !== "#addresses"
+                       && overview.dataset.acctWasActive === "1") {
+                addresses.classList.remove("active");
+                overview.classList.add("active");
+            }
+        }
+
+        var ov = document.querySelector('.acct-sidebar-menu [data-acct-key="overview"]');
+        if (ov && ov.classList.contains("active")) { ov.dataset.acctWasActive = "1"; }
+
+        syncAddressesLink();
+        window.addEventListener("hashchange", syncAddressesLink);
+
+    })();
+</script>

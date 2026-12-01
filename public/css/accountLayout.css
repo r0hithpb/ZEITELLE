@@ -1,0 +1,436 @@
+
+:root {
+    --acct-bg: #faf9f6;
+    --acct-ink: #302b26;
+    --acct-muted: #817a71;
+    --acct-gold: #9b7440;
+    --acct-gold-dark: #8b683b;
+    --acct-logo: #806400;
+    --acct-sidebar-bg: #f1eee7;
+    --acct-border: #e4ded4;
+    --acct-header-height: 82px;
+}
+
+/* ---------- Page base ---------- */
+
+body.acct-body {
+    margin: 0;
+    padding: 0;
+    background: var(--acct-bg);
+    color: var(--acct-ink);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.acct-header,
+.acct-header *,
+.acct-page,
+.acct-sidebar,
+.acct-sidebar *,
+.acct-modal,
+.acct-modal * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.acct-header {
+    height: var(--acct-header-height);
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e7e2d9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 55px;
+    position: relative;
+    z-index: 20;
+}
+
+.acct-logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 7px;
+    color: var(--acct-logo);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.acct-nav {
+    display: flex;
+    gap: 42px;
+    margin-left: 100px;
+}
+
+.acct-nav a {
+    color: #4d4841;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.acct-nav a:hover {
+    color: #a27b43;
+}
+
+.acct-header-icons {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.acct-header-icons a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: #332f2a;
+    font-size: 20px;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.acct-header-icons a:hover {
+    color: #a27b43;
+}
+
+.acct-cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--acct-gold-dark);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+}
+
+
+/* =========================================
+   PAGE SHELL
+========================================= */
+
+.acct-page {
+    display: flex;
+    align-items: stretch;
+    min-height: calc(100vh - var(--acct-header-height));
+    width: 100%;
+}
+
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.acct-sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: var(--acct-sidebar-bg);
+    border-right: 1px solid var(--acct-border);
+    padding: 55px 30px;
+}
+
+.acct-sidebar-title {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 38px;
+    color: var(--acct-ink);
+}
+
+.acct-sidebar-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.acct-sidebar-menu li {
+    margin: 0 0 24px;
+    padding: 0;
+}
+
+.acct-sidebar-menu a {
+    color: #69635c;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.acct-sidebar-menu a:hover {
+    color: var(--acct-gold);
+}
+
+.acct-sidebar-menu a.active {
+    color: var(--acct-gold);
+    font-weight: 600;
+}
+
+.acct-sidebar-menu a.acct-logout-link,
+.acct-sidebar-menu a.acct-logout-link:hover {
+    color: #9b4d45;
+}
+
+
+/* =========================================
+   MAIN CONTENT AREA
+   (beats each page's own .main-content / .content rules)
+========================================= */
+
+.acct-page > .acct-main {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    max-width: 1180px;
+    margin: 0;
+    padding: 60px 65px 70px;
+}
+
+
+/* =========================================
+   SHARED PAGE HEADING (used by wishlist & referrals)
+========================================= */
+
+.acct-heading {
+    margin-bottom: 40px;
+}
+
+.acct-eyebrow {
+    color: #a08050;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.acct-title {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin: 0 0 12px;
+    color: var(--acct-ink);
+}
+
+.acct-subtitle {
+    color: var(--acct-muted);
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   LOGOUT CONFIRMATION MODAL
+========================================= */
+
+.acct-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 27, 23, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.acct-modal.active {
+    display: flex;
+}
+
+.acct-modal-content {
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    padding: 42px 35px 35px;
+    background: #ffffff;
+    border: 1px solid #e4ded5;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    text-align: center;
+    animation: acctModalIn 0.25s ease;
+}
+
+@keyframes acctModalIn {
+    from { opacity: 0; transform: translateY(-15px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.acct-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: transparent;
+    color: var(--acct-muted);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.acct-modal-close:hover {
+    color: var(--acct-ink);
+}
+
+.acct-modal-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: var(--acct-sidebar-bg);
+    color: var(--acct-gold-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.acct-modal-content h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    color: var(--acct-ink);
+    margin: 0 0 12px;
+}
+
+.acct-modal-content p {
+    max-width: 320px;
+    margin: 0 auto 28px;
+    color: var(--acct-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.acct-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.acct-btn-cancel,
+.acct-btn-confirm {
+    min-width: 115px;
+    padding: 11px 20px;
+    font-family: inherit;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+.acct-btn-cancel {
+    background: #ffffff;
+    border: 1px solid #d8d0c4;
+    color: #5e5850;
+    cursor: pointer;
+}
+
+.acct-btn-cancel:hover {
+    background: #f5f2ed;
+    border-color: #b59668;
+}
+
+.acct-btn-confirm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--acct-gold-dark);
+    border: 1px solid var(--acct-gold-dark);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.acct-btn-confirm:hover {
+    background: #6f522f;
+    border-color: #6f522f;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .acct-header {
+        padding: 0 25px;
+    }
+
+    .acct-nav {
+        display: none;
+    }
+
+    .acct-page {
+        flex-direction: column;
+    }
+
+    .acct-sidebar {
+        width: 100%;
+        padding: 25px;
+        border-right: none;
+        border-bottom: 1px solid var(--acct-border);
+    }
+
+    .acct-sidebar-title {
+        margin-bottom: 20px;
+    }
+
+    .acct-sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 22px;
+    }
+
+    .acct-sidebar-menu li {
+        margin: 0;
+    }
+
+    .acct-page > .acct-main {
+        max-width: 100%;
+        padding: 38px 25px 50px;
+    }
+
+    .acct-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    :root {
+        --acct-header-height: 70px;
+    }
+
+    .acct-header {
+        padding: 0 18px;
+    }
+
+    .acct-logo {
+        font-size: 19px;
+        letter-spacing: 4px;
+    }
+
+    .acct-header-icons {
+        gap: 14px;
+    }
+
+    .acct-page > .acct-main {
+        padding: 30px 15px 45px;
+    }
+
+    .acct-title {
+        font-size: 28px;
+    }
+
+    .acct-modal-content {
+        width: 100%;
+        padding: 36px 22px 28px;
+    }
+}

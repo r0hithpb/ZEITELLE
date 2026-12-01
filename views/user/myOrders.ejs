@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,9 +7,10 @@
     <title>My Orders | ZEITELLE</title>
 
     <link rel="stylesheet" href="/css/myOrders.css">
+    <link rel="stylesheet" href="/css/accountLayout.css">
 </head>
 
-<body>
+<body class="acct-body">
 
 
     <%
@@ -40,42 +40,42 @@
 
         return labels[status] || "Not Requested";
     };
-    
+
+    // ---------- PAGINATION HELPERS ----------
+    const pageQuery = search
+        ? "search=" + encodeURIComponent(search) + "&"
+        : "";
+
+    const pageUrl = (p) => "/orders/my-orders?" + pageQuery + "page=" + p;
+
+    // Builds e.g. [1, "…", 4, 5, 6, "…", 12]
+    const buildPageList = (current, total) => {
+        const list = [];
+        for (let p = 1; p <= total; p++) {
+            if (p === 1 || p === total || Math.abs(p - current) <= 1) {
+                list.push(p);
+            } else if (list[list.length - 1] !== "…") {
+                list.push("…");
+            }
+        }
+        return list;
+    };
+
+    const showingFrom = filteredCount > 0
+        ? (currentPage - 1) * ordersPerPage + 1
+        : 0;
+    const showingTo = Math.min(currentPage * ordersPerPage, filteredCount);
+
 %>
 
 
-<header class="header">
-    <a href="/" class="logo">ZEITELLE</a>
+<%- include('accountHeader') %>
 
-    <nav class="nav">
-        <a href="/">COLLECTIONS</a>
-        <a href="/">HERITAGE</a>
-        <a href="/">BOUTIQUE</a>
-    </nav>
+<div class="acct-page">
 
-    <div class="header-icons">
-        <a href="/wishlist">♡</a>
-        <a href="/profile">♙</a>
-        <a href="/cart">🛍</a>
-    </div>
-</header>
+    <%- include('accountSidebar', { active: 'orders' }) %>
 
-<div class="page">
-
-    <aside class="sidebar">
-        <h2>My Account</h2>
-
-        <ul>
-            <li><a href="/profile">Account Overview</a></li>
-            <li><a href="/orders/my-orders" class="active">My Orders</a></li>
-            <li><a href="/wishlist">My Wishlist</a></li>
-            <li><a href="/profile#addresses">Addresses</a></li>
-            <li><a href="/profile/edit">Account Settings</a></li>
-            <li><a href="/logout" class="logout">Logout</a></li>
-        </ul>
-    </aside>
-
-    <main class="main-content">
+    <main class="acct-main main-content">
 
         <div class="page-heading">
             <p class="eyebrow">YOUR ZEITELLE ACCOUNT</p>
@@ -258,6 +258,53 @@
                 <% }) %>
 
             </div>
+
+
+            <!-- PAGINATION -->
+
+            <% if (totalPages > 1) { %>
+
+                <nav class="orders-pagination" aria-label="Orders pagination">
+
+                    <p class="pagination-summary">
+                        Showing <%= showingFrom %>–<%= showingTo %> of <%= filteredCount %> orders
+                    </p>
+
+                    <div class="pagination-links">
+
+                        <% if (currentPage > 1) { %>
+                            <a href="<%= pageUrl(currentPage - 1) %>" class="page-arrow" rel="prev">
+                                ← PREV
+                            </a>
+                        <% } else { %>
+                            <span class="page-arrow disabled">← PREV</span>
+                        <% } %>
+
+                        <% buildPageList(currentPage, totalPages).forEach(p => { %>
+
+                            <% if (p === "…") { %>
+                                <span class="page-dots">…</span>
+                            <% } else if (p === currentPage) { %>
+                                <span class="page-number current" aria-current="page"><%= p %></span>
+                            <% } else { %>
+                                <a href="<%= pageUrl(p) %>" class="page-number"><%= p %></a>
+                            <% } %>
+
+                        <% }) %>
+
+                        <% if (currentPage < totalPages) { %>
+                            <a href="<%= pageUrl(currentPage + 1) %>" class="page-arrow" rel="next">
+                                NEXT →
+                            </a>
+                        <% } else { %>
+                            <span class="page-arrow disabled">NEXT →</span>
+                        <% } %>
+
+                    </div>
+
+                </nav>
+
+            <% } %>
 
         <% } else if (search && totalOrders > 0) { %>
 

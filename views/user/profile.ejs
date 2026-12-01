@@ -1440,185 +1440,29 @@
 
     </style>
 
+    <link rel="stylesheet" href="/css/accountLayout.css">
 </head>
 
 
-<body>
+<body class="acct-body">
 
 
     <!-- =========================================
          HEADER
     ========================================= -->
 
-    <header class="header">
+    <%- include('accountHeader') %>
 
-        <a href="/" class="logo">
-            ZEITELLE
-        </a>
+<div class="acct-page">
 
-
-        <nav class="nav">
-
-            <a href="/">
-                COLLECTIONS
-            </a>
-
-            <a href="/">
-                HERITAGE
-            </a>
-
-            <a href="/">
-                BOUTIQUE
-            </a>
-
-        </nav>
-
-
-        <div class="header-icons">
-
-            <a href="/" title="Search">
-                ⌕
-            </a>
-
-            <a href="/wishlist" title="Wishlist">
-                ♡
-            </a>
-
-            <a href="/profile" title="Profile">
-                ♙
-            </a>
-
-<a href="/cart" class="header-icon">
-
-    <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.5"
-    >
-
-        <path d="M5 8h14l-1 13H6L5 8z"></path>
-
-        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
-
-    </svg>
-
-</a>
-
-        </div>
-
-    </header>
-
-
-
-    <!-- =========================================
-         PAGE
-    ========================================= -->
-
-    <div class="page">
-
-
-        <!-- =====================================
-             SIDEBAR
-        ===================================== -->
-
-        <aside class="sidebar">
-
-            <div class="sidebar-title">
-                My Account
-            </div>
-
-
-            <ul class="sidebar-menu">
-
-
-                <li>
-
-                    <a
-                        href="/profile"
-                        class="active"
-                    >
-                        Account Overview
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="/orders/my-orders">
-                        My Orders
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="/wishlist">
-                        My Wishlist
-                    </a>
-
-                </li>
-
-
-                <li>
-                    <a href="/profile#addresses">
-                        Addresses
-                    </a>
-                </li>
-
-
-                <li>
-
-                    <a href="/wallet">
-                        Wallet
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="/coupons">
-                        My Coupons
-                    </a>
-
-                </li>
-
-
-                <li>
-
-                    <a href="/profile/edit">
-                        Account Settings
-                    </a>
-
-                </li>
-
-
-                <li>
-                    <a
-                        href="/logout"
-                        onclick="openLogoutModal(event)"
-                        class="logout-link"
-                    >
-                        Logout
-                    </a>
-                </li>
-
-
-            </ul>
-
-        </aside>
+    <%- include('accountSidebar', { active: 'overview' }) %>
 
 
         <!-- =================================
              MAIN CONTENT
         ================================= -->
 
-        <main class="main-content">
+        <main class="acct-main main-content">
 
 
             <!-- =================================
@@ -2128,71 +1972,6 @@
 
         </main>
 
-
-    </div>
-
-
-
-    <!-- =========================================
-         LOGOUT CONFIRMATION MODAL
-    ========================================= -->
-
-    <div
-        id="logoutModal"
-        class="logout-modal"
-    >
-
-        <div class="logout-modal-content">
-
-
-            <button
-                type="button"
-                class="logout-close"
-                onclick="closeLogoutModal()"
-            >
-                &times;
-            </button>
-
-
-            <div class="logout-icon">
-                ↪
-            </div>
-
-
-            <h2>
-                Logout?
-            </h2>
-
-
-            <p>
-                Are you sure you want to logout from your ZEITELLE account?
-            </p>
-
-
-            <div class="logout-actions">
-
-
-                <button
-                    type="button"
-                    class="cancel-btn"
-                    onclick="closeLogoutModal()"
-                >
-                    Cancel
-                </button>
-
-
-                <a
-                    href="/logout"
-                    class="confirm-logout-btn"
-                >
-                    Logout
-                </a>
-
-
-            </div>
-
-
-        </div>
 
     </div>
 

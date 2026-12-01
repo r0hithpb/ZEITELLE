@@ -17,7 +17,8 @@ import {
     setDefaultAddress,
     getChangePasswordPage,
     changePassword,
-    uploadProfileImage
+    uploadProfileImage,
+    checkPincode
 } from "../../controllers/user/userController.js";
 
 
@@ -47,6 +48,9 @@ router.get("/products/:id", getProductDetails)
 
 //Display Profile
 router.get("/profile",authMiddleware,getProfilePage)
+
+// PIN code check (used by the address form)
+router.get("/api/pincode/:pincode", authMiddleware, checkPincode)
 
 
 //Wallet

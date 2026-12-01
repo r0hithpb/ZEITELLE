@@ -1363,3 +1363,825 @@ footer {
 .product-name-link:focus {
     text-decoration: none;
 }
+
+
+
+
+
+/* =========================================
+   ZEITELLE — LUXURY PRODUCT HERO SHOWCASE
+========================================= */
+
+.hero-showcase {
+    min-height: 650px;
+    padding: 115px 8% 65px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 35px;
+    overflow: hidden;
+    position: relative;
+    background: #f8f6f3;
+}
+
+.hero-showcase-content {
+    position: relative;
+    z-index: 2;
+    max-width: 490px;
+}
+
+.hero-kicker {
+    color: #8a6b08;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.hero-showcase-content h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(48px, 5.5vw, 76px);
+    line-height: 1.12;
+    font-weight: 400;
+    color: #211f1d;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero-showcase-content h1 em {
+    color: #927515;
+    font-weight: 400;
+}
+
+.hero-intro {
+    max-width: 400px;
+    color: #77716a;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+}
+
+.hero-explore-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 17px 23px;
+    background: #211f1d;
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: .3s ease;
+}
+
+.hero-explore-button:hover {
+    background: #8a6b08;
+}
+
+.hero-explore-button span {
+    font-size: 17px;
+}
+
+
+/* SLIDER CONTROLS */
+
+.hero-slider-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 48px;
+}
+
+.hero-slider-controls > button {
+    border: 1px solid #d9d2c5;
+    background: transparent;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: #292521;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.hero-slider-controls > button:hover {
+    background: #211f1d;
+    color: white;
+}
+
+.hero-slider-indicators {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+}
+
+.hero-indicator {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #d4cec2;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero-indicator.active {
+    width: 28px;
+    border-radius: 10px;
+    background: #8a6b08;
+}
+
+.hero-slide-counter {
+    margin-top: 17px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #8a6b08;
+}
+
+.counter-divider {
+    color: #bdb5a7;
+    padding: 0 5px;
+}
+
+
+/* PRODUCT IMAGE STAGE */
+
+.hero-showcase-visual {
+    position: relative;
+    min-width: 0;
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-gold-circle {
+    position: absolute;
+    width: min(36vw, 440px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(138, 107, 8, .2);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(222, 211, 183, .3),
+        rgba(248, 246, 243, 0) 70%
+    );
+}
+
+.hero-gold-circle::before {
+    content: "";
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(138, 107, 8, .13);
+    border-radius: 50%;
+}
+
+.hero-image-stage {
+    width: 100%;
+    height: 470px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-product-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(55px) scale(.94);
+    transition:
+        opacity .8s ease,
+        transform .8s ease,
+        visibility .8s;
+}
+
+.hero-product-slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) scale(1);
+}
+
+.hero-product-image-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 600px;
+    object-fit: contain;
+    filter: drop-shadow(0 25px 25px rgba(35, 30, 20, .13));
+    transition: transform 1s ease;
+}
+
+.hero-product-slide.active .hero-product-image {
+    transform: scale(1.04);
+}
+
+.hero-no-image {
+    font-family: "Playfair Display", serif;
+    font-size: 35px;
+    color: #b5a985;
+    letter-spacing: 8px;
+}
+
+
+/* PRODUCT CAPTION */
+
+.hero-product-caption {
+    position: absolute;
+    bottom: -5px;
+    right: 0;
+    z-index: 3;
+    width: 290px;
+    min-height: 135px;
+    background: #fff;
+    padding: 19px 22px;
+    box-shadow: 0 10px 35px rgba(30, 25, 15, .08);
+}
+
+.hero-caption-slide {
+    display: none;
+    animation: heroCaptionIn .5s ease both;
+}
+
+.hero-caption-slide.active {
+    display: block;
+}
+
+.hero-caption-category {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #8a6b08;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.hero-caption-slide h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: #211f1d;
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.hero-caption-price {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b5300;
+    margin-bottom: 12px;
+}
+
+.hero-caption-slide a {
+    color: #211f1d;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+
+.hero-caption-slide a:hover {
+    color: #8a6b08;
+}
+
+@keyframes heroCaptionIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .hero-showcase {
+        grid-template-columns: 1fr 1fr;
+        padding-left: 5%;
+        padding-right: 5%;
+        min-height: 570px;
+    }
+
+    .hero-showcase-content h1 {
+        font-size: 52px;
+    }
+
+    .hero-showcase-visual {
+        min-height: 390px;
+    }
+
+    .hero-image-stage {
+        height: 390px;
+    }
+
+    .hero-product-caption {
+        width: 245px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .hero-showcase {
+        grid-template-columns: 1fr;
+        padding: 65px 6% 45px;
+        gap: 15px;
+    }
+
+    .hero-showcase-content {
+        max-width: 100%;
+    }
+
+    .hero-kicker {
+        font-size: 8px;
+        margin-bottom: 16px;
+    }
+
+    .hero-showcase-content h1 {
+        font-size: 47px;
+        margin-bottom: 15px;
+    }
+
+    .hero-intro {
+        font-size: 12px;
+        margin-bottom: 20px;
+    }
+
+    .hero-explore-button {
+        padding: 14px 18px;
+        font-size: 9px;
+    }
+
+    .hero-slider-controls {
+        margin-top: 25px;
+    }
+
+    .hero-slide-counter {
+        margin-top: 10px;
+    }
+
+    .hero-showcase-visual {
+        min-height: 340px;
+        margin-top: 5px;
+    }
+
+    .hero-image-stage {
+        height: 340px;
+    }
+
+    .hero-gold-circle {
+        width: 290px;
+    }
+
+    .hero-product-caption {
+        width: 230px;
+        min-height: 115px;
+        bottom: -10px;
+        right: 0;
+        padding: 13px 16px;
+    }
+
+    .hero-caption-slide h2 {
+        font-size: 16px;
+    }
+
+    .hero-caption-price {
+        font-size: 12px;
+    }
+
+}
+
+
+
+
+/* =========================================
+   ZEITELLE — THE ZENITH OF COLLECTION
+========================================= */
+
+.zenith-section {
+    width: 100%;
+    padding: 100px 5% 115px;
+    background: #faf8f7;
+    overflow: hidden;
+}
+
+
+/* SECTION HEADING */
+
+.zenith-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 85px;
+}
+
+.zenith-eyebrow {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #8a6b08;
+    margin-bottom: 18px;
+}
+
+.zenith-heading h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(38px, 4.5vw, 62px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    color: #211f1d;
+    margin: 0 0 20px;
+}
+
+.zenith-subtitle {
+    max-width: 650px;
+    margin: 0 auto;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #777064;
+}
+
+.zenith-heading-line {
+    width: 65px;
+    height: 2px;
+    background: #8a6b08;
+    margin: 27px auto 0;
+}
+
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.zenith-featured-layout {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 5%;
+}
+
+
+/* LEFT PRODUCT VISUAL */
+
+.zenith-product-visual {
+    position: relative;
+    min-width: 0;
+    height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zenith-image-background {
+    position: absolute;
+    width: 82%;
+    height: 85%;
+    background: #eee9e1;
+    top: 7%;
+    left: 9%;
+}
+
+.zenith-image-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #f0ece7;
+    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zenith-product-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    padding: 25px;
+    transition: transform .9s ease;
+}
+
+.zenith-product-visual:hover .zenith-product-image {
+    transform: scale(1.045);
+}
+
+.zenith-image-placeholder {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 40px;
+    letter-spacing: 8px;
+    color: #b2a582;
+}
+
+
+/* IMAGE CAPTION */
+
+.zenith-image-caption {
+    position: absolute;
+    bottom: -17px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #81776a;
+}
+
+
+/* RIGHT PRODUCT INFORMATION */
+
+.zenith-product-information {
+    padding: 15px 0;
+    max-width: 580px;
+}
+
+.zenith-product-label {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #8a6b08;
+    margin-bottom: 28px;
+}
+
+.zenith-label-line {
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: #8a6b08;
+}
+
+
+.zenith-product-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(38px, 4vw, 59px);
+    line-height: 1.12;
+    font-weight: 400;
+    letter-spacing: -1.3px;
+    color: #211f1d;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+.zenith-product-divider {
+    width: 55px;
+    height: 2px;
+    background: #8a6b08;
+    margin: 28px 0;
+}
+
+
+.zenith-product-description {
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #70685d;
+    margin: 0 0 35px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+
+/* PRICE */
+
+.zenith-product-price-block {
+    margin-bottom: 18px;
+}
+
+.zenith-price-label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8c8172;
+    margin-bottom: 9px;
+}
+
+.zenith-product-price {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 27px;
+    color: #755b0a;
+    margin: 0;
+}
+
+
+/* STOCK */
+
+.zenith-stock-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #827b6e;
+    margin-bottom: 32px;
+}
+
+.zenith-stock-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #758a56;
+}
+
+
+/* CTA BUTTON */
+
+.zenith-product-button {
+    width: 100%;
+    min-height: 65px;
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background: #211f1d;
+    color: #fff;
+    text-decoration: none;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    transition: background .3s ease;
+}
+
+.zenith-product-button:hover {
+    background: #8a6b08;
+    color: #fff;
+}
+
+.zenith-product-button span {
+    font-size: 18px;
+}
+
+
+.zenith-bottom-note {
+    font-family: "DM Sans", sans-serif;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #aaa092;
+    margin: 24px 0 0;
+    text-align: center;
+}
+
+
+/* EMPTY STATE */
+
+.zenith-empty-state {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 65px 25px;
+    text-align: center;
+    background: #f1ede7;
+}
+
+.zenith-empty-state h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 35px;
+    font-weight: 400;
+    margin: 0 0 15px;
+}
+
+.zenith-empty-state p {
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777064;
+    margin-bottom: 25px;
+}
+
+.zenith-empty-state .zenith-product-button {
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+
+/* TABLET */
+
+@media (max-width: 950px) {
+
+    .zenith-section {
+        padding: 80px 5%;
+    }
+
+    .zenith-heading {
+        margin-bottom: 60px;
+    }
+
+    .zenith-featured-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 5%;
+    }
+
+    .zenith-product-visual {
+        height: 380px;
+    }
+
+    .zenith-product-name {
+        font-size: 39px;
+    }
+
+    .zenith-product-description {
+        font-size: 13px;
+    }
+
+    .zenith-product-button {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .zenith-section {
+        padding: 65px 6% 80px;
+    }
+
+    .zenith-heading {
+        margin-bottom: 40px;
+    }
+
+    .zenith-heading h2 {
+        font-size: 39px;
+    }
+
+    .zenith-subtitle {
+        font-size: 12px;
+    }
+
+    .zenith-featured-layout {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .zenith-product-visual {
+        height: 330px;
+    }
+
+    .zenith-product-image {
+        padding: 15px;
+    }
+
+    .zenith-product-information {
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .zenith-product-label {
+        margin-bottom: 20px;
+    }
+
+    .zenith-product-name {
+        font-size: 42px;
+    }
+
+    .zenith-product-description {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .zenith-product-price {
+        font-size: 25px;
+    }
+
+    .zenith-product-button {
+        min-height: 58px;
+        font-size: 9px;
+    }
+
+}

@@ -7,6 +7,7 @@ import "./config/passport.js"
 import authRoutes from "./routes/user/authRoutes.js"
 import referralRoutes from "./routes/user/referralRoutes.js";
 import userRoutes from "./routes/user/userRoutes.js"
+import infoRoutes from "./routes/user/infoRoutes.js";
 import adminAuthRoutes from "./routes/admin/adminAuthRoutes.js"
 import adminUserRoutes from "./routes/admin/adminUserRoutes.js"
 import adminDashboardRoutes from "./routes/admin/adminDashboardRoutes.js"
@@ -57,6 +58,7 @@ app.get("/", authMiddleware, getHomePage)
 app.use("/", referralRoutes);
 app.use("/", authRoutes)
 app.use("/", userRoutes)
+app.use("/", infoRoutes)
 app.use("/cart", cartRoutes)
 app.use("/wishlist", wishlistRoutes)
 

@@ -1,0 +1,131 @@
+/* =====================================================
+   ZEITELLE – CONTACT PAGE
+===================================================== */
+
+.contact-layout {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 60px 5% 90px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* ---------- DETAILS ---------- */
+
+.contact-details { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-card {
+    background: #fff;
+    border: 1px solid #ece8e4;
+    border-left: 3px solid #806400;
+    padding: 20px 22px;
+}
+
+.contact-card h3 {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: #947613;
+    margin-bottom: 8px;
+}
+
+.contact-card p { font-size: 14px; color: #4a443f; }
+.contact-card a { text-decoration: none; }
+.contact-card a:hover { text-decoration: underline; }
+
+.contact-card-note { background: #faf8f6; }
+
+/* ---------- FORM ---------- */
+
+.contact-form-wrap {
+    background: #fff;
+    border: 1px solid #ece8e4;
+    padding: 40px;
+}
+
+.contact-form-wrap h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.contact-form-sub { color: #756e67; font-size: 14px; margin-bottom: 26px; }
+
+.contact-alert {
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    border-left: 3px solid;
+}
+
+.contact-alert-success { background: #eef7ee; border-color: #3c8d40; color: #2a6a2d; }
+.contact-alert-error { background: #fdeeee; border-color: #c0392b; color: #8e2a20; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #756e67;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd6cf;
+    background: #faf8f6;
+    font-family: inherit;
+    font-size: 14px;
+    color: #292521;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.form-group textarea { resize: vertical; min-height: 140px; }
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #806400;
+    background: #fff;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    height: 0;
+    overflow: hidden;
+}
+
+.contact-submit {
+    background: #242220;
+    color: #fff;
+    border: none;
+    padding: 16px 34px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.contact-submit:hover { background: #806400; }
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+    .contact-layout { grid-template-columns: 1fr; padding-top: 40px; }
+}
+
+@media (max-width: 520px) {
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .contact-form-wrap { padding: 26px 20px; }
+}

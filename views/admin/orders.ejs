@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -509,12 +508,33 @@
                     <span class="page-btn disabled">←</span>
                 <% } %>
 
-                <% for (let i = 1; i <= totalPages; i++) { %>
-                    <a href="/admin/orders?page=<%= i %><%= queryString ? '&' + queryString : '' %>"
-                    class="page-btn <%= i === currentPage ? 'current' : '' %>">
-                        <%= i %>
-                    </a>
-                <% } %>
+                <%
+                    // Show: first page, last page, and the current page with
+                    // one neighbour on each side. Everything else becomes "…"
+                    // e.g.  1 … 4 5 6 … 10
+                    const pageList = [];
+
+                    for (let p = 1; p <= totalPages; p++) {
+                        if (p === 1 || p === totalPages || Math.abs(p - currentPage) <= 1) {
+                            pageList.push(p);
+                        } else if (pageList[pageList.length - 1] !== "…") {
+                            pageList.push("…");
+                        }
+                    }
+                %>
+
+                <% pageList.forEach(p => { %>
+
+                    <% if (p === "…") { %>
+                        <span class="page-dots">…</span>
+                    <% } else { %>
+                        <a href="/admin/orders?page=<%= p %><%= queryString ? '&' + queryString : '' %>"
+                        class="page-btn <%= p === currentPage ? 'current' : '' %>">
+                            <%= p %>
+                        </a>
+                    <% } %>
+
+                <% }) %>
 
                 <% if (currentPage < totalPages) { %>
                     <a href="/admin/orders?page=<%= currentPage + 1 %><%= queryString ? '&' + queryString : '' %>"

@@ -1,0 +1,122 @@
+<%- include('partials/infoHeader', { pageTitle: 'Contact Us', extraCss: 'contact.css', activePage: 'contact' }) %>
+
+<section class="info-hero">
+    <p class="info-label">CONTACT</p>
+    <h1>We're Here to Help</h1>
+    <p class="info-hero-sub">
+        Questions about a timepiece, an order or your account? Send us a message.
+    </p>
+</section>
+
+<main class="contact-layout">
+
+    <!-- LEFT: DETAILS -->
+    <aside class="contact-details">
+
+        <div class="contact-card">
+            <h3>Email</h3>
+            <p><a href="mailto:<%= site.email %>"><%= site.email %></a></p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Phone</h3>
+            <p><%= site.phone %></p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Boutique Address</h3>
+            <p><%= site.address %></p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Support Hours</h3>
+            <p><%= site.hours %></p>
+        </div>
+
+        <div class="contact-card contact-card-note">
+            <h3>Quick Links</h3>
+            <p>
+                <a href="/orders/my-orders">Track or cancel an order</a><br>
+                <a href="/terms-of-service#returns">Returns &amp; refunds policy</a><br>
+                <a href="/privacy-policy">Privacy policy</a>
+            </p>
+        </div>
+
+    </aside>
+
+    <!-- RIGHT: FORM -->
+    <section class="contact-form-wrap">
+
+        <h2>Send Us a Message</h2>
+        <p class="contact-form-sub">We usually reply within one to two business days.</p>
+
+        <% if (typeof successMessage !== "undefined" && successMessage.length) { %>
+            <div class="contact-alert contact-alert-success"><%= successMessage[0] %></div>
+        <% } %>
+
+        <% if (typeof errorMessage !== "undefined" && errorMessage.length) { %>
+            <div class="contact-alert contact-alert-error"><%= errorMessage[0] %></div>
+        <% } %>
+
+        <form action="/contact" method="POST" class="contact-form" novalidate>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" maxlength="80" required
+                           value="<%= (typeof formData !== 'undefined' && formData.name) ? formData.name : '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required
+                           value="<%= (typeof formData !== 'undefined' && formData.email) ? formData.email : '' %>">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone (optional)</label>
+                    <input type="tel" id="phone" name="phone" maxlength="15"
+                           value="<%= (typeof formData !== 'undefined' && formData.phone) ? formData.phone : '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="orderId">Order ID (optional)</label>
+                    <input type="text" id="orderId" name="orderId" maxlength="40"
+                           value="<%= (typeof formData !== 'undefined' && formData.orderId) ? formData.orderId : '' %>">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required>
+                    <% const subjects = ["Product enquiry", "Order support", "Cancellation or return", "Payment or refund", "Wallet or referral", "Account help", "Other"]; %>
+                    <% const chosen = (typeof formData !== 'undefined' && formData.subject) ? formData.subject : ""; %>
+                    <option value="" disabled <%= chosen ? "" : "selected" %>>Select a subject</option>
+                    <% subjects.forEach(s => { %>
+                        <option value="<%= s %>" <%= chosen === s ? "selected" : "" %>><%= s %></option>
+                    <% }) %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" rows="6" maxlength="2000" required><%= (typeof formData !== 'undefined' && formData.message) ? formData.message : '' %></textarea>
+            </div>
+
+            <!-- Honeypot: real users never see or fill this -->
+            <div class="hp-field" aria-hidden="true">
+                <label for="website">Leave this field empty</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="contact-submit">SEND MESSAGE</button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<%- include('partials/infoFooter') %>

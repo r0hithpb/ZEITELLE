@@ -1,0 +1,277 @@
+/* =====================================================
+   ZEITELLE – INFO PAGES (shared)
+   Privacy, Terms, Our Story, About, Contact
+===================================================== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #faf8f6;
+    color: #292521;
+    line-height: 1.7;
+}
+
+a { color: #806400; }
+
+/* ---------- NAVBAR ---------- */
+
+.info-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 74px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+}
+
+.info-logo {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: 5px;
+    color: #806400;
+    text-decoration: none;
+}
+
+.info-nav-links {
+    display: flex;
+    gap: 40px;
+    margin-left: 40px;
+    margin-right: auto;
+    padding-left: 40px;
+}
+
+.info-nav-links a {
+    text-decoration: none;
+    color: #2f2f2f;
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    transition: color 0.25s ease;
+}
+
+.info-nav-links a:hover,
+.info-nav-links a.active { color: #806400; }
+
+.info-nav-right { display: flex; align-items: center; gap: 20px; }
+
+.info-nav-icon {
+    color: #2f2f2f;
+    text-decoration: none;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    transition: color 0.25s ease;
+}
+
+.info-nav-icon:hover { color: #806400; }
+
+/* ---------- HERO ---------- */
+
+.info-hero {
+    text-align: center;
+    padding: 80px 5% 70px;
+    background: #fff;
+    border-bottom: 1px solid #ece8e4;
+}
+
+.info-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #947613;
+    margin-bottom: 12px;
+}
+
+.info-hero h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.info-hero-sub {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #756e67;
+    font-size: 16px;
+}
+
+.info-updated {
+    margin-top: 18px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #9a928a;
+    text-transform: uppercase;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.info-btn {
+    display: inline-block;
+    padding: 15px 28px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.info-btn-dark { background: #242220; color: #fff; border: 1px solid #242220; }
+.info-btn-dark:hover { background: #806400; border-color: #806400; }
+.info-btn-outline { background: transparent; color: #242220; border: 1px solid #242220; }
+.info-btn-outline:hover { background: #242220; color: #fff; }
+
+/* ---------- LEGAL LAYOUT ---------- */
+
+.legal-layout {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 60px 5% 90px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.legal-toc {
+    position: sticky;
+    top: 100px;
+    background: #fff;
+    border: 1px solid #ece8e4;
+    padding: 24px;
+}
+
+.legal-toc h4 {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    color: #947613;
+    margin-bottom: 16px;
+}
+
+.legal-toc a {
+    display: block;
+    text-decoration: none;
+    color: #756e67;
+    font-size: 13px;
+    padding: 6px 0;
+    border-left: 2px solid transparent;
+    padding-left: 10px;
+    transition: all 0.2s ease;
+}
+
+.legal-toc a:hover {
+    color: #806400;
+    border-left-color: #806400;
+}
+
+.legal-content section {
+    margin-bottom: 44px;
+    scroll-margin-top: 100px;
+}
+
+.legal-content h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 26px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e4e0dc;
+}
+
+.legal-content h3 {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #806400;
+    margin: 22px 0 8px;
+}
+
+.legal-content p { color: #4a443f; margin-bottom: 14px; font-size: 15px; }
+
+.legal-content ul { margin: 0 0 16px 22px; color: #4a443f; font-size: 15px; }
+.legal-content li { margin-bottom: 8px; }
+
+.legal-contact-box {
+    background: #fff;
+    border-left: 3px solid #806400;
+    padding: 18px 22px;
+    margin: 14px 0 18px;
+}
+
+.legal-contact-box p { margin-bottom: 4px; }
+
+/* ---------- FOOTER ---------- */
+
+.info-footer {
+    background: #fff;
+    border-top: 1px solid #ece8e4;
+    padding: 60px 5% 25px;
+}
+
+.info-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+}
+
+.info-footer-brand p {
+    max-width: 270px;
+    color: #756e67;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.info-footer-column h3 {
+    color: #8a6b08;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.info-footer-column a {
+    display: block;
+    color: #756e67;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.info-footer-column a:hover { color: #806400; }
+
+.info-footer-bottom {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid #e4e0dc;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #999;
+}
+
+.info-footer-bottom div { display: flex; gap: 25px; }
+.info-footer-bottom a { color: #777; text-decoration: none; }
+.info-footer-bottom a:hover { color: #806400; }
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+    .info-nav-links { display: none; }
+    .info-hero h1 { font-size: 34px; }
+    .legal-layout { grid-template-columns: 1fr; gap: 30px; padding-top: 40px; }
+    .legal-toc { position: static; }
+    .info-footer-grid { grid-template-columns: 1fr 1fr; gap: 35px; }
+}
+
+@media (max-width: 520px) {
+    .info-logo { font-size: 22px; letter-spacing: 3px; }
+    .info-hero { padding: 55px 6% 50px; }
+    .info-hero h1 { font-size: 28px; }
+    .info-footer-grid { grid-template-columns: 1fr; }
+    .info-footer-bottom { flex-direction: column; gap: 12px; }
+}

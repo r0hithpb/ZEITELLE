@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,11 +12,48 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/accountLayout.css">
+    <style>
+        .joined-referral-note {
+            margin: 0 0 26px;
+            padding: 16px 22px;
+            background: #fff;
+            border: 1px solid #e4ded5;
+            border-left: 3px solid #a88945;
+            font-size: 14px;
+            color: #5c574d;
+            line-height: 1.7;
+        }
+
+        .joined-referral-note strong { color: #292720; }
+
+        .joined-referral-note a {
+            color: #80652e;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .joined-referral-note a:hover { text-decoration: underline; }
+    </style>
 </head>
 
-<body>
+<body class="acct-body">
 
-    <main class="referral-page">
+<%- include('accountHeader') %>
+
+<div class="acct-page">
+
+    <%- include('accountSidebar', { active: 'referrals' }) %>
+
+    <main class="acct-main referral-page">
+
+        <!-- Page heading (same style as the other account pages) -->
+        <div class="acct-heading">
+            <p class="acct-eyebrow">YOUR ZEITELLE ACCOUNT</p>
+            <h1 class="acct-title">REFER &amp; EARN</h1>
+            <p class="acct-subtitle">Invite friends and earn wallet rewards.</p>
+        </div>
+
 
         <!-- Page Header -->
         <section class="referral-hero">
@@ -30,26 +66,35 @@
                 <p>
                     Great taste is meant to be shared. Invite your friends
                     to discover ZEITELLE and enjoy exclusive wallet rewards
-                    when they make their first successful purchase.
+                    <% if (rewardTrigger === "DELIVERY") { %>
+                        when they make their first successful purchase.
+                    <% } else { %>
+                        the moment they join.
+                    <% } %>
                 </p>
 
                 <div class="reward-highlight">
                     <div class="reward-item">
-                        <span class="reward-amount">₹100</span>
+                        <span class="reward-amount">₹<%= rewards.referrer %></span>
                         <span class="reward-label">YOU RECEIVE</span>
                     </div>
 
                     <div class="reward-divider"></div>
 
                     <div class="reward-item">
-                        <span class="reward-amount">₹50</span>
+                        <span class="reward-amount">₹<%= rewards.referred %></span>
                         <span class="reward-label">YOUR FRIEND RECEIVES</span>
                     </div>
                 </div>
 
                 <p class="reward-note">
-                    Rewards are credited to the ZEITELLE Wallet after your
-                    friend's first qualifying order is delivered.
+                    <% if (rewardTrigger === "DELIVERY") { %>
+                        Rewards are credited to the ZEITELLE Wallet after your
+                        friend's first qualifying order is delivered.
+                    <% } else { %>
+                        Rewards are credited to both ZEITELLE Wallets as soon as
+                        your friend signs up with your code or link.
+                    <% } %>
                 </p>
             </div>
 
@@ -73,6 +118,23 @@
                 <h2>Your Referral Statistics</h2>
                 <p>Keep track of your invitations and rewards.</p>
             </div>
+
+            <% if (typeof joinedReferral !== "undefined" && joinedReferral) { %>
+                <div class="joined-referral-note">
+                    <strong>
+                        You joined through
+                        <%= joinedReferral.referrer
+                            ? (joinedReferral.referrer.firstName + " " + joinedReferral.referrer.lastName)
+                            : "a friend" %>'s referral.
+                    </strong>
+                    <% if (welcomeReward > 0) { %>
+                        Your welcome reward of ₹<%= welcomeReward %> has been credited to your wallet.
+                        <a href="/wallet">View wallet</a>
+                    <% } else { %>
+                        Your welcome reward will appear in your wallet shortly.
+                    <% } %>
+                </div>
+            <% } %>
 
             <div class="statistics-grid">
 
@@ -209,7 +271,13 @@
                 <div class="step-card">
                     <span class="step-number">03</span>
                     <h3>Earn Rewards</h3>
-                    <p>After their first qualifying order is delivered, rewards are credited to both wallets.</p>
+                    <p>
+                        <% if (rewardTrigger === "DELIVERY") { %>
+                            After their first qualifying order is delivered, rewards are credited to both wallets.
+                        <% } else { %>
+                            Rewards are credited to both wallets as soon as they finish signing up.
+                        <% } %>
+                    </p>
                 </div>
 
             </div>
@@ -218,6 +286,83 @@
 
 
         <!-- Referral History -->
+        <!-- Rewards received in the wallet -->
+        <section class="history-section">
+
+            <div class="section-heading history-heading">
+                <div>
+                    <span class="eyebrow">YOUR WALLET</span>
+                    <h2>Your Referral Rewards</h2>
+                    <p>Referral money credited to your ZEITELLE Wallet.</p>
+                </div>
+
+                <span class="history-count">
+                    ₹<%= totalRewards %> EARNED
+                </span>
+            </div>
+
+            <% if (referralCredits && referralCredits.length > 0) { %>
+
+                <div class="table-wrapper">
+
+                    <table class="referral-table">
+
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>REWARD</th>
+                                <th>AMOUNT</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% referralCredits.forEach(txn => { %>
+
+                                <tr>
+                                    <td>
+                                        <%= new Date(txn.createdAt).toLocaleDateString("en-IN", {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        }) %>
+                                    </td>
+
+                                    <td><%= txn.description %></td>
+
+                                    <td>
+                                        <strong class="reward-value">
+                                            +₹<%= Number(txn.amount).toLocaleString("en-IN") %>
+                                        </strong>
+                                    </td>
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p style="margin-top:14px;font-size:13px;">
+                    <a href="/wallet" style="color:#80652e;font-weight:600;text-decoration:none;">
+                        View full wallet history →
+                    </a>
+                </p>
+
+            <% } else { %>
+
+                <p style="color:#827d72;font-size:14px;">
+                    No referral rewards yet. Share your code or link and
+                    your rewards will appear here and in your wallet.
+                </p>
+
+            <% } %>
+
+        </section>
+
+
         <section class="history-section">
 
             <div class="section-heading history-heading">
@@ -346,6 +491,8 @@
         </section>
 
     </main>
+
+</div>
 
 
     <!-- Copy Notification -->

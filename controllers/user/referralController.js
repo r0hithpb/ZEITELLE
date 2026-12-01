@@ -1,9 +1,12 @@
 import User from "../../models/userModel.js";
 import { setMessage } from "../../utils/message.js";
 import Referral from "../../models/referralModel.js";
+import { getWalletByUser } from "../../services/walletService.js";
 import {
     ensureReferralCredentials,
-    REFERRAL_REWARDS
+    REFERRAL_REWARDS,
+    REFERRAL_REWARD_TRIGGER,
+    processSignupReferralReward
 } from "../../services/referralService.js";
 
 
@@ -63,6 +66,13 @@ export const getReferralDashboard = async (req, res) => {
         // Generate referral credentials if missing
         const credentials = await ensureReferralCredentials(user);
 
+        // Safety net: pay this customer's own waiting referral reward (if any)
+        try {
+            await processSignupReferralReward(user._id);
+        } catch (referralError) {
+            console.error("[REFERRAL] Dashboard settle error:", referralError);
+        }
+
         // Generate personal referral link
         const referralLink =
             `${req.protocol}://${req.get("host")}/refer/${credentials.referralToken}`;
@@ -73,6 +83,18 @@ export const getReferralDashboard = async (req, res) => {
         })
         .populate("referredUser", "firstName lastName email")
         .sort({ createdAt: -1 });
+
+        // Was THIS customer referred by someone? If yes, show the welcome reward
+        const joinedReferral = await Referral.findOne({
+            referredUser: user._id
+        })
+        .populate("referrer", "firstName lastName")
+        .lean();
+
+        const welcomeReward =
+            joinedReferral && joinedReferral.referredRewardStatus === "CREDITED"
+                ? Number(joinedReferral.referredRewardAmount) || 0
+                : 0;
 
         // Referral statistics
         const totalReferrals = referrals.length;
@@ -86,16 +108,23 @@ export const getReferralDashboard = async (req, res) => {
             referral => referral.status === "COMPLETED"
         ).length;
 
-        const totalRewards = referrals.reduce(
-            (total, referral) => {
-                if (referral.referrerRewardStatus === "CREDITED") {
-                    total += referral.referrerRewardAmount;
-                }
+        // Referral money this customer actually received in the wallet.
+        // This is the same data the Wallet page shows, so both pages always match.
+        const wallet = await getWalletByUser(user._id);
 
-                return total;
-            },
-            0
-        );
+        const referralCredits = [...(wallet?.transactions || [])]
+            .filter(txn =>
+                txn.type === "CREDIT" &&
+                String(txn.reference || "").startsWith("REFERRAL-")
+            )
+            .reverse();
+
+        const totalRewards = Math.round(
+            referralCredits.reduce(
+                (total, txn) => total + Number(txn.amount || 0),
+                0
+            ) * 100
+        ) / 100;
 
         return res.render("user/referrals", {
             user,
@@ -106,7 +135,11 @@ export const getReferralDashboard = async (req, res) => {
             qualifiedReferrals,
             completedReferrals,
             totalRewards,
-            rewards: REFERRAL_REWARDS
+            joinedReferral,
+            welcomeReward,
+            referralCredits,
+            rewards: REFERRAL_REWARDS,
+            rewardTrigger: REFERRAL_REWARD_TRIGGER
         });
 
     } catch (error) {

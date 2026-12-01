@@ -25,13 +25,16 @@ const userSchema = new mongoose.Schema(
             trim : true
         },
 
+        // IMPORTANT: no `default: null` here.
+        // A unique + sparse index only ignores users where the field is MISSING.
+        // If it is stored as null, the second unverified signup crashes with
+        // E11000 duplicate key (referralCode: null) and no OTP is sent.
         referralCode: {
             type: String,
             unique: true,
             sparse: true,
             uppercase: true,
-            trim: true,
-            default: null
+            trim: true
         },
 
 

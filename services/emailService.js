@@ -3,6 +3,9 @@ import nodemailer from "nodemailer";
 import Order from "../models/orderModel.js";
 import User from "../models/userModel.js";
 
+// Gmail shows app passwords as "abcd efgh ijkl mnop". Spaces must be removed.
+const emailPass = (process.env.EMAIL_PASS || "").replace(/\s+/g, "");
+
 const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
@@ -10,9 +13,35 @@ const transporter = nodemailer.createTransport({
 
     auth: {
         user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
+        pass: emailPass
+    },
+
+    // Fail fast instead of hanging forever
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 20000,
+
+    // Some networks have broken IPv6 and Gmail times out. Force IPv4.
+    family: 4
 });
+
+// Call once at server start to see email problems immediately in the console.
+export const verifyEmailConnection = async () => {
+    if (!process.env.EMAIL_USER || !emailPass) {
+        console.error("EMAIL CONFIG ERROR: EMAIL_USER or EMAIL_PASS is missing in .env");
+        return false;
+    }
+
+    try {
+        await transporter.verify();
+        console.log("Email service ready (Gmail login OK)");
+        return true;
+    } catch (error) {
+        console.error("EMAIL CONFIG ERROR: Gmail login failed:", error.message);
+        console.error("Use a Gmail App Password (needs 2-Step Verification), not your normal password.");
+        return false;
+    }
+};
 
 
 // ========================================
@@ -346,4 +375,26 @@ export const sendOrderConfirmationEmail = async (orderMongoId) => {
         console.error("Order confirmation email failed:", error);
         return null;
     }
+};
+
+
+// ========================================
+// CONTACT FORM EMAIL
+// ========================================
+export const sendContactEmail = async ({ name, email, phone, orderId, subject, message }) => {
+    await transporter.sendMail({
+        from: `"ZEITELLE Contact Form" <${process.env.EMAIL_USER}>`,
+        to: process.env.CONTACT_RECEIVER_EMAIL || process.env.EMAIL_USER,
+        replyTo: email,
+        subject: `[Contact] ${subject} - ${name}`,
+        text:
+`Name: ${name}
+Email: ${email}
+Phone: ${phone || "-"}
+Order ID: ${orderId || "-"}
+Subject: ${subject}
+
+Message:
+${message}`
+    });
 };

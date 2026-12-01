@@ -1,0 +1,33 @@
+<%# SHARED ACCOUNT HEADER - include it from every account page with: include('accountHeader') -%>
+<header class="acct-header">
+
+    <a href="/" class="acct-logo">ZEITELLE</a>
+
+    <nav class="acct-nav" aria-label="Main navigation">
+        <a href="/products">COLLECTIONS</a>
+        <a href="/">HERITAGE</a>
+        <a href="/">BOUTIQUE</a>
+    </nav>
+
+    <div class="acct-header-icons">
+
+        <a href="/products" title="Search" aria-label="Search">⌕</a>
+
+        <a href="/wishlist" title="Wishlist" aria-label="Wishlist">♡</a>
+
+        <a href="/profile" title="Profile" aria-label="Profile">♙</a>
+
+        <a href="/cart" class="acct-cart-link" title="Cart" aria-label="Cart">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.5">
+                <path d="M5 8h14l-1 13H6L5 8z"></path>
+                <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+            </svg>
+            <% if (typeof cartCount !== "undefined" && Number(cartCount) > 0) { %>
+                <span class="acct-cart-count"><%= cartCount %></span>
+            <% } %>
+        </a>
+
+    </div>
+
+</header>
