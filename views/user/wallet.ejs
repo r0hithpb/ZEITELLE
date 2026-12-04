@@ -139,6 +139,168 @@
             line-height: 1.6;
         }
 
+        /* ADD MONEY */
+
+        .wallet-addmoney {
+            background: #fff;
+            border: 1px solid var(--wallet-border);
+            border-left: 3px solid var(--wallet-gold);
+            padding: 26px 28px;
+            margin: -18px 0 26px;
+        }
+
+        .wallet-addmoney-title {
+            font-family: "Playfair Display", Georgia, serif;
+            font-size: 21px;
+            font-weight: 500;
+            color: var(--wallet-ink);
+            margin: 0 0 6px;
+        }
+
+        .wallet-addmoney-sub {
+            font-size: 12px;
+            color: var(--wallet-muted);
+            margin: 0 0 20px;
+            line-height: 1.6;
+        }
+
+        .wallet-addmoney-row {
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+
+        .wallet-amount-field {
+            flex: 1 1 220px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #d9d2c1;
+            background: #fff;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .wallet-amount-field:focus-within {
+            border-color: var(--wallet-gold);
+            box-shadow: 0 0 0 3px rgba(168, 137, 69, 0.15);
+        }
+
+        .wallet-amount-field.invalid {
+            border-color: var(--wallet-red);
+            box-shadow: 0 0 0 3px rgba(169, 76, 69, 0.12);
+        }
+
+        .wallet-amount-prefix {
+            padding: 0 4px 0 16px;
+            font-size: 18px;
+            color: var(--wallet-gold-dark);
+        }
+
+        .wallet-amount-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 15px 16px 15px 6px;
+            font-family: inherit;
+            font-size: 16px;
+            color: var(--wallet-ink);
+            min-width: 0;
+        }
+
+        .wallet-addmoney-btn {
+            background: var(--wallet-ink);
+            color: #fff;
+            border: 1px solid var(--wallet-ink);
+            padding: 0 30px;
+            min-height: 50px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .wallet-addmoney-btn:hover:not(:disabled) {
+            background: var(--wallet-gold-dark);
+            border-color: var(--wallet-gold-dark);
+        }
+
+        .wallet-addmoney-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .wallet-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .wallet-chip {
+            background: #faf9f6;
+            border: 1px solid var(--wallet-border);
+            color: #514d44;
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .wallet-chip:hover {
+            border-color: var(--wallet-gold);
+            color: var(--wallet-gold-dark);
+        }
+
+        .wallet-addmoney-hint {
+            font-size: 11px;
+            color: var(--wallet-muted);
+            margin: 14px 0 0;
+        }
+
+        .wallet-addmoney-status {
+            display: none;
+            margin-top: 14px;
+            padding: 11px 14px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .wallet-addmoney-status.error {
+            display: block;
+            background: #fbf1ef;
+            color: var(--wallet-red);
+            border: 1px solid #efd3cf;
+        }
+
+        .wallet-addmoney-status.success {
+            display: block;
+            background: #eff7f2;
+            color: var(--wallet-green);
+            border: 1px solid #cfe5d7;
+        }
+
+        .wallet-addmoney-status.info {
+            display: block;
+            background: #f8f6f1;
+            color: var(--wallet-muted);
+            border: 1px solid var(--wallet-border);
+        }
+
+        @media (max-width: 480px) {
+            .wallet-addmoney {
+                padding: 22px 18px;
+            }
+
+            .wallet-addmoney-btn {
+                width: 100%;
+            }
+        }
+
         /* TRANSACTION HEADING */
 
         .wallet-section-header {
@@ -505,6 +667,63 @@
 
         </section>
 
+        <!-- ADD MONEY -->
+
+        <section class="wallet-addmoney" id="addMoneySection">
+
+            <h2 class="wallet-addmoney-title">Add Money to Wallet</h2>
+
+            <p class="wallet-addmoney-sub">
+                Top up your wallet securely with UPI, cards or net banking
+                through Razorpay. Minimum ₹<%= minTopup %>, maximum
+                ₹<%= Number(maxTopup).toLocaleString("en-IN") %> per top-up.
+            </p>
+
+            <form
+                id="addMoneyForm"
+                novalidate
+                autocomplete="off"
+                data-min="<%= Number(minTopup) %>"
+                data-max="<%= Number(maxTopup) %>"
+                data-max-balance="<%= Number(maxBalance) %>"
+                data-balance="<%= Number(balance) || 0 %>"
+            >
+
+                <div class="wallet-addmoney-row">
+
+                    <div class="wallet-amount-field" id="amountField">
+                        <span class="wallet-amount-prefix">₹</span>
+                        <input
+                            type="text"
+                            id="topupAmount"
+                            class="wallet-amount-input"
+                            inputmode="numeric"
+                            maxlength="6"
+                            placeholder="Enter amount"
+                            aria-label="Amount to add in rupees"
+                            aria-describedby="addMoneyStatus"
+                        >
+                    </div>
+
+                    <button type="submit" class="wallet-addmoney-btn" id="addMoneyBtn">
+                        ADD MONEY
+                    </button>
+
+                </div>
+
+                <div class="wallet-chips">
+                    <button type="button" class="wallet-chip" data-amount="500">+ ₹500</button>
+                    <button type="button" class="wallet-chip" data-amount="1000">+ ₹1,000</button>
+                    <button type="button" class="wallet-chip" data-amount="2000">+ ₹2,000</button>
+                    <button type="button" class="wallet-chip" data-amount="5000">+ ₹5,000</button>
+                </div>
+
+                <div class="wallet-addmoney-status" id="addMoneyStatus" role="alert" aria-live="polite"></div>
+
+            </form>
+
+        </section>
+
         <!-- REFERRAL REWARDS -->
 
         <section class="wallet-referral-strip">
@@ -665,6 +884,235 @@
     </main>
 
 </div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+(function () {
+    const form = document.getElementById("addMoneyForm");
+
+    const MIN_AMOUNT = Number(form.dataset.min);
+    const MAX_AMOUNT = Number(form.dataset.max);
+    const MAX_BALANCE = Number(form.dataset.maxBalance);
+    const CURRENT_BALANCE = Number(form.dataset.balance) || 0;
+
+    const input = document.getElementById("topupAmount");
+    const field = document.getElementById("amountField");
+    const button = document.getElementById("addMoneyBtn");
+    const statusBox = document.getElementById("addMoneyStatus");
+    const chips = document.querySelectorAll(".wallet-chip");
+
+    let isBusy = false;
+
+    const inr = (n) => Number(n).toLocaleString("en-IN");
+
+    const showStatus = (type, message) => {
+        statusBox.className = "wallet-addmoney-status " + type;
+        statusBox.textContent = message;
+    };
+
+    const clearStatus = () => {
+        statusBox.className = "wallet-addmoney-status";
+        statusBox.textContent = "";
+        field.classList.remove("invalid");
+    };
+
+    const setBusy = (busy, label) => {
+        isBusy = busy;
+        button.disabled = busy;
+        input.disabled = busy;
+        chips.forEach((chip) => (chip.disabled = busy));
+        button.textContent = label || "ADD MONEY";
+    };
+
+    // Returns an error message, or "" when the amount is valid
+    const validateAmount = (raw) => {
+        const value = String(raw).trim();
+
+        if (value === "") {
+            return "Please enter the amount you want to add.";
+        }
+
+        if (!/^\d+$/.test(value)) {
+            return "Please enter a valid amount in whole rupees (numbers only).";
+        }
+
+        const amount = Number(value);
+
+        if (amount === 0) {
+            return "Amount must be greater than ₹0.";
+        }
+
+        if (amount < MIN_AMOUNT) {
+            return "The minimum amount you can add is ₹" + inr(MIN_AMOUNT) + ".";
+        }
+
+        if (amount > MAX_AMOUNT) {
+            return "You can add a maximum of ₹" + inr(MAX_AMOUNT) + " at a time.";
+        }
+
+        if (CURRENT_BALANCE + amount > MAX_BALANCE) {
+            const room = Math.max(0, MAX_BALANCE - CURRENT_BALANCE);
+            return "Your wallet can hold up to ₹" + inr(MAX_BALANCE) +
+                ". You can add up to ₹" + inr(room) + " more.";
+        }
+
+        return "";
+    };
+
+    // Allow digits only, as the user types or pastes
+    input.addEventListener("input", () => {
+        const cleaned = input.value.replace(/\D/g, "");
+
+        if (cleaned !== input.value) {
+            input.value = cleaned;
+        }
+
+        clearStatus();
+    });
+
+    // Stop letters, "e", "+", "-" and "." from being typed at all
+    input.addEventListener("keydown", (event) => {
+        const allowed = [
+            "Backspace", "Delete", "Tab", "Enter", "Escape",
+            "ArrowLeft", "ArrowRight", "Home", "End"
+        ];
+
+        if (allowed.includes(event.key) || event.ctrlKey || event.metaKey) return;
+
+        if (!/^\d$/.test(event.key)) {
+            event.preventDefault();
+        }
+    });
+
+    chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+            if (isBusy) return;
+
+            const current = Number(input.value) || 0;
+            input.value = String(current + Number(chip.dataset.amount));
+            clearStatus();
+            input.focus();
+        });
+    });
+
+    const readJson = async (response) => {
+        try {
+            return await response.json();
+        } catch (error) {
+            // e.g. session expired and the server sent the login page
+            throw new Error("Your session may have expired. Please refresh the page and try again.");
+        }
+    };
+
+    const openPayment = (data) => {
+        return new Promise((resolve, reject) => {
+            const instance = new Razorpay({
+                key: data.key,
+                amount: data.amount,
+                currency: data.currency,
+                name: "ZEITELLE",
+                description: "Add money to ZEITELLE wallet",
+                order_id: data.razorpayOrderId,
+                prefill: data.customer,
+                theme: { color: "#8d6d39" },
+
+                modal: {
+                    ondismiss: () => reject(new Error("CANCELLED"))
+                },
+
+                handler: (paymentResponse) => resolve(paymentResponse)
+            });
+
+            instance.on("payment.failed", (failure) => {
+                reject(new Error(
+                    failure?.error?.description || "Payment failed. Please try again."
+                ));
+            });
+
+            instance.open();
+        });
+    };
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (isBusy) return;
+
+        const errorMessage = validateAmount(input.value);
+
+        if (errorMessage) {
+            field.classList.add("invalid");
+            showStatus("error", errorMessage);
+            input.focus();
+            return;
+        }
+
+        if (typeof Razorpay === "undefined") {
+            showStatus("error", "Unable to load the payment window. Please check your connection and refresh the page.");
+            return;
+        }
+
+        clearStatus();
+        setBusy(true, "CONNECTING...");
+
+        try {
+            // 1. Ask the server to create the payment order
+            const createResponse = await fetch("/wallet/add-money/create-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({ amount: input.value.trim() })
+            });
+
+            const orderData = await readJson(createResponse);
+
+            if (!createResponse.ok || !orderData.success) {
+                throw new Error(orderData.message || "Unable to start the payment.");
+            }
+
+            // 2. Customer pays in the Razorpay window
+            const paymentResponse = await openPayment(orderData);
+
+            // 3. Server verifies the payment and credits the wallet
+            setBusy(true, "VERIFYING PAYMENT...");
+            showStatus("info", "Verifying your payment. Please do not close this page.");
+
+            const verifyResponse = await fetch("/wallet/add-money/verify", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({
+                    razorpay_order_id: paymentResponse.razorpay_order_id,
+                    razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                    razorpay_signature: paymentResponse.razorpay_signature
+                })
+            });
+
+            const verifyData = await readJson(verifyResponse);
+
+            if (!verifyResponse.ok || !verifyData.success) {
+                throw new Error(verifyData.message || "Payment verification failed.");
+            }
+
+            showStatus("success", verifyData.message + " Updating your balance...");
+
+            setTimeout(() => {
+                window.location.href = "/wallet";
+            }, 1500);
+
+        } catch (error) {
+            setBusy(false);
+
+            if (error.message === "CANCELLED") {
+                showStatus("info", "Payment was not completed. You can try again whenever you're ready.");
+            } else {
+                showStatus("error", error.message || "Something went wrong. Please try again.");
+            }
+        }
+    });
+})();
+</script>
 
 </body>
 </html>

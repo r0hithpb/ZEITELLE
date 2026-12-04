@@ -223,6 +223,7 @@
     action="/cart/update/<%= item._id %>"
     method="POST"
     class="quantity-form"
+    data-original-quantity="<%= quantity %>"
 >
     <label for="quantity-<%= item._id %>">Quantity</label>
 
@@ -258,7 +259,8 @@
     <button
         type="submit"
         class="update-quantity-btn"
-        <%= variantStock <= 0 ? "disabled" : "" %>
+        disabled
+        aria-disabled="true"
     >
         UPDATE QUANTITY
     </button>
@@ -473,15 +475,55 @@
 
 
 
+<style>
+    .update-quantity-btn:disabled,
+    .update-quantity-btn:disabled:hover {
+        opacity: 0.45;
+        cursor: not-allowed;
+        background: transparent;
+        border-color: #b79a68;
+        color: #80663c;
+    }
+</style>
+
 <script>
 document.querySelectorAll(".quantity-form").forEach(form => {
     const input = form.querySelector('input[name="quantity"]');
     const decreaseButton = form.querySelector('[data-action="decrease"]');
     const increaseButton = form.querySelector('[data-action="increase"]');
     const errorMessage = form.querySelector(".quantity-error");
+    const updateButton = form.querySelector(".update-quantity-btn");
 
     const min = Number(input.min) || 1;
     const max = Math.max(0, Number(input.max) || 0);
+
+    /* Quantity currently saved in the cart (rendered by the server) */
+    const originalQuantity = Number(form.dataset.originalQuantity);
+
+    let isSubmitting = false;
+
+    /* True only when the typed quantity is a valid whole number,
+       within stock, AND different from the saved quantity */
+    function hasValidChange() {
+        const raw = input.value.trim();
+        const quantity = Number(raw);
+
+        return (
+            max >= min &&
+            raw !== "" &&
+            Number.isSafeInteger(quantity) &&
+            quantity >= min &&
+            quantity <= max &&
+            quantity !== originalQuantity
+        );
+    }
+
+    function refreshUpdateButton() {
+        const enabled = !isSubmitting && hasValidChange();
+
+        updateButton.disabled = !enabled;
+        updateButton.setAttribute("aria-disabled", String(!enabled));
+    }
 
     function showError(message) {
         errorMessage.textContent = message;
@@ -498,6 +540,8 @@ document.querySelectorAll(".quantity-form").forEach(form => {
 
         decreaseButton.disabled = max <= 0 || quantity <= min;
         increaseButton.disabled = max <= 0 || quantity >= max;
+
+        refreshUpdateButton();
     }
 
     decreaseButton.addEventListener("click", () => {
@@ -521,7 +565,10 @@ document.querySelectorAll(".quantity-form").forEach(form => {
         refreshButtons();
     });
 
-    input.addEventListener("input", clearError);
+    input.addEventListener("input", () => {
+        clearError();
+        refreshButtons();
+    });
 
     input.addEventListener("change", () => {
         const quantity = Number(input.value);
@@ -547,6 +594,13 @@ document.querySelectorAll(".quantity-form").forEach(form => {
     form.addEventListener("submit", event => {
         const quantity = Number(input.value);
 
+        /* Block the request if nothing changed, or a submit is in progress */
+        if (isSubmitting || quantity === originalQuantity) {
+            event.preventDefault();
+            refreshUpdateButton();
+            return;
+        }
+
         if (
             max < min ||
             !Number.isSafeInteger(quantity) ||
@@ -555,7 +609,23 @@ document.querySelectorAll(".quantity-form").forEach(form => {
         ) {
             event.preventDefault();
             showError(`Please choose a quantity between ${min} and ${max}.`);
+            return;
         }
+
+        /* Valid change: lock the button so it can't be sent twice */
+        isSubmitting = true;
+        refreshUpdateButton();
+    });
+
+    /* Re-sync when the page is restored from the back/forward cache */
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) {
+            isSubmitting = false;
+            input.value = originalQuantity;
+            clearError();
+        }
+
+        refreshButtons();
     });
 
     refreshButtons();

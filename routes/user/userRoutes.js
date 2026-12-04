@@ -27,7 +27,12 @@ import{
     getProductDetails
 } from "../../controllers/user/productController.js"
 
-import { getWalletPage } from "../../controllers/user/walletController.js"
+import {
+    getWalletPage,
+    createWalletTopupOrder,
+    verifyWalletTopupPayment
+} from "../../controllers/user/walletController.js"
+
 import { getReferralDashboard } from "../../controllers/user/referralController.js";
 
 
@@ -55,6 +60,10 @@ router.get("/api/pincode/:pincode", authMiddleware, checkPincode)
 
 //Wallet
 router.get("/wallet", authMiddleware, getWalletPage)
+
+// Add money to wallet (Razorpay)
+router.post("/wallet/add-money/create-order", authMiddleware, createWalletTopupOrder)
+router.post("/wallet/add-money/verify", authMiddleware, verifyWalletTopupPayment)
 
 // Referral Dashboard
 router.get("/referrals", authMiddleware, getReferralDashboard);

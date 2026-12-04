@@ -11,6 +11,37 @@
     <link rel="stylesheet" href="/css/changeEmail.css">
 
     <link rel="stylesheet" href="/css/accountLayout.css">
+
+    <style>
+        /* ===== Inline validation styles ===== */
+        .field-error {
+            display: none;
+            margin-top: 8px;
+            font-size: 12.5px;
+            line-height: 1.4;
+            color: #a33a3a;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        .form-group input.input-error,
+        .form-group input.input-error:focus {
+            border-color: #c0392b;
+            box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+        }
+
+        .form-group input.input-valid,
+        .form-group input.input-valid:focus {
+            border-color: #3c8d40;
+        }
+
+        .send-otp-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
 </head>
 
 
@@ -129,6 +160,7 @@
                     action="/profile/change-email"
                     method="POST"
                     class="change-email-form"
+                    data-current-email="<%= user.email %>"
                     novalidate
                 >
 
@@ -148,8 +180,12 @@
                             name="newEmail"
                             placeholder="Enter your new email"
                             autocomplete="email"
+                            maxlength="254"
+                            aria-describedby="newEmailError"
                             required
                         >
+
+                        <p class="field-error" id="newEmailError" role="alert"></p>
 
                     </div>
 
@@ -170,8 +206,12 @@
                             name="confirmEmail"
                             placeholder="Confirm your new email"
                             autocomplete="email"
+                            maxlength="254"
+                            aria-describedby="confirmEmailError"
                             required
                         >
+
+                        <p class="field-error" id="confirmEmailError" role="alert"></p>
 
                     </div>
 
@@ -279,94 +319,245 @@
 
 
 
-    <!-- ================= FLASH MESSAGE SCRIPT ================= -->
+    <!-- ================= PAGE SCRIPT ================= -->
 
     <script>
 
+/* ================= TOP ALERT (auto-hides after 3s) ================= */
 
-/* ================= DYNAMIC ALERT FUNCTION ================= */
+let validationAlertTimer = null;
 
 function showValidationMessage(message) {
     const oldMessage = document.querySelector(".dynamic-alert");
     if (oldMessage) {
         oldMessage.remove();
     }
+    clearTimeout(validationAlertTimer);
 
-    const alert = document.createElement("div");
-    alert.className = "alert error-alert dynamic-alert";
-    alert.textContent = message;
+    const alertBox = document.createElement("div");
+    alertBox.className = "alert error-alert dynamic-alert";
+    alertBox.setAttribute("role", "alert");
+    alertBox.textContent = message;
 
-    document.querySelector(".content").prepend(alert);
+    document.querySelector(".content").prepend(alertBox);
 
-    /* Automatically disappears after 3 seconds */
-    setTimeout(() => {
-        alert.remove();
+    validationAlertTimer = setTimeout(function () {
+        alertBox.remove();
     }, 3000);
 }
 
 
 /* ================= CHANGE EMAIL VALIDATION ================= */
 
-const changeEmailForm = document.getElementById("changeEmailForm");
+(function () {
 
-if (changeEmailForm) {
-    changeEmailForm.addEventListener("submit", function (event) {
-        const newEmail = document.getElementById("newEmail").value.trim();
-        const confirmEmail = document.getElementById("confirmEmail").value.trim();
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const form = document.getElementById("changeEmailForm");
+    if (!form) return;
 
-        /* Check if any field is empty */
-        if (!newEmail || !confirmEmail) {
+    const newEmailInput = document.getElementById("newEmail");
+    const confirmEmailInput = document.getElementById("confirmEmail");
+    const newEmailError = document.getElementById("newEmailError");
+    const confirmEmailError = document.getElementById("confirmEmailError");
+    const submitButton = form.querySelector(".send-otp-btn");
+    const submitButtonText = submitButton.textContent.trim();
+
+    const currentEmail = (form.dataset.currentEmail || "").trim().toLowerCase();
+
+    /* Practical email format check:
+       - allowed characters in local part
+       - domain labels of letters/numbers/hyphens (no leading/trailing hyphen)
+       - at least one dot in the domain
+       - TLD of 2+ letters */
+    const EMAIL_REGEX = /^[A-Za-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
+
+    /* Tracks fields the user has interacted with, so we don't
+       shout errors at an untouched field */
+    const touched = { newEmail: false, confirmEmail: false };
+
+
+    /* ---------- helpers ---------- */
+
+    function setError(input, errorEl, message) {
+        input.classList.add("input-error");
+        input.classList.remove("input-valid");
+        input.setAttribute("aria-invalid", "true");
+        errorEl.textContent = message;
+        errorEl.classList.add("visible");
+    }
+
+    function setValid(input, errorEl) {
+        input.classList.remove("input-error");
+        input.classList.add("input-valid");
+        input.removeAttribute("aria-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("visible");
+    }
+
+    function clearState(input, errorEl) {
+        input.classList.remove("input-error", "input-valid");
+        input.removeAttribute("aria-invalid");
+        errorEl.textContent = "";
+        errorEl.classList.remove("visible");
+    }
+
+
+    /* ---------- rules (return an error string, or "" if valid) ---------- */
+
+    function getNewEmailError() {
+        const raw = newEmailInput.value;
+        const value = raw.trim();
+
+        if (!value) return "Please enter your new email address.";
+        if (/\s/.test(value)) return "Email address cannot contain spaces.";
+        if (value.length > 254) return "Email address is too long.";
+        if (!value.includes("@")) return "Email address must contain an @ symbol.";
+        if (value.indexOf("@") !== value.lastIndexOf("@")) return "Email address can contain only one @ symbol.";
+        if (value.startsWith("@")) return "Please enter the part before the @ symbol.";
+        if (value.endsWith("@")) return "Please enter the domain after the @ symbol.";
+
+        const local = value.split("@")[0];
+        if (local.length > 64) return "The part before @ is too long.";
+        if (local.startsWith(".") || local.endsWith(".") || value.includes("..")) {
+            return "Email address cannot contain misplaced or consecutive dots.";
+        }
+
+        if (!EMAIL_REGEX.test(value)) return "Please enter a valid email address (e.g. name@example.com).";
+
+        if (value.toLowerCase() === currentEmail) {
+            return "New email must be different from your current email.";
+        }
+
+        return "";
+    }
+
+    function getConfirmEmailError() {
+        const confirmValue = confirmEmailInput.value.trim();
+        const newValue = newEmailInput.value.trim();
+
+        if (!confirmValue) return "Please confirm your new email address.";
+        if (confirmValue.toLowerCase() !== newValue.toLowerCase()) {
+            return "Email addresses do not match.";
+        }
+
+        return "";
+    }
+
+
+    /* ---------- field validators (update UI, return true/false) ---------- */
+
+    function validateNewEmail() {
+        const error = getNewEmailError();
+        if (error) {
+            setError(newEmailInput, newEmailError, error);
+            return false;
+        }
+        setValid(newEmailInput, newEmailError);
+        return true;
+    }
+
+    function validateConfirmEmail() {
+        const error = getConfirmEmailError();
+        if (error) {
+            setError(confirmEmailInput, confirmEmailError, error);
+            return false;
+        }
+        setValid(confirmEmailInput, confirmEmailError);
+        return true;
+    }
+
+
+    /* ---------- live validation ---------- */
+
+    newEmailInput.addEventListener("input", function () {
+        if (touched.newEmail) validateNewEmail();
+
+        /* The confirm field depends on this one */
+        if (touched.confirmEmail || confirmEmailInput.value.trim()) {
+            touched.confirmEmail = true;
+            validateConfirmEmail();
+        }
+    });
+
+    newEmailInput.addEventListener("blur", function () {
+        if (!newEmailInput.value.trim() && !touched.newEmail) return;
+        touched.newEmail = true;
+        validateNewEmail();
+    });
+
+    confirmEmailInput.addEventListener("input", function () {
+        if (touched.confirmEmail) validateConfirmEmail();
+    });
+
+    confirmEmailInput.addEventListener("blur", function () {
+        if (!confirmEmailInput.value.trim() && !touched.confirmEmail) return;
+        touched.confirmEmail = true;
+        validateConfirmEmail();
+    });
+
+
+    /* ---------- submit ---------- */
+
+    form.addEventListener("submit", function (event) {
+
+        /* Ignore repeat submits while one is already in progress */
+        if (submitButton.disabled) {
             event.preventDefault();
-            showValidationMessage("All email fields are required.");
+            return;
+        }
 
-            if (!newEmail) {
-                document.getElementById("newEmail").focus();
+        touched.newEmail = true;
+        touched.confirmEmail = true;
+
+        const newEmailValid = validateNewEmail();
+        const confirmEmailValid = validateConfirmEmail();
+
+        if (!newEmailValid || !confirmEmailValid) {
+            event.preventDefault();
+
+            if (!newEmailValid) {
+                showValidationMessage(newEmailError.textContent);
+                newEmailInput.focus();
             } else {
-                document.getElementById("confirmEmail").focus();
+                showValidationMessage(confirmEmailError.textContent);
+                confirmEmailInput.focus();
             }
             return;
         }
 
-        /* Check email format */
-        if (!emailRegex.test(newEmail)) {
-            event.preventDefault();
-            showValidationMessage("Please enter a valid email address.");
-            document.getElementById("newEmail").focus();
-            return;
-        }
+        /* Send clean, trimmed, lowercase values to the server */
+        newEmailInput.value = newEmailInput.value.trim().toLowerCase();
+        confirmEmailInput.value = confirmEmailInput.value.trim().toLowerCase();
 
-        /* Check email match */
-        if (newEmail !== confirmEmail) {
-            event.preventDefault();
-            showValidationMessage("New email and confirm email do not match.");
-            document.getElementById("confirmEmail").focus();
-            return;
+        /* Prevent double submission (and duplicate OTP emails) */
+        submitButton.disabled = true;
+        submitButton.textContent = "SENDING...";
+    });
+
+
+    /* Restore the button if the user comes back via the browser back button */
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            submitButton.disabled = false;
+            submitButton.textContent = submitButtonText;
         }
     });
+
+})();
+
+
+/* ================= FLASH MESSAGE AUTO-HIDE ================= */
+
+const flashMessage = document.getElementById("flashMessage");
+
+if (flashMessage) {
+    setTimeout(function () {
+        flashMessage.style.opacity = "0";
+
+        setTimeout(function () {
+            flashMessage.remove();
+        }, 500);
+    }, 5000);
 }
-
-        const flashMessage =
-            document.getElementById("flashMessage");
-
-
-        if (flashMessage) {
-
-            setTimeout(() => {
-
-                flashMessage.style.opacity = "0";
-
-
-                setTimeout(() => {
-
-                    flashMessage.remove();
-
-                }, 500);
-
-
-            }, 5000);
-
-        }
 
     </script>
 
