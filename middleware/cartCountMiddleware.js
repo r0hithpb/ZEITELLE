@@ -22,10 +22,12 @@ export const cartCountMiddleware = async (req, res, next) => {
         }).populate("items.product", "isDeleted");
 
         if (cart && Array.isArray(cart.items)) {
-            res.locals.cartCount = cart.items.filter(item =>
-                item.product &&
-                item.product.isDeleted !== true
-            ).length;
+            res.locals.cartCount = cart.items.reduce((total, item) => {
+                if (item.product && item.product.isDeleted !== true) {
+                    return total + Number(item.quantity || 0);
+                }
+                return total;
+            }, 0);
         }
     } catch (error) {
         res.locals.cartCount = 0;
