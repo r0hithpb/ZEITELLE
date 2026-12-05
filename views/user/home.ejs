@@ -103,7 +103,7 @@ window.addEventListener("popstate", function () {
 
 
 <!-- Cart -->
-<a href="/cart" class="cart-link">
+<a href="/cart" class="nav-icon cart-icon" title="Cart">
     <svg width="18" height="18" viewBox="0 0 24 24"
          fill="none" stroke="currentColor" stroke-width="1.5">
 
@@ -112,6 +112,10 @@ window.addEventListener("popstate", function () {
         <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
 
     </svg>
+
+    <% if (typeof cartCount !== "undefined" && Number(cartCount) > 0) { %>
+        <span class="cart-count"><%= cartCount %></span>
+    <% } %>
 </a>
 
     </div>
