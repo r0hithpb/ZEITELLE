@@ -500,7 +500,7 @@ export const resetAdminPassword = async (req, res) => {
         const {email,password,confirmPassword} = req.body
 
 
-        //check fields
+        //check  fields
         if (!email || !password || !confirmPassword) {
 
             setMessage(res,"error","All fields are required")

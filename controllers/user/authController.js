@@ -10,6 +10,31 @@ import {
 } from "../../services/referralService.js";
 
 
+// Pending signup email is kept in a short-lived cookie instead of the URL
+const SIGNUP_EMAIL_COOKIE = "signupEmail";
+
+const signupEmailCookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 30 * 60 * 1000,
+    path: "/"
+};
+
+const setSignupEmailCookie = (res, email) => {
+    res.cookie(SIGNUP_EMAIL_COOKIE, email, signupEmailCookieOptions);
+};
+
+const clearSignupEmailCookie = (res) => {
+    res.clearCookie(SIGNUP_EMAIL_COOKIE, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/"
+    });
+};
+
+
 //signup page
 export const getSignupPage = (req,res)=>{
     return res.render("user/signup")
@@ -126,50 +151,10 @@ export const sendOtp = async(req,res)=>{
         } = req.body
 
 
-        //Check req fields
-        if(!firstName || !lastName || !email || !password || !confirmPassword || !terms){
-            setMessage(res, "error", "Please complete all fields and accept the terms.")
-            return res.redirect("/signup")
-        }
-
-        //Clean input values
-        firstName = firstName.trim()
-        lastName = lastName.trim()
-        email = email.trim().toLowerCase()
-        referralCode = referralCode?.trim().toUpperCase() || "";
-
-        // Get referral token from shared referral link
+        // Input is validated and cleaned by signupValidator (validators/authValidator.js)
+        // before it reaches this handler. Referral token comes from a cookie, not the form.
+        referralCode = referralCode || "";
         const referralToken = req.cookies?.referralToken || "";
-
-        //Validate names
-        const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
-
-        if(!namePattern.test(firstName) || !namePattern.test(lastName)){
-            setMessage(res, "error", "Please enter valid first and last names.")
-            return res.redirect("/signup")
-        }
-
-        //Validate email
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if(!emailPattern.test(email)){
-            setMessage(res, "error", "Please enter a valid email address.")
-            return res.redirect("/signup")
-        }
-
-        const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/
-
-        if(!passwordPattern.test(password)){
-            setMessage(res, "error", "Password must contain at least 8 characters, letters, numbers and a special character.")
-
-            return res.redirect("/signup")
-        }
-
-        //Check pswd
-        if(password !== confirmPassword){
-            setMessage(res, "error", "Password do not match.")
-            return res.redirect("/signup")
-        }
-
 
         //Check existing usr
         const existingUser = await User.findOne({email})
@@ -282,7 +267,9 @@ export const sendOtp = async(req,res)=>{
         //Success message
         setMessage(res, "success", "Verification code sent successfully. Please check your email.")
 
-        return res.redirect(`/verify-otp?email=${encodeURIComponent(email)}`)
+        setSignupEmailCookie(res, email)
+
+        return res.redirect("/verify-otp")
 
 
 
@@ -312,7 +299,7 @@ export const getVerifyOtpPage = async(req,res)=>{
 
     try{
 
-        const email = req.query.email?.trim().toLowerCase()
+        const email = req.cookies?.[SIGNUP_EMAIL_COOKIE]?.trim().toLowerCase()
 
         if(!email){
             setMessage(res, "error", "Please enter your signup details first.")
@@ -346,13 +333,12 @@ export const getVerifyOtpPage = async(req,res)=>{
 
 export const verifySignupOtp = async (req, res) => {
     try {
-        const { email, otp } = req.body;
+        const { otp } = req.body;
+        const email = req.cookies?.[SIGNUP_EMAIL_COOKIE] || req.body.email;
 
         if (!email || !otp) {
             setMessage(res, "error", "Please enter your verification code.");
-            return res.redirect(
-                `/verify-otp?email=${encodeURIComponent(email || "")}`
-            );
+            return res.redirect("/verify-otp");
         }
 
         // Normalize submitted values
@@ -362,9 +348,7 @@ export const verifySignupOtp = async (req, res) => {
         // Validate OTP format
         if (!/^\d{6}$/.test(cleanOtp)) {
             setMessage(res, "error", "Please enter a valid 6-digit OTP.");
-            return res.redirect(
-                `/verify-otp?email=${encodeURIComponent(cleanEmail)}`
-            );
+            return res.redirect("/verify-otp");
         }
 
         // Find user
@@ -377,6 +361,7 @@ export const verifySignupOtp = async (req, res) => {
 
         // Check whether already verified
         if (user.isVerified) {
+            clearSignupEmailCookie(res);
             setMessage(res, "success", "Your account is already verified.");
             return res.redirect("/login");
         }
@@ -385,17 +370,13 @@ export const verifySignupOtp = async (req, res) => {
         // Check OTP match
         if (!user.otp || user.otp !== cleanOtp) {
             setMessage(res, "error", "Invalid verification code.");
-            return res.redirect(
-                `/verify-otp?email=${encodeURIComponent(cleanEmail)}`
-            );
+            return res.redirect("/verify-otp");
         }
 
         // Check OTP expiry
         if (!user.otpExpiresAt || user.otpExpiresAt < new Date()) {
             setMessage(res, "error", "OTP has expired. Please request a new one.");
-            return res.redirect(
-                `/verify-otp?email=${encodeURIComponent(cleanEmail)}`
-            );
+            return res.redirect("/verify-otp");
         }
 
         // Verify account
@@ -523,6 +504,8 @@ export const verifySignupOtp = async (req, res) => {
             sameSite: "lax",
             path: "/"
         });
+
+        clearSignupEmailCookie(res);
 
         setMessage(
             res,
@@ -885,17 +868,27 @@ export const postLogin = async(req,res)=>{
         const isPasswordCorrect = await bcrypt.compare(password, user.password)
 
 
+
         if(!isPasswordCorrect){
-            setMessage(res,"error", "Invalid email or password")
+
+            
+            setMessage(res,"error", "User Blocked")
 
             return res.redirect("/login")
         }
+
+        if(!isPasswordCorrect){
+            user.failedLoginAttempt += 1
+        }
+
 
         //Check email verification
         if(!user.isVerified){
             setMessage(res,"error", "Please verify email before logging in.")
 
-            return res.redirect(`/verify-otp?email=${encodeURIComponent(user.email)}`)
+            setSignupEmailCookie(res, user.email)
+
+            return res.redirect("/verify-otp")
         }
 
         //Generate JWT

@@ -1185,10 +1185,10 @@ imageInput.addEventListener("change", function () {
 
     if (files.length > MAX_IMAGES) {
 
+        // Keep previously cropped images, then show the message
+        updateFileInput();
         imagesError.textContent =
             "You can select a maximum of 13 images at a time.";
-
-        imageInput.value = "";
 
         return;
     }
@@ -1205,10 +1205,10 @@ imageInput.addEventListener("change", function () {
 
         if (!allowedTypes.includes(file.type)) {
 
+            // Keep previously cropped images, then show the message
+            updateFileInput();
             imagesError.textContent =
                 "Only JPG, PNG and WEBP images are allowed.";
-
-            imageInput.value = "";
 
             return;
         }
@@ -2494,7 +2494,7 @@ syncDiameterInputs();
     updateFileInput = function () {
         originalUpdateFileInput();
 
-        if (submitAttempted || imagesError.textContent) {
+        if (submitAttempted || imagesError.textContent || imageInput.files.length) {
             validateImages();
         }
     };

@@ -1,5 +1,12 @@
 import Category from "../../models/categoryModel.js";
 import Product from "../../models/productModel.js";
+import { setMessage, getFlash, setFormData, takeFormData } from "../../utils/message.js";
+
+// Messages travel in a one-time cookie, never in the URL
+const redirectWithMessage = (res, type, message, path = "/admin/categories") => {
+    setMessage(res, type, message);
+    return res.redirect(path);
+};
 
 const DEFAULT_CATEGORIES = [
     "Quartz",
@@ -90,18 +97,21 @@ export const getCategories = async (req, res) => {
 
 
 
+        const flash = getFlash(res);
+        const savedForm = takeFormData(req, res);
+
         res.render("admin/categories", {
             categories: categoriesWithCounts,
             totalCategories,
             activeCategories,
             inactiveCategories,
-            message: req.query.message || "",
-            messageType: req.query.type || "success",
+            message: flash.message,
+            messageType: flash.messageType,
 
-            // Preserve form values after duplicate validation
+            // Preserve form values after validation errors
             formData: {
-                name: req.query.name || "",
-                description: req.query.description || ""
+                name: savedForm.name || "",
+                description: savedForm.description || ""
             }
         });
 
@@ -126,14 +136,9 @@ export const addCategory = async (req, res) => {
         ).trim();
 
         const redirectWithError = (message) => {
-            const params = new URLSearchParams({
-                type: "error",
-                message,
-                name,
-                description
-            });
+            setFormData(res, { name, description });
 
-            return res.redirect(`/admin/categories?${params.toString()}`);
+            return redirectWithMessage(res, "error", message);
         };
 
         if (!name) {
@@ -167,15 +172,8 @@ export const addCategory = async (req, res) => {
         });
 
         if (existingCategory) {
-            const params = new URLSearchParams({
-                type: "error",
-                message: "This category already exists.",
-                name,
-                description
-            });
-
-            return res.redirect(`/admin/categories?${params.toString()}`);
-}
+            return redirectWithError("This category already exists.");
+        }
 
         await Category.create({
             name,
@@ -184,10 +182,7 @@ export const addCategory = async (req, res) => {
             isActive: true
         });
 
-        return res.redirect(
-            "/admin/categories?type=success&message=" +
-            encodeURIComponent("Category added successfully.")
-        );
+        return redirectWithMessage(res, "success", "Category added successfully.");
     } catch (error) {
         console.error("Add category error:", error);
 
@@ -195,10 +190,7 @@ export const addCategory = async (req, res) => {
             ? "This category already exists."
             : "Unable to add category.";
 
-        return res.redirect(
-            "/admin/categories?type=error&message=" +
-            encodeURIComponent(message)
-        );
+        return redirectWithMessage(res, "error", message);
     }
 };
 
@@ -212,19 +204,13 @@ export const editCategory = async (req, res) => {
         ).trim();
 
         if (!name || name.length > 60 || description.length > 300) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Please enter valid category details.")
-            );
+            return redirectWithMessage(res, "error", "Please enter valid category details.");
         }
 
         const category = await Category.findById(id);
 
         if (!category) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Category not found.")
-            );
+            return redirectWithMessage(res, "error", "Category not found.");
         }
 
         const normalizedName = name.toLowerCase();
@@ -235,10 +221,7 @@ export const editCategory = async (req, res) => {
         });
 
         if (duplicate) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Another category already uses this name.")
-            );
+            return redirectWithMessage(res, "error", "Another category already uses this name.");
         }
 
         // Existing product category strings must be renamed too.
@@ -263,10 +246,7 @@ export const editCategory = async (req, res) => {
 
         await category.save();
 
-        return res.redirect(
-            "/admin/categories?type=success&message=" +
-            encodeURIComponent("Category updated successfully.")
-        );
+        return redirectWithMessage(res, "success", "Category updated successfully.");
     } catch (error) {
         console.error("Edit category error:", error);
 
@@ -274,10 +254,7 @@ export const editCategory = async (req, res) => {
             ? "Another category already uses this name."
             : "Unable to update category.";
 
-        return res.redirect(
-            "/admin/categories?type=error&message=" +
-            encodeURIComponent(message)
-        );
+        return redirectWithMessage(res, "error", message);
     }
 };
 
@@ -287,10 +264,7 @@ export const toggleCategoryStatus = async (req, res) => {
         const category = await Category.findById(req.params.id);
 
         if (!category) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Category not found.")
-            );
+            return redirectWithMessage(res, "error", "Category not found.");
         }
 
         category.isActive = !category.isActive;
@@ -300,17 +274,11 @@ export const toggleCategoryStatus = async (req, res) => {
             ? "Category activated successfully."
             : "Category deactivated successfully.";
 
-        return res.redirect(
-            "/admin/categories?type=success&message=" +
-            encodeURIComponent(message)
-        );
+        return redirectWithMessage(res, "success", message);
     } catch (error) {
         console.error("Toggle category error:", error);
 
-        return res.redirect(
-            "/admin/categories?type=error&message=" +
-            encodeURIComponent("Unable to change category status.")
-        );
+        return redirectWithMessage(res, "error", "Unable to change category status.");
     }
 };
 
@@ -320,35 +288,21 @@ export const deleteCategory = async (req, res) => {
         const category = await Category.findById(req.params.id);
 
         if (!category) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent("Category not found.")
-            );
+            return redirectWithMessage(res, "error", "Category not found.");
         }
 
         const productCount = await getProductCount(category.name);
 
         if (productCount > 0) {
-            return res.redirect(
-                "/admin/categories?type=error&message=" +
-                encodeURIComponent(
-                    `Cannot delete "${category.name}" because ${productCount} product(s) use it. Reassign those products first or deactivate the category.`
-                )
-            );
+            return redirectWithMessage(res, "error", `Cannot delete "${category.name}" because ${productCount} product(s) use it. Reassign those products first or deactivate the category.`);
         }
 
         await Category.findByIdAndDelete(category._id);
 
-        return res.redirect(
-            "/admin/categories?type=success&message=" +
-            encodeURIComponent("Category deleted successfully.")
-        );
+        return redirectWithMessage(res, "success", "Category deleted successfully.");
     } catch (error) {
         console.error("Delete category error:", error);
 
-        return res.redirect(
-            "/admin/categories?type=error&message=" +
-            encodeURIComponent("Unable to delete category.")
-        );
+        return redirectWithMessage(res, "error", "Unable to delete category.");
     }
 };

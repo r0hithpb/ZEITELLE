@@ -1,4 +1,3 @@
-
 import jwt from "jsonwebtoken";
 import Cart from "../models/cartModel.js";
 
@@ -12,23 +11,20 @@ export const cartCountMiddleware = async (req, res, next) => {
             return next();
         }
 
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
         const cart = await Cart.findOne({
             user: decoded.userId
         }).populate("items.product", "isDeleted");
 
         if (cart && Array.isArray(cart.items)) {
-            res.locals.cartCount = cart.items.reduce((total, item) => {
-                if (item.product && item.product.isDeleted !== true) {
-                    return total + Number(item.quantity || 0);
-                }
-                return total;
-            }, 0);
+            // Counts products only (quantity is ignored)
+            res.locals.cartCount = cart.items.filter(item =>
+                item.product &&
+                item.product.isDeleted !== true
+            ).length;
         }
+
     } catch (error) {
         res.locals.cartCount = 0;
     }

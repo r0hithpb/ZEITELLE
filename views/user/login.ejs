@@ -296,35 +296,6 @@
         }
 
 
-        /* ================= TERMS ================= */
-
-        .terms {
-            display: flex;
-            align-items: flex-start;
-
-            gap: 12px;
-
-            margin-bottom: 30px;
-
-            font-size: 13px;
-            line-height: 18px;
-
-            color: #555;
-        }
-
-        .terms input {
-            width: 17px;
-            height: 17px;
-
-            margin-top: 2px;
-        }
-
-        .terms a {
-            color: #333;
-            text-decoration: underline;
-        }
-
-
         /* ================= LOGIN BUTTON ================= */
 
         .login-button {
@@ -724,33 +695,6 @@
 
 
 
-            <!-- Terms -->
-
-            <div class="terms">
-
-                <input
-                    type="checkbox"
-                    id="terms"
-                    name="terms"
-                >
-
-                <span>
-                    By creating an account, I agree to our
-                    <a href="/terms">
-                        Terms of use
-                    </a>
-                    and
-                    <a href="/privacy">
-                        Privacy Policy
-                    </a>
-                </span>
-
-            </div>
-
-            <p class="field-error" id="termsError"></p>
-
-
-
             <!-- Login -->
 
             <button
@@ -975,16 +919,13 @@
 
         const email = document.getElementById("email").value.trim();
         const password = document.getElementById("password").value;
-        const terms = document.getElementById("terms").checked;
 
         const emailError = document.getElementById("emailError");
         const passwordError = document.getElementById("passwordError");
-        const termsError = document.getElementById("termsError");
 
         /* Clear previous errors immediately on new submit */
         emailError.textContent = "";
         passwordError.textContent = "";
-        termsError.textContent = "";
 
 
         /* Email validation */
@@ -1006,13 +947,6 @@
             isValid = false;
         } else if (password.length < 6) {
             showFieldError(passwordError, "Password must have at least 6 characters");
-            isValid = false;
-        }
-
-
-        /* Terms validation */
-        if (!terms) {
-            showFieldError(termsError, "Please accept the Terms of Use and Privacy Policy");
             isValid = false;
         }
 

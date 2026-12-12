@@ -15,6 +15,18 @@ import{
 const router = express.Router()
 
 
+//Admin root: /admin -> dashboard (or login when there is no admin token)
+router.get("/admin", (req, res) => {
+
+    //Do not let the browser cache this redirect
+    res.set("Cache-Control", "no-store, no-cache, must-revalidate, private")
+
+    return res.redirect(
+        req.cookies.adminToken ? "/admin/dashboard" : "/admin/login"
+    )
+})
+
+
 //Admin Login page
 router.get("/admin/login", getAdminLoginPage)
 

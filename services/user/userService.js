@@ -4,6 +4,7 @@ import { randomInt } from "node:crypto";
 import { sendOtpEmail } from "../emailService.js";
 import cloudinary from "../../config/cloudinary.js";
 import { lookupPincode, canonicalState } from "../pincodeService.js";
+import { normalizeIndianMobile } from "../../utils/phone.js";
 
 
 
@@ -89,23 +90,19 @@ const verifyPincodeWithApi = async (pincode, state) => {
 
 
 
-// Validate Indian mobile number
+// Validate Indian mobile number (accepts +91 / 0 prefixes, spaces, dashes)
+// and return it as a plain 10-digit number
 const validateIndianPhone = (phone) => {
 
-    const cleanPhone = String(phone ?? "").trim();
+    const validPhone = normalizeIndianMobile(phone);
 
-    const phoneRegex = /^[6-9][0-9]{9}$/;
-
-    if (
-        !phoneRegex.test(cleanPhone) ||
-        /^(\d)\1{9}$/.test(cleanPhone)
-    ) {
+    if (!validPhone) {
         throw new Error(
-            "Invalid phone number. Please enter a valid 10-digit Indian mobile number."
+            "Invalid phone number. Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."
         );
     }
 
-    return cleanPhone;
+    return validPhone;
 };
 
 

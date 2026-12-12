@@ -1,7 +1,7 @@
-
 import express from "express";
 import passport from "passport";
 import { guestMiddleware } from "../../middleware/guestMiddleware.js";
+import { signupValidator, handleSignupValidation } from "../../validators/authValidator.js";
 
 import {
     getSignupPage,
@@ -31,7 +31,7 @@ router.get("/signup", guestMiddleware, getSignupPage);
 
 
 // Send Signup OTP
-router.post("/send-otp", guestMiddleware, sendOtp);
+router.post("/send-otp", guestMiddleware, signupValidator, handleSignupValidation, sendOtp);
 
 
 // Signup OTP Verification

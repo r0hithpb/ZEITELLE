@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 import Cart from "../../models/cartModel.js";
@@ -8,6 +7,7 @@ import Wishlist from "../../models/wishlistModel.js";
 import { setMessage } from "../../utils/message.js";
 import { calculateOrderPricing } from "../../services/orderPricingService.js";
 import { applyOffersToOrderItems } from "../../services/orderOfferService.js";
+import { stockMessage, variantLabel } from "../../utils/stockMessage.js";
 
 
 
@@ -157,7 +157,11 @@ export const addToCart = async (req, res) => {
             setMessage(
                 res,
                 "error",
-                "The selected case diameter is unavailable."
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: variantStock === null ? 0 : variantStock
+                })
             );
             return res.redirect(`/products/${productId}`);
         }
@@ -166,7 +170,11 @@ export const addToCart = async (req, res) => {
             setMessage(
                 res,
                 "error",
-                `Only ${variantStock} unit(s) are available.`
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: variantStock
+                })
             );
             return res.redirect(`/products/${productId}`);
         }
@@ -201,7 +209,7 @@ export const addToCart = async (req, res) => {
                 setMessage(
                     res,
                     "error",
-                    `You already have the maximum available quantity (${variantStock}) in your cart.`
+                    `You already have the maximum available quantity (${variantStock}) of ${variantLabel(product.productName, selectedDiameter)} in your cart.`
                 );
 
                 return res.redirect("/cart");
@@ -211,7 +219,7 @@ export const addToCart = async (req, res) => {
                 existingItem.quantity = variantStock;
 
                 successMessage =
-                    `Your cart quantity has been limited to ${variantStock} because of available stock.`;
+                    `Your cart quantity for ${variantLabel(product.productName, selectedDiameter)} has been limited to ${variantStock} because of available stock.`;
             } else {
                 existingItem.quantity = newQuantity;
             }

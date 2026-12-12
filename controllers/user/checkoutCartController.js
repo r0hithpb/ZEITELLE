@@ -29,6 +29,7 @@ import {
     applyOffersToOrderItems,
     buildOrderItemPriceFields
 } from "../../services/orderOfferService.js";
+import { stockMessage } from "../../utils/stockMessage.js";
 
 
 // ========================================
@@ -232,6 +233,8 @@ export const applyCartCoupon = async (req, res) => {
 
         // 3. Apply active product-specific offers
         const items = await applyOffersToOrderItems(cart.items);
+
+        
 
         // 4. Calculate subtotal after product offers
         const basePricing = calculateOrderPricing(items);
@@ -1043,7 +1046,11 @@ export const createCartRazorpayOrder = async (req, res) => {
             if (variantStock === null || variantStock < quantity) {
                 return res.status(400).json({
                     success: false,
-                    message: `${product.productName} does not have enough stock.`
+                    message: stockMessage({
+                        productName: product.productName,
+                        diameter: size,
+                        available: variantStock === null ? 0 : variantStock
+                    })
                 });
             }
 
@@ -1328,7 +1335,12 @@ export const verifyCartRazorpayPayment = async (req, res) => {
                 );
 
                 if (stockResult.modifiedCount !== 1) {
-                    throw new Error(`Insufficient stock for ${item.productName}.`);
+                    throw new Error(
+                        stockMessage({
+                            productName: item.productName,
+                            diameter
+                        })
+                    );
                 }
             }
 

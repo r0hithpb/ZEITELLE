@@ -786,6 +786,17 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         }
 
+        if (
+            discountType.value === "FIXED" &&
+            number >= Number(minOrderAmount.value)
+        ) {
+            showError(
+                discountValue,
+                "Discount amount must be lower than the minimum order amount."
+            );
+            return false;
+        }
+
         clearError(discountValue);
         return true;
     }
@@ -995,6 +1006,9 @@ document.addEventListener("DOMContentLoaded", () => {
     discountValue.addEventListener("input", validateDiscountValue);
 
     minOrderAmount.addEventListener("input", validateMinOrderAmount);
+    minOrderAmount.addEventListener("input", () => {
+        if (discountValue.value) validateDiscountValue();
+    });
 
     maxDiscountAmount.addEventListener("input", validateMaxDiscountAmount);
 

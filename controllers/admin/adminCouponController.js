@@ -1,6 +1,6 @@
-
 import mongoose from "mongoose";
 import Coupon from "../../models/couponModel.js";
+import { setMessage, getFlash } from "../../utils/message.js";
 
 // ========================================
 // HELPER FUNCTIONS
@@ -10,9 +10,10 @@ const normalizeCode = (value) =>
     String(value || "").trim().toUpperCase();
 
 const redirectWithMessage = (res, type, message, path = "/admin/coupons") => {
-    return res.redirect(
-        `${path}?type=${type}&message=${encodeURIComponent(message)}`
-    );
+    // The message travels in a one-time cookie, never in the URL
+    setMessage(res, type, message);
+
+    return res.redirect(path);
 };
 
 const getCouponFormData = (body = {}) => {
@@ -88,6 +89,13 @@ const validateCouponData = (data) => {
         data.minOrderAmount < 0
     ) {
         return "Minimum order amount cannot be negative.";
+    }
+
+    if (
+        data.discountType === "FIXED" &&
+        data.discountValue >= data.minOrderAmount
+    ) {
+        return "Discount amount must be lower than the minimum order amount.";
     }
 
     if (
@@ -175,8 +183,8 @@ export const getCoupons = async (req, res) => {
             inactiveCoupons,
             search,
             status,
-            message: req.query.message || "",
-            messageType: req.query.type || "success"
+            message: getFlash(res).message,
+            messageType: getFlash(res).messageType
         });
 
     } catch (error) {
@@ -195,8 +203,8 @@ export const getCoupons = async (req, res) => {
 
 export const getAddCoupon = (req, res) => {
     return res.render("admin/addCoupon", {
-        message: req.query.message || "",
-        messageType: req.query.type || "error"
+        message: getFlash(res).message,
+        messageType: getFlash(res).messageType
     });
 };
 
@@ -279,8 +287,8 @@ export const getEditCoupon = async (req, res) => {
 
         return res.render("admin/editCoupon", {
             coupon,
-            message: req.query.message || "",
-            messageType: req.query.type || "error"
+            message: getFlash(res).message,
+            messageType: getFlash(res).messageType
         });
 
     } catch (error) {

@@ -1,4 +1,5 @@
 import Order from "../../models/orderModel.js";
+import { setMessage, getFlash } from "../../utils/message.js";
 import mongoose from "mongoose";
 import Product from "../../models/productModel.js";
 import User from "../../models/userModel.js";
@@ -384,8 +385,8 @@ export const getOrders = async (req, res) => {
             endDate,
             sort,
             queryString: queryParams.toString(),
-            errorMessage: req.query.error || "",
-            successMessage: req.query.success || ""
+            errorMessage: getFlash(res).error,
+            successMessage: getFlash(res).success
         });
 
     } catch (error) {
@@ -452,8 +453,8 @@ export const getOrderDetails = async (req, res) => {
 
         res.render("admin/orderDetails", {
             order,
-            successMessage: req.query.success || "",
-            errorMessage: req.query.error || ""
+            successMessage: getFlash(res).success,
+            errorMessage: getFlash(res).error
         }, (error, html) => {
 
             if (error) {
@@ -515,6 +516,13 @@ export const updateOrderStatus = async (req, res) => {
         const params = new URLSearchParams(queryParams);
 
         for (const [key, value] of Object.entries(extraParams)) {
+
+            // Messages travel in a one-time cookie, never in the URL
+            if (key === "error" || key === "success") {
+                setMessage(res, key, value);
+                continue;
+            }
+
             params.set(key, value);
         }
 
@@ -689,11 +697,10 @@ export const updateEntireOrderReturn = async (req, res) => {
     const decision = String(req.body.decision || "").trim().toUpperCase();
 
     const redirectToDetails = (messageType, message) => {
-        const params = new URLSearchParams({
-            [messageType]: message
-        });
+        // Messages travel in a one-time cookie, never in the URL
+        setMessage(res, messageType, message);
 
-        return `/admin/orders/${id}?${params.toString()}`;
+        return `/admin/orders/${id}`;
     };
 
     const session = await mongoose.startSession();
@@ -701,9 +708,9 @@ export const updateEntireOrderReturn = async (req, res) => {
     try {
 
         if (!mongoose.Types.ObjectId.isValid(id)) {
-            return res.redirect(
-                "/admin/orders?error=Invalid%20order."
-            );
+            setMessage(res, "error", "Invalid order.");
+
+            return res.redirect("/admin/orders");
         }
 
         if (!["APPROVED", "REJECTED"].includes(decision)) {
@@ -814,11 +821,10 @@ export const updateOrderItemReturn = async (req, res) => {
     const decision = String(req.body.decision || "").trim().toUpperCase();
 
     const redirectToDetails = (messageType, message) => {
-        const params = new URLSearchParams({
-            [messageType]: message
-        });
+        // Messages travel in a one-time cookie, never in the URL
+        setMessage(res, messageType, message);
 
-        return `/admin/orders/${id}?${params.toString()}`;
+        return `/admin/orders/${id}`;
     };
 
     const session = await mongoose.startSession();
@@ -827,9 +833,9 @@ export const updateOrderItemReturn = async (req, res) => {
     try {
 
         if (!mongoose.Types.ObjectId.isValid(id)) {
-            return res.redirect(
-                "/admin/orders?error=Invalid%20order."
-            );
+            setMessage(res, "error", "Invalid order.");
+
+            return res.redirect("/admin/orders");
         }
 
         if (

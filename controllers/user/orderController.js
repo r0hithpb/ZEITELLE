@@ -33,6 +33,7 @@ import { sendOrderConfirmationEmail } from "../../services/emailService.js";
 import { createRazorpayOrder, refundRazorpayPayment, fetchRazorpayRefund } from "../../services/razorpayService.js";
 import crypto from "crypto";
 import razorpay from "../../services/razorpayService.js";
+import { stockMessage, availableUnits } from "../../utils/stockMessage.js";
 
 
 
@@ -146,12 +147,22 @@ export const getBuyNowCheckout = async (req, res) => {
         const availableStock = Number(selectedVariant.stock) || 0;
 
         if (availableStock <= 0) {
-            return res.status(400).send("This product is out of stock.");
+            return res.status(400).send(
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableStock
+                })
+            );
         }
 
         if (selectedQuantity > availableStock) {
             return res.status(400).send(
-                `Only ${availableStock} items are available for this case diameter.`
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableStock
+                })
             );
         }
 
@@ -308,7 +319,11 @@ export const applyBuyNowCoupon = async (req, res) => {
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Insufficient stock for the selected quantity."
+                message: stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableUnits(product, variant)
+                })
             });
         }
 
@@ -409,7 +424,11 @@ export const continueBuyNowCheckout = async (req, res) => {
 
         if (availableStock < selectedQuantity) {
             return res.status(400).send(
-                `Only ${availableStock} items are currently available.`
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableStock
+                })
             );
         }
 
@@ -582,7 +601,11 @@ export const placeBuyNowCodOrder = async (req, res) => {
             Number(variant.stock) < selectedQuantity
         ) {
             return res.status(400).send(
-                `Only ${variant.stock} items are currently available.`
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableUnits(product, variant)
+                })
             );
         }
 
@@ -849,7 +872,11 @@ export const placeBuyNowWalletOrder = async (req, res) => {
             Number(variant.stock) < selectedQuantity
         ) {
             return res.status(400).send(
-                "Insufficient stock for the selected quantity."
+                stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableUnits(product, variant)
+                })
             );
         }
 
@@ -1140,7 +1167,11 @@ export const createBuyNowRazorpayOrder = async (req, res) => {
         ) {
             return res.status(400).json({
                 success: false,
-                message: "Insufficient stock. Please update your quantity."
+                message: stockMessage({
+                    productName: product.productName,
+                    diameter: selectedDiameter,
+                    available: availableUnits(product, variant)
+                }) + " Please update your quantity."
             });
         }
 
@@ -1403,7 +1434,11 @@ export const retryBuyNowRazorpayPayment = async (req, res) => {
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: `Insufficient stock for ${item.productName}.`
+                    message: stockMessage({
+                        productName: item.productName,
+                        diameter: selectedDiameter,
+                        available: variant ? availableUnits(product, variant) : 0
+                    })
                 });
             }
         }
@@ -1647,7 +1682,10 @@ export const verifyBuyNowRazorpayPayment = async (req, res) => {
 
                 if (stockResult.modifiedCount !== 1) {
                     throw new Error(
-                        `Insufficient stock for ${item.productName}.`
+                        stockMessage({
+                            productName: item.productName,
+                            diameter: selectedDiameter
+                        })
                     );
                 }
             }

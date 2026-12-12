@@ -93,25 +93,13 @@ export const getHomePage = async (req, res) => {
 
             if (cart && Array.isArray(cart.items)) {
 
-                cartCount = cart.items.reduce((total, item) => {
-
-                    const product = item.product;
-
-                    if (
-                        product &&
-                        product.isDeleted === false
-                    ) {
-                        return total + Number(item.quantity || 0);
-                    }
-
-                    return total;
-
-                }, 0);
-
+                // Counts products only (quantity is ignored)
+                cartCount = cart.items.filter(item =>
+                    item.product &&
+                    item.product.isDeleted === false
+                ).length;
             }
-
         }
-
 
         // =========================================
         // RENDER HOME PAGE

@@ -32,6 +32,15 @@
     line-height: 1.6;
 }
 
+
+.address-count {
+    font-family: inherit;
+    font-size: 14px;
+    color: #8b683b;
+    margin-left: 6px;
+}
+
+
 .add-address-button {
     display: inline-flex;
     align-items: center;
@@ -1494,6 +1503,8 @@
 
             <% } %>
 
+            <span class="deta"></span>
+
 
             <h1 class="page-title">
                 MY PROFILE
@@ -1572,6 +1583,8 @@
                             >
 
                         </form>
+
+                        <div id="profileImageError" role="alert" style="color:#91483f;font-size:13px;"></div>
 
 
                         <!-- NAME + EMAIL -->
@@ -1672,6 +1685,22 @@
 
                     </div>
 
+         <!-- SAVED ADDRESSES COUNT -->
+
+<div class="detail-item">
+
+    <span class="detail-label">
+        Saved Addresses
+    </span>
+
+    <span class="detail-value">
+
+        <%= user.address ? user.address.length : 0 %>
+
+    </span>
+
+</div>           
+
 
                 </div>
 
@@ -1691,9 +1720,12 @@
 
                     <div>
 
-                        <h3 class="section-title">
-                            My Addresses
-                        </h3>
+<h3 class="section-title">
+    My Addresses
+
+
+</h3>
+
 
                         <p class="address-subtitle">
                             Manage your saved delivery addresses.
@@ -2066,11 +2098,22 @@
 
             profileImageInput.addEventListener("change", function () {
 
-                if (this.files && this.files.length > 0) {
+                const file = this.files && this.files[0];
+                const errorBox = document.getElementById("profileImageError");
+                errorBox.textContent = "";
 
+                if (!file) return;
+
+                if (!["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(file.type)) {
+                    errorBox.textContent = "Only JPG, JPEG, PNG and WEBP are allowed.";
+                } else if (file.size > 5 * 1024 * 1024) {
+                    errorBox.textContent = "Image must be 5 MB or smaller.";
+                } else {
                     profileImageForm.submit();
-
+                    return;
                 }
+
+                this.value = "";
 
             });
 

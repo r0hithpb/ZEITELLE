@@ -21,6 +21,8 @@ import cloudinary from "../../config/cloudinary.js"
 import { setMessage } from "../../utils/message.js"
 import { lookupPincode } from "../../services/pincodeService.js"
 
+import Wishlist from "../../models/wishlistModel.js"
+
 
 // Redirect back to checkout only when the request came from checkout
 const getAddressRedirect = (returnTo, checkoutData = {}) => {

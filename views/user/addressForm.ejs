@@ -549,8 +549,9 @@
                             id="phone"
                             name="phone"
                             value="<%= address ? address.phone : '' %>"
-                            maxlength="10"
-                            inputmode="numeric"
+                            maxlength="20"
+                            inputmode="tel"
+                            placeholder="98765 43210"
                             autocomplete="tel"
                             required
                         >
@@ -833,6 +834,42 @@
 
 
     /* =========================================
+       INDIAN MOBILE NUMBER
+       Same rules as utils/phone.js on the server.
+       Returns the plain 10-digit number or null.
+    ========================================= */
+
+    function normalizeIndianMobile(value) {
+
+        const raw = String(value || "").trim();
+
+        if (!/^\+?[\d\s\-().]+$/.test(raw)) return null;
+
+        const hasPlus = raw.startsWith("+");
+        const digits = raw.replace(/\D/g, "");
+
+        let national;
+
+        if (digits.length === 10 && !hasPlus) {
+            national = digits;
+        } else if (digits.length === 11 && digits.startsWith("0") && !hasPlus) {
+            national = digits.slice(1);
+        } else if (digits.length === 12 && digits.startsWith("91")) {
+            national = digits.slice(2);
+        } else if (digits.length === 14 && digits.startsWith("0091") && !hasPlus) {
+            national = digits.slice(4);
+        } else {
+            return null;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(national)) return null;
+        if (/^(\d)\1{9}$/.test(national)) return null;
+
+        return national;
+    }
+
+
+    /* =========================================
        ADDRESS FORM
     ========================================= */
 
@@ -901,10 +938,6 @@
 
                 const nameRegex =
                     /^[A-Za-z]+(?:[\s'-][A-Za-z]+)*$/;
-
-
-                const phoneRegex =
-                    /^[6-9][0-9]{9}$/;
 
 
                 const cityStateRegex =
@@ -1021,15 +1054,14 @@
                     return;
                 }
 
-                if (
-                    !phoneRegex.test(phone) ||
-                    /^(\d)\1{9}$/.test(phone)
-                ) {
+                const normalizedPhone = normalizeIndianMobile(phone);
+
+                if (!normalizedPhone) {
 
                     showFieldError(
                         "phone",
                         "phoneError",
-                        "Invalid phone number. Enter a valid 10-digit Indian mobile number."
+                        "Invalid phone number. Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9."
                     );
 
                     document
@@ -1038,6 +1070,9 @@
 
                     return;
                 }
+
+                // Submit the plain 10-digit number (drops +91, 0, spaces, dashes)
+                document.getElementById("phone").value = normalizedPhone;
 
 
                 /* =====================================

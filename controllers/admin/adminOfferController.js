@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import Product from "../../models/productModel.js";
 import Category from "../../models/categoryModel.js";
+import { setMessage, getFlash } from "../../utils/message.js";
 
 import {
     createOffer,
@@ -17,9 +18,10 @@ const redirectWithMessage = (
     message,
     path = "/admin/offers"
 ) => {
-    return res.redirect(
-        `${path}?type=${type}&message=${encodeURIComponent(message)}`
-    );
+    // The message travels in a one-time cookie, never in the URL
+    setMessage(res, type, message);
+
+    return res.redirect(path);
 };
 
 // Active categories for the category dropdown
@@ -65,8 +67,8 @@ export const getOffers = async (req, res) => {
             totalOffers,
             activeOffers,
             inactiveOffers,
-            message: req.query.message || "",
-            messageType: req.query.type || "success"
+            message: getFlash(res).message,
+            messageType: getFlash(res).messageType
         });
 
     } catch (error) {
@@ -97,8 +99,8 @@ export const getAddOffer = async (req, res) => {
         return res.render("admin/addOffer", {
             products,
             categories,
-            message: req.query.message || "",
-            messageType: req.query.type || "error"
+            message: getFlash(res).message,
+            messageType: getFlash(res).messageType
         });
 
     } catch (error) {
@@ -169,8 +171,8 @@ export const getEditOffer = async (req, res) => {
             offer,
             products,
             categories,
-            message: req.query.message || "",
-            messageType: req.query.type || "error"
+            message: getFlash(res).message,
+            messageType: getFlash(res).messageType
         });
 
     } catch (error) {

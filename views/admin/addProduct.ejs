@@ -976,33 +976,28 @@ imageInput.addEventListener("change", function () {
     const remainingSlots = MAX_IMAGES - croppedFiles.length;
 
     if (files.length > remainingSlots) {
+        // Restore the input first: this re-runs the count check,
+        // which would otherwise overwrite the message below
+        updateImageInput();
         showImageError(
             remainingSlots > 0
                 ? `You can add only ${remainingSlots} more image(s). Maximum is 13.`
                 : "Maximum of 13 images reached. Remove an image to add another."
         );
-
-        imageInput.value = "";
-        updateImageInput();
         return;
     }
 
-    const validFiles = files.filter(file =>
-        ["image/jpeg", "image/png", "image/webp"].includes(file.type)
-    );
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
-    if (validFiles.length !== files.length) {
-        showImageError("Only JPG, PNG and WEBP images are allowed.");
-    }
-
-    selectedFiles = validFiles;
-    currentFileIndex = 0;
-
-    if (selectedFiles.length > 0) {
-        openCropperForFile(selectedFiles[currentFileIndex]);
-    } else {
+    if (!files.every(file => allowedTypes.includes(file.type))) {
         updateImageInput();
+        showImageError("Only JPG, PNG and WEBP images are allowed.");
+        return;
     }
+
+    selectedFiles = files;
+    currentFileIndex = 0;
+    openCropperForFile(selectedFiles[currentFileIndex]);
 });
 
 

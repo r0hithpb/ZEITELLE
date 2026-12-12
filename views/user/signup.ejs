@@ -139,19 +139,40 @@
         position: relative;
         min-height: 650px;
 
-        background-image:
-            linear-gradient(
-                to bottom,
-                rgba(0,0,0,0.05),
-                rgba(0,0,0,0.80)
-            ),
-            url("YOUR_CLOUDINARY_IMAGE_URL");
+        background: #1a1a1a;
+        overflow: hidden;
+    }
 
-        background-size: cover;
-        background-position: center;
+    .image-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    /* Dark gradient over the video so the text stays readable */
+    .image-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.05),
+            rgba(0,0,0,0.80)
+        );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .image-video {
+            display: none;
+        }
     }
 
     .image-content {
+        z-index: 2;
         position: absolute;
         bottom: 55px;
         left: 38px;
@@ -696,6 +717,25 @@
     ====================== -->
 
     <section class="image-section">
+
+        <video
+            class="image-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="https://res.cloudinary.com/pfazur1b/video/upload/so_0,f_jpg,q_auto/vidssave.com_Watch_a_Rolex_Come_to_Life_shorts_Rolex_Watchmaking_LuxuryWatch_ASMR_satisfying_480P.jpg"
+        >
+            <source
+                src="https://res.cloudinary.com/pfazur1b/video/upload/f_webm,q_auto/vidssave.com_Watch_a_Rolex_Come_to_Life_shorts_Rolex_Watchmaking_LuxuryWatch_ASMR_satisfying_480P.webm"
+                type="video/webm"
+            >
+            <source
+                src="https://res.cloudinary.com/pfazur1b/video/upload/f_mp4,q_auto/vidssave.com_Watch_a_Rolex_Come_to_Life_shorts_Rolex_Watchmaking_LuxuryWatch_ASMR_satisfying_480P.mp4"
+                type="video/mp4"
+            >
+        </video>
 
         <div class="image-content">
 

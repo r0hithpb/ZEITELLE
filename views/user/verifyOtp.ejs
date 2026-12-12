@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -165,10 +164,41 @@
                     #887b63 50%,
                     #373128
                 );
+
+            overflow: hidden;
+        }
+
+        .image-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        /* Dark gradient over the video so the text stays readable */
+        .image-section::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0.10),
+                rgba(0,0,0,0.80)
+            );
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .image-video {
+                display: none;
+            }
         }
 
         .image-section::before {
             content: "";
+            z-index: 2;
 
             position: absolute;
 
@@ -184,7 +214,7 @@
 
         .image-content {
             position: relative;
-            z-index: 1;
+            z-index: 3;
 
             color: #ffffff;
         }
@@ -847,6 +877,25 @@
             <!-- LEFT PANEL -->
 
             <section class="image-section">
+
+                <video
+                    class="image-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    poster="https://res.cloudinary.com/pfazur1b/video/upload/so_0,f_jpg,q_auto/vidssave.com_Watch_a_Rolex_Come_to_Life_shorts_Rolex_Watchmaking_LuxuryWatch_ASMR_satisfying_480P.jpg"
+                >
+                    <source
+                        src="https://res.cloudinary.com/pfazur1b/video/upload/f_webm,q_auto/vidssave.com_Watch_a_Rolex_Come_to_Life_shorts_Rolex_Watchmaking_LuxuryWatch_ASMR_satisfying_480P.webm"
+                        type="video/webm"
+                    >
+                    <source
+                        src="https://res.cloudinary.com/pfazur1b/video/upload/f_mp4,q_auto/vidssave.com_Watch_a_Rolex_Come_to_Life_shorts_Rolex_Watchmaking_LuxuryWatch_ASMR_satisfying_480P.mp4"
+                        type="video/mp4"
+                    >
+                </video>
 
                 <div class="image-content">
 
