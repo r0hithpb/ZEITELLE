@@ -1183,6 +1183,14 @@
         if (event.key === "Escape") hideNotice();
     });
 
+
+        // Auto-apply the best coupon when the page loads
+    const bestCouponCode = "<%= bestCouponCode || '' %>";
+
+    if (bestCouponCode) {
+        applyCoupon(bestCouponCode);
+    }
+
     // Address check before continuing
     checkoutForm.addEventListener("submit", (event) => {
         if (!document.querySelector('input[name="selectedAddress"]:checked')) {

@@ -1972,6 +1972,22 @@ export const getMyOrders = async (req, res) => {
             Math.max(1, parseInt(req.query.page, 10) || 1)
         );
 
+        // Count all products purchased (ignores cancelled orders and cancelled items)
+        const allOrders = await Order.find({
+            ...baseFilter,
+            orderStatus: { $ne: "CANCELLED" }
+        });
+
+        let purchasedCount = 0;
+
+        allOrders.forEach(order => {
+            order.items.forEach(item => {
+                if (item.status === "ACTIVE") {
+                    purchasedCount += item.quantity;
+                }
+            });
+        });
+
         const orders = await Order.find(filter)
             .sort({ createdAt: -1, _id: -1 })
             .skip((currentPage - 1) * MY_ORDERS_PER_PAGE)
@@ -1983,6 +1999,7 @@ export const getMyOrders = async (req, res) => {
             search,
             totalOrders,
             filteredCount,
+            purchasedCount,
             currentPage,
             totalPages,
             ordersPerPage: MY_ORDERS_PER_PAGE

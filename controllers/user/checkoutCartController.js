@@ -119,6 +119,27 @@ export const getCheckoutPage = async (req, res) => {
             pricing.subtotal
         );
 
+        // Find the coupon that gives the biggest discount
+        let bestCouponCode = "";
+        let bestDiscount = 0;
+
+        availableCoupons.forEach(coupon => {
+            let discount = coupon.discountType === "PERCENTAGE"
+                ? pricing.subtotal * coupon.discountValue / 100
+                : coupon.discountValue;
+
+            if (coupon.maxDiscountAmount) {
+                discount = Math.min(discount, coupon.maxDiscountAmount);
+            }
+
+            discount = Math.min(discount, pricing.subtotal);
+
+            if (discount > bestDiscount) {
+                bestDiscount = discount;
+                bestCouponCode = coupon.code;
+            }
+        });
+
         
 
         const cartTotal = pricing.subtotal;
@@ -168,6 +189,7 @@ export const getCheckoutPage = async (req, res) => {
             pricing,
             selectedAddress,
             availableCoupons,
+            bestCouponCode,
 
             successMessage:
                 successMessage.length > 0
