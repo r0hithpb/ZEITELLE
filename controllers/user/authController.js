@@ -877,9 +877,6 @@ export const postLogin = async(req,res)=>{
             return res.redirect("/login")
         }
 
-        if(!isPasswordCorrect){
-            user.failedLoginAttempt += 1
-        }
 
 
         //Check email verification

@@ -125,6 +125,8 @@ export const addToWishlist = async (req, res) => {
             setMessage(res, "error", "This product is unavailable.");
             return res.redirect("/products");
         }
+        //Wishlist max
+
 
         // Remove an existing entry for this product
         await Wishlist.findOneAndUpdate(
