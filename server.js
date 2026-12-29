@@ -1,5 +1,8 @@
 import "dotenv/config";
 
+// The hosting server runs on UTC. Read and show all dates in Indian time.
+process.env.TZ = "Asia/Kolkata";
+
 import app from "./app.js";
 import connectDb from "./config/db.js";
 import { verifyEmailConnection } from "./services/emailService.js";
