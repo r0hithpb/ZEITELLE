@@ -393,8 +393,12 @@ document.addEventListener("DOMContentLoaded", () => {
             .slice(0, 16);
     };
 
-    // Minimum start date is the current date and time
-    startInput.min = getLocalDateTime(new Date());
+    // Allow a start time up to 5 minutes old, so "now" is still
+    // accepted after the rest of the form has been filled in
+    const earliestStart = () =>
+        getLocalDateTime(new Date(Date.now() - 5 * 60000));
+
+    startInput.min = earliestStart();
 
     // ===== INLINE VALIDATION =====
 
@@ -495,7 +499,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return "Please select a valid start date and time.";
             }
 
-            if (startInput.value < getLocalDateTime(new Date())) {
+            if (startInput.value < earliestStart()) {
                 return "Start date cannot be in the past.";
             }
 
